@@ -1,7 +1,7 @@
 // Every account, live: who is online right now, who holds a device
 // session, who is Premium or blocked. One click opens the account.
 import { db, collection, onSnapshot, query, limit } from "../firebase.js";
-import { t, fmtNumber, fmtDate } from "../i18n.js";
+import { t, fmtNumber, fmtDate, locale, toDate } from "../i18n.js";
 import { h, clear, table, avatar, dot, badge, when, button, busy, chips, input, textarea, field, modal, confirmDialog, toast, toastError, debounce, withEmoji } from "../ui.js";
 import { isOnline, premiumActive, platformLabel } from "../data.js";
 import { call } from "../api.js";
@@ -60,6 +60,12 @@ const SORTS = {
   session: (r) => (r.session ? millisOf(r.session.expiresAt) || 1 : null),
   joined: (r) => millisOf(r.createdAt) || null,
 };
+
+// The hour under the joined date (in the viewer's timezone), e.g. "14:32".
+function joinedTime(value) {
+  const date = toDate(value);
+  return date ? h("div.muted", new Intl.DateTimeFormat(locale(), { timeStyle: "short" }).format(date)) : null;
+}
 
 export async function mount({ view, actions }) {
   let users = [], sessions = {}, statuses = {}, entitlements = {};
@@ -153,7 +159,7 @@ export async function mount({ view, actions }) {
       { label: t("users.device"), sort: "device", cell: (r) => h("span.small", platformLabel(r.platform)) },
       { label: t("users.version"), sort: "version", cell: (r) => r.appVersion ? h("span.small.mono", r.appVersion) : h("span.small.muted", "—") },
       { label: t("users.session"), sort: "session", cell: (r) => r.session ? h("span.small", platformLabel(r.session.platform), r.session.expiresAt ? ` · ${t("users.sessionUntil", { date: fmtDate(r.session.expiresAt, false) })}` : "") : h("span.small.muted", t("users.noSession")) },
-      { label: t("users.joined"), sort: "joined", cell: (r) => h("span.small", fmtDate(r.createdAt, false)) },
+      { label: t("users.joined"), sort: "joined", cell: (r) => h("div.small", h("div", fmtDate(r.createdAt, false)), joinedTime(r.createdAt)) },
     ], page, { sort, onSort, onRow: (r) => { location.hash = `#/users/${r.uid}`; }, emptyText: t("common.nothingFound") }));
     if (rows.length > page.length) body.append(h("div.center", button(`${t("common.showMore")} (${fmtNumber(rows.length - page.length)})`, { kind: "small", onclick: () => { shown += PAGE; render(true); } })));
   };
