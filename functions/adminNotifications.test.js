@@ -146,3 +146,24 @@ test("a template whose claim fails does not hold back the due templates after it
   assert.equal(sent.length, 1);
   assert.ok(sent[0].startsWith("tpl_good_"));
 });
+
+test("a template's devices and app version reach the send, also after a resume", async () => {
+  const { continueRun, newRun } = require("./adminNotifications").internals;
+  const ref = { update: async () => {} };
+  const db = { collection: () => ({ add: async () => {} }), doc: () => ({ get: async () => ({ exists: false }) }) };
+  const seen = [];
+  const send = { all: async (args) => { seen.push(args); return { items: 1, sent: 1, failed: 0, done: true }; } };
+
+  const run = newRun({ title: "T", body: "B", target: "all", platform: "ios", versionOp: "lt", versions: ["1.2.0"] }, 7);
+  await continueRun(db, ref, "t2", run, { send, source: "schedule", deadline: 0 });
+  assert.equal(seen[0].platform, "ios");
+  assert.equal(seen[0].versionOp, "lt");
+  assert.deepEqual(seen[0].versions, ["1.2.0"]);
+
+  // A run stored before the filters existed still goes to everyone.
+  const old = { ...newRun({ title: "T", body: "B", target: "all" }, 8) };
+  delete old.platform; delete old.versionOp; delete old.versions;
+  await continueRun(db, ref, "t3", old, { send, source: "schedule", deadline: 0 });
+  assert.equal(seen[1].platform, "all");
+  assert.equal(seen[1].versionOp, "any");
+});

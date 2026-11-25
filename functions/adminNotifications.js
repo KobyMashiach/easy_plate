@@ -178,6 +178,8 @@ async function log(db, { by, target, platform = "all", versionOp = "any", versio
 // Templates.
 // ---------------------------------------------------------------------------
 
+const VERSION_OPS = new Set(["any", "gt", "lt", "eq", "in"]);
+
 function templateFields(request) {
   const { schedule, error } = cleanSchedule(request.schedule);
   if (error) return { error };
@@ -192,6 +194,10 @@ function templateFields(request) {
       target,
       uid: target === "user" ? request.uid : null,
       uids: target === "users" ? request.uids : null,
+      // Devices and app version, as in a direct send (adminUsers.notifyAll).
+      platform: request.platform === "android" || request.platform === "ios" ? request.platform : "all",
+      versionOp: VERSION_OPS.has(request.versionOp) && (request.versions || []).length ? request.versionOp : "any",
+      versions: VERSION_OPS.has(request.versionOp) && request.versionOp !== "any" ? (request.versions || []).slice(0, 50) : [],
       schedule,
       enabled: request.enabled !== false,
     },
@@ -259,6 +265,9 @@ function newRun(template, runAt) {
     target: template.target || "all",
     uid: template.uid || null,
     uids: template.uids || null,
+    platform: template.platform || "all",
+    versionOp: template.versionOp || "any",
+    versions: template.versions || [],
     by: template.updatedBy || null,
   };
 }
@@ -286,9 +295,11 @@ async function sendTemplate(db, template, { by, source, send, run = null }) {
       return { items: 1 };
     }
     const audience = TARGETS.has(template.target) ? template.target : "all";
-    const result = await send.all({ ...payload, audience, uids: template.uids || null, ...(run || {}) });
+    // Runs stored before devices/version existed send to everyone, as then.
+    const filters = { platform: template.platform || "all", versionOp: template.versionOp || "any", versions: template.versions || [] };
+    const result = await send.all({ ...payload, audience, uids: template.uids || null, ...filters, ...(run || {}) });
     if (result && result.done === false) return result;
-    await log(db, { by, target: audience, uids: template.uids, title: template.title, body: template.body, source, templateId: template.id, result });
+    await log(db, { by, target: audience, uids: template.uids, ...filters, title: template.title, body: template.body, source, templateId: template.id, result });
     return result;
   } catch (err) {
     await log(db, { by, target: template.target, uid: template.uid, uids: template.uids, title: template.title, body: template.body, source, templateId: template.id, error: err.message });
@@ -315,7 +326,7 @@ async function continueRun(db, ref, templateId, run, { send, source, deadline })
     runs: admin.firestore.FieldValue.increment(1),
     ...extra,
   });
-  const template = { id: templateId, title: run.title, body: run.body, target: run.target, uid: run.uid, uids: run.uids };
+  const template = { id: templateId, title: run.title, body: run.body, target: run.target, uid: run.uid, uids: run.uids, platform: run.platform, versionOp: run.versionOp, versions: run.versions };
   let result;
   try {
     result = await sendTemplate(db, template, {

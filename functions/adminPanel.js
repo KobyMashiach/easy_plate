@@ -119,7 +119,7 @@ const ACTIONS = {
   "user.notify": { uid: str(128, true), title: str(80), body: str(1000, true) },
   "user.notifyAll": { title: str(80), body: str(1000, true), platform: anyOf(["all", "android", "ios"]), versionOp: anyOf(["any", "gt", "lt", "eq", "in"]), versions: strList(50, 32) },
   "user.notifyAudience": { audience: anyOf(["all", "premium", "free", "users"], true), platform: anyOf(["all", "android", "ios"]), versionOp: anyOf(["any", "gt", "lt", "eq", "in"]), versions: strList(50, 32), uids: strList(500, 128), title: str(80), body: str(1000, true) },
-  "notify.template.save": { id: str(128), name: str(80, false, { clear: true }), title: str(80), body: str(1000, true), target: anyOf(["all", "user", "users", "premium", "free"], true), uid: str(128), uids: strList(500, 128), schedule: obj(true), enabled: bool() },
+  "notify.template.save": { id: str(128), name: str(80, false, { clear: true }), title: str(80), body: str(1000, true), target: anyOf(["all", "user", "users", "premium", "free"], true), uid: str(128), uids: strList(500, 128), platform: anyOf(["all", "android", "ios"]), versionOp: anyOf(["any", "gt", "lt", "eq", "in"]), versions: strList(50, 32), schedule: obj(true), enabled: bool() },
   "notify.template.delete": { id: str(128, true) },
   "notify.template.send": { id: str(128, true) },
   "user.auth": { uid: str(128, true) },

@@ -57,8 +57,8 @@ function loadVersions() {
 // "App version": every version, newer / older than / exactly one version,
 // or a picked set of versions. The server (adminUsers.onVersion) applies it;
 // an account with no recorded version only gets an "every version" send.
-export function versionControl() {
-  let op = "any", one = "", many = [], known = [];
+export function versionControl({ versionOp = "any", versions = [] } = {}) {
+  let op = versionOp || "any", one = op !== "in" && versions && versions[0] ? versions[0] : "", many = op === "in" ? [...(versions || [])] : [], known = [];
   const pickArea = h("div");
   const label = (x) => `${x.v} · ${t("notif.versionCount", { n: x.n })}`;
   const paint = () => {
@@ -77,7 +77,12 @@ export function versionControl() {
   };
   const opChips = chips(["any", "gt", "lt", "eq", "in"].map((k) => [k, t(`notif.versionOps.${k}`)]), op, (v) => { op = v; paint(); });
   const el = field(t("notif.version"), h("div.stack", { style: { gap: "6px" } }, opChips, pickArea), t("notif.versionHint"));
-  loadVersions().then((list) => { known = list; paint(); }).catch(() => {});
+  loadVersions().then((list) => {
+    // A template's saved version stays pickable even if nobody is on it now.
+    const extra = [...new Set([one, ...many].filter((v) => v && !list.some((x) => x.v === v)))].map((v) => ({ v, n: 0 }));
+    known = [...list, ...extra].sort((a, b) => compareVersions(b.v, a.v));
+    paint();
+  }).catch(() => {});
   return {
     el,
     value: () => (op === "any" ? { versionOp: "any", versions: [] } : { versionOp: op, versions: op === "in" ? many : one ? [one] : [] }),
@@ -200,6 +205,8 @@ export async function mount({ view, actions }) {
     const titleCtl = input({ value: tpl?.title || "", maxLength: 80 });
     const text = textarea({ rows: 4, maxLength: 1000, value: tpl?.body || "" });
     const audience = audienceControl(await ensureUsers(), { target: tpl?.target || "all", uid: tpl?.uid, uids: tpl?.uids });
+    const devices = platformControl(tpl?.platform || "all");
+    const version = versionControl({ versionOp: tpl?.versionOp, versions: tpl?.versions });
     const kindCtl = select(KINDS.map((k) => [k, t(`notif.kinds.${k}`)]), { value: s.kind });
     const atCtl = input({ type: "datetime-local", dir: "ltr", value: s.at ? localInputValue(s.at) : localInputValue(Date.now() + 3600000) });
     const timeCtl = input({ type: "time", dir: "ltr", value: s.time || "09:00" });
@@ -233,6 +240,8 @@ export async function mount({ view, actions }) {
       body: h("div.stack",
         field(t("notif.name"), nameCtl, t("notif.nameHint")),
         audience.el,
+        devices.el,
+        version.el,
         presetPicker(titleCtl, text),
         field(t("common.title"), withEmoji(titleCtl)), field(t("common.body"), withEmoji(text)),
         // When, the time and the day side by side; they wrap on a narrow
@@ -252,7 +261,7 @@ export async function mount({ view, actions }) {
           if (kind === "weekly") schedule.weekdays = [...chosen];
           if (kind === "monthly") schedule.dayOfMonth = Number(dayCtl.value);
           if (!text.value.trim()) return toast(t("notif.needBody"), "error");
-          const problem = audience.check();
+          const problem = audience.check() || version.check();
           if (problem) return toast(problem, "error");
           const { target, uid, uids } = audience.value();
           try {
@@ -260,6 +269,7 @@ export async function mount({ view, actions }) {
               ...(tpl ? { id: tpl.id } : {}),
               name: nameCtl.value.trim(), title: titleCtl.value.trim(), body: text.value.trim(),
               target, ...(uid ? { uid } : {}), ...(uids ? { uids } : {}),
+              platform: devices.value(), ...version.value(),
               schedule, enabled,
             });
             toast(r.nextRunAt ? t("notif.savedNext", { date: fmtDate(new Date(r.nextRunAt)) }) : t("notif.saved"), "ok");
@@ -281,7 +291,7 @@ export async function mount({ view, actions }) {
 
   async function setEnabled(tpl, on) {
     try {
-      await call("notify.template.save", { id: tpl.id, name: tpl.name, title: tpl.title, body: tpl.body, target: tpl.target, uid: tpl.uid || undefined, uids: tpl.uids || undefined, schedule: tpl.schedule, enabled: on });
+      await call("notify.template.save", { id: tpl.id, name: tpl.name, title: tpl.title, body: tpl.body, target: tpl.target, uid: tpl.uid || undefined, uids: tpl.uids || undefined, platform: tpl.platform || "all", versionOp: tpl.versionOp || "any", versions: tpl.versions || [], schedule: tpl.schedule, enabled: on });
     } catch (e) { toastError(e); }
   }
 
