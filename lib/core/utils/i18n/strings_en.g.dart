@@ -385,6 +385,9 @@ class _Translations$settings$en extends Translations$settings$he {
 	@override String get dangerZone => 'Danger zone';
 	@override String get deleteAccount => 'Delete account';
 	@override String get deleteAccountHint => 'Permanently delete the account and everything in it';
+	@override String get rateApp => 'Rate us in the store';
+	@override String get rateAppHint => 'A few stars and a kind word help others find us';
+	@override String get rateAppFailed => 'We couldn\'t open the store. Please try again later.';
 	@override String get deleteAccountTitle => 'Delete the account for good?';
 	@override String get deleteAccountBody => 'Your account, recipes, books, meal plans, grocery lists, receipts, photos, posts and replies will be permanently deleted from our servers and from this device and cannot be recovered. What you shared is removed from the people you shared it with. An active subscription is not cancelled automatically: cancel it in the App Store or Google Play.';
 	@override String get deleteAccountConfirm => 'Delete permanently';
@@ -2205,6 +2208,7 @@ class _Translations$featureName$en extends Translations$featureName$he {
 	@override String get webCheckoutIntl => 'Buy on the web (abroad)';
 	@override String get whatsappBot => 'WhatsApp grocery bot';
 	@override String get profanityFilter => 'Community swear filter';
+	@override String get rateApp => 'Rate-us button';
 }
 
 // Path: adminConfig
@@ -3322,6 +3326,9 @@ extension on TranslationsEn {
 			'settings.dangerZone' => 'Danger zone',
 			'settings.deleteAccount' => 'Delete account',
 			'settings.deleteAccountHint' => 'Permanently delete the account and everything in it',
+			'settings.rateApp' => 'Rate us in the store',
+			'settings.rateAppHint' => 'A few stars and a kind word help others find us',
+			'settings.rateAppFailed' => 'We couldn\'t open the store. Please try again later.',
 			'settings.deleteAccountTitle' => 'Delete the account for good?',
 			'settings.deleteAccountBody' => 'Your account, recipes, books, meal plans, grocery lists, receipts, photos, posts and replies will be permanently deleted from our servers and from this device and cannot be recovered. What you shared is removed from the people you shared it with. An active subscription is not cancelled automatically: cancel it in the App Store or Google Play.',
 			'settings.deleteAccountConfirm' => 'Delete permanently',
@@ -3608,11 +3615,11 @@ extension on TranslationsEn {
 			'community.offensiveText' => 'Swear words and offensive language can\'t be posted. Please rephrase.',
 			'sharing.title' => 'Share recipe',
 			'sharing.contactLabel' => 'Email or phone of the person',
+			_ => null,
+		} ?? switch (path) {
 			'sharing.contactHint' => 'name@example.com or 05…',
 			'sharing.roleTitle' => 'Permission',
 			'sharing.roleViewer' => 'View only',
-			_ => null,
-		} ?? switch (path) {
 			'sharing.roleViewerHint' => 'Can see the recipe, not change it',
 			'sharing.roleEditor' => 'Edit',
 			'sharing.roleEditorHint' => 'Their changes show up for you too',
@@ -4122,11 +4129,11 @@ extension on TranslationsEn {
 			'unit.tablespoon' => 'tbsp',
 			'unit.cup' => 'cup',
 			'unit.unit' => 'unit',
+			_ => null,
+		} ?? switch (path) {
 			'unit.pinch' => 'pinch',
 			'unit.unspecified' => '—',
 			'image.add' => 'Add a photo',
-			_ => null,
-		} ?? switch (path) {
 			'image.change' => 'Change photo',
 			'image.gallery' => 'Choose from gallery',
 			'image.camera' => 'Take a photo',
@@ -4636,11 +4643,11 @@ extension on TranslationsEn {
 			'adminDashboard.subHistory.steps.trial' => 'Started a trial',
 			'adminDashboard.subHistory.steps.renewed' => 'Renewed',
 			'adminDashboard.subHistory.steps.cancelled' => ({required Object date}) => 'Cancelled · Premium until ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.subHistory.steps.cancelledNoDate' => 'Cancelled',
 			'adminDashboard.subHistory.steps.uncancelled' => 'Took the cancellation back',
 			'adminDashboard.subHistory.steps.ended' => 'Subscription ended',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.subHistory.steps.billingIssue' => 'Billing issue',
 			'adminDashboard.subHistory.steps.changedPlan' => 'Changed plan',
 			'adminDashboard.subHistory.steps.oneTime' => 'One-time purchase',
@@ -5034,6 +5041,7 @@ extension on TranslationsEn {
 			'featureName.webCheckoutIntl' => 'Buy on the web (abroad)',
 			'featureName.whatsappBot' => 'WhatsApp grocery bot',
 			'featureName.profanityFilter' => 'Community swear filter',
+			'featureName.rateApp' => 'Rate-us button',
 			'adminConfig.intro' => 'Every value here is Firebase Remote Config. A change is published to all users at once (default values; console conditions are left as they are).',
 			'adminConfig.loadFailed' => 'Could not load the configuration',
 			'adminConfig.saveFailed' => 'Publishing failed. Check the value and try again',
@@ -5149,12 +5157,12 @@ extension on TranslationsEn {
 			'voiceAssistants.geminiOpensShefi' => 'Opening through Gemini goes to Shefi',
 			'voiceAssistants.geminiOpensShefiHint' => 'Tell Gemini "open Easy Plate" and the app opens straight on a conversation with Shefi, ready to listen. EasyPlate\'s microphone stays closed until then. Opening from the app\'s icon still goes to the home screen.',
 			'voiceAssistants.geminiPanel' => 'As a floating panel',
+			_ => null,
+		} ?? switch (path) {
 			'voiceAssistants.geminiPanelHint' => 'Shefi opens as a floating panel at the bottom of the screen, over whatever was open, instead of opening the app. Tap outside it to go back.',
 			'adminUser.open' => 'Full details',
 			'adminUser.tabOverview' => 'Overview',
 			'adminUser.tabActivity' => 'Activity',
-			_ => null,
-		} ?? switch (path) {
 			'adminUser.tabContent' => 'Content',
 			'adminUser.tabPublished' => 'Published',
 			'adminUser.tabMore' => 'More',

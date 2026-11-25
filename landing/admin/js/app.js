@@ -38,7 +38,7 @@ const ICONS = {
 
 const ROUTES = [
   { key: "dashboard", path: /^\/dashboard$/, view: dashboard },
-  { key: "users", path: /^\/users$/, view: users },
+  { key: "users", path: /^\/users(?:\?f=(\w+))?$/, view: users },
   { key: "users", path: /^\/users\/([^/]+)$/, view: user, title: () => t("user.profile") },
   { key: "community", path: /^\/community(?:\/([^/]+))?$/, view: community },
   { key: "recipes", path: /^\/recipes$/, view: recipes },

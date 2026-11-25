@@ -151,6 +151,10 @@ html[dir="rtl"] .switch.on::after { transform: translateX(-18px); }
 .tile .value { font-size: 24px; font-weight: 800; margin-top: 2px; letter-spacing: -0.02em; }
 .tile .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 .tile.accent .value { color: var(--mint); }
+.legend-pick, .row.pick { cursor: pointer; border-radius: 6px; padding: 2px 4px; }
+.row.pick:hover, .row.pick:focus-visible { background: rgba(255,255,255,0.06); outline: none; }
+.tile.link { cursor: pointer; transition: border-color .15s, background .15s; }
+.tile.link:hover, .tile.link:focus-visible { border-color: var(--accent, #7c5cff); outline: none; }
 .table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg2); }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th, td { padding: 10px 12px; text-align: start; border-bottom: 1px solid var(--line); vertical-align: middle; }

@@ -834,6 +834,15 @@ class Translations$settings$he {
 	/// he: 'מחיקה לצמיתות של החשבון וכל המידע שבו'
 	String get deleteAccountHint => 'מחיקה לצמיתות של החשבון וכל המידע שבו';
 
+	/// he: 'דרגו אותנו בחנות'
+	String get rateApp => 'דרגו אותנו בחנות';
+
+	/// he: 'כמה כוכבים ומילה טובה עוזרים לאחרים למצוא אותנו'
+	String get rateAppHint => 'כמה כוכבים ומילה טובה עוזרים לאחרים למצוא אותנו';
+
+	/// he: 'לא הצלחנו לפתוח את החנות. נסו שוב מאוחר יותר.'
+	String get rateAppFailed => 'לא הצלחנו לפתוח את החנות. נסו שוב מאוחר יותר.';
+
 	/// he: 'למחוק את החשבון לצמיתות?'
 	String get deleteAccountTitle => 'למחוק את החשבון לצמיתות?';
 
@@ -5579,6 +5588,9 @@ class Translations$featureName$he {
 
 	/// he: 'סינון קללות בקהילה'
 	String get profanityFilter => 'סינון קללות בקהילה';
+
+	/// he: 'כפתור דירוג בחנות'
+	String get rateApp => 'כפתור דירוג בחנות';
 }
 
 // Path: adminConfig
@@ -7559,6 +7571,9 @@ extension on Translations {
 			'settings.dangerZone' => 'אזור מסוכן',
 			'settings.deleteAccount' => 'מחיקת החשבון',
 			'settings.deleteAccountHint' => 'מחיקה לצמיתות של החשבון וכל המידע שבו',
+			'settings.rateApp' => 'דרגו אותנו בחנות',
+			'settings.rateAppHint' => 'כמה כוכבים ומילה טובה עוזרים לאחרים למצוא אותנו',
+			'settings.rateAppFailed' => 'לא הצלחנו לפתוח את החנות. נסו שוב מאוחר יותר.',
 			'settings.deleteAccountTitle' => 'למחוק את החשבון לצמיתות?',
 			'settings.deleteAccountBody' => 'החשבון, המתכונים, הספרים, התפריטים, רשימות הקניות, הקבלות, התמונות, הפוסטים והתגובות שלכם יימחקו לצמיתות משרתינו ומהמכשיר הזה, ואי אפשר יהיה לשחזר אותם. מה ששיתפתם יוסר גם ממי ששיתפתם איתו. מנוי פעיל אינו מתבטל אוטומטית: בטלו אותו ב-App Store או ב-Google Play.',
 			'settings.deleteAccountConfirm' => 'מחיקה לצמיתות',
@@ -7845,11 +7860,11 @@ extension on Translations {
 			'community.offensiveText' => 'אי אפשר לפרסם קללות או מילים פוגעניות. נא לנסח מחדש.',
 			'sharing.title' => 'שיתוף מתכון',
 			'sharing.contactLabel' => 'אימייל או טלפון של השותף/ה',
+			_ => null,
+		} ?? switch (path) {
 			'sharing.contactHint' => 'name@example.com או 05…',
 			'sharing.roleTitle' => 'הרשאה',
 			'sharing.roleViewer' => 'צפייה בלבד',
-			_ => null,
-		} ?? switch (path) {
 			'sharing.roleViewerHint' => 'רואה את המתכון, לא יכול/ה לשנות אותו',
 			'sharing.roleEditor' => 'עריכה',
 			'sharing.roleEditorHint' => 'שינויים שלו/ה יופיעו גם אצלכם',
@@ -8359,11 +8374,11 @@ extension on Translations {
 			'unit.tablespoon' => 'כף',
 			'unit.cup' => 'כוס',
 			'unit.unit' => 'יחידה',
+			_ => null,
+		} ?? switch (path) {
 			'unit.pinch' => 'קורט',
 			'unit.unspecified' => '—',
 			'image.add' => 'הוספת תמונה',
-			_ => null,
-		} ?? switch (path) {
 			'image.change' => 'שינוי תמונה',
 			'image.gallery' => 'בחירה מהגלריה',
 			'image.camera' => 'צילום תמונה',
@@ -8873,11 +8888,11 @@ extension on Translations {
 			'adminDashboard.subHistory.steps.trial' => 'התחיל תקופת ניסיון',
 			'adminDashboard.subHistory.steps.renewed' => 'חידוש',
 			'adminDashboard.subHistory.steps.cancelled' => ({required Object date}) => 'ביטל · פרימיום עד ${date}',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.subHistory.steps.cancelledNoDate' => 'ביטל',
 			'adminDashboard.subHistory.steps.uncancelled' => 'חזר בו מהביטול',
 			'adminDashboard.subHistory.steps.ended' => 'המנוי הסתיים',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.subHistory.steps.billingIssue' => 'בעיית חיוב',
 			'adminDashboard.subHistory.steps.changedPlan' => 'החליף חבילה',
 			'adminDashboard.subHistory.steps.oneTime' => 'רכישה חד־פעמית',
@@ -9271,6 +9286,7 @@ extension on Translations {
 			'featureName.webCheckoutIntl' => 'רכישה באתר (חו"ל)',
 			'featureName.whatsappBot' => 'בוט וואטסאפ לרשימת קניות',
 			'featureName.profanityFilter' => 'סינון קללות בקהילה',
+			'featureName.rateApp' => 'כפתור דירוג בחנות',
 			'adminConfig.intro' => 'כל ערך כאן הוא ה-Remote Config של Firebase. שינוי מתפרסם מיד לכל המשתמשים (ערכי ברירת המחדל; תנאים בקונסול נשארים כפי שהם).',
 			'adminConfig.loadFailed' => 'לא הצלחנו לטעון את התצורה',
 			'adminConfig.saveFailed' => 'הפרסום נכשל. בדקו את הערך ונסו שוב',
@@ -9386,12 +9402,12 @@ extension on Translations {
 			'voiceAssistants.geminiOpensShefi' => 'פתיחה דרך Gemini נכנסת לשפי',
 			'voiceAssistants.geminiOpensShefiHint' => 'אומרים ל-Gemini "פתח את Easy Plate", והאפליקציה נפתחת ישר בשיחה עם שפי, מוכן להקשיב. המיקרופון של EasyPlate לא פתוח לפני כן. פתיחה רגילה מהאייקון נשארת למסך הבית.',
 			'voiceAssistants.geminiPanel' => 'כחלון צף',
+			_ => null,
+		} ?? switch (path) {
 			'voiceAssistants.geminiPanelHint' => 'שפי נפתח כחלון צף בתחתית המסך, מעל מה שהיה פתוח, ולא כאפליקציה. לחיצה מחוץ לחלון מחזירה אותך למה שהיית בו.',
 			'adminUser.open' => 'פרטים מלאים',
 			'adminUser.tabOverview' => 'סקירה',
 			'adminUser.tabActivity' => 'פעילות',
-			_ => null,
-		} ?? switch (path) {
 			'adminUser.tabContent' => 'תוכן',
 			'adminUser.tabPublished' => 'פרסומים',
 			'adminUser.tabMore' => 'עוד',

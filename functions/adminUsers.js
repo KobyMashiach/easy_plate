@@ -296,6 +296,44 @@ function onPlatform({ platform = "all", accountPlatform = "" }) {
   return String(accountPlatform || "").toLowerCase() === platform;
 }
 
+// Pure: an app version as numbers, "1.2.0+22" -> [1, 2, 0]; null when it
+// is not a dotted version at all.
+function parseVersion(v) {
+  const core = String(v || "").trim().split("+")[0];
+  if (!/^\d+(\.\d+)*$/.test(core)) return null;
+  return core.split(".").map(Number);
+}
+
+// Pure: -1 / 0 / 1, missing parts read as 0 (1.2 == 1.2.0).
+function compareVersions(a, b) {
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const d = (a[i] || 0) - (b[i] || 0);
+    if (d) return d < 0 ? -1 : 1;
+  }
+  return 0;
+}
+
+// Pure: whether an account's app version (users/{uid}.appVersion, the last
+// build it was opened on) is in a broadcast's version choice.
+//   any  every account, also those with no version recorded
+//   gt   newer than versions[0]       lt  older than versions[0]
+//   eq   exactly versions[0]          in  any one of versions
+// Any other choice leaves out an account whose version is unknown.
+const VERSION_OPS = ["any", "gt", "lt", "eq", "in"];
+function onVersion({ op = "any", versions = [], accountVersion = "" }) {
+  if (!op || op === "any") return true;
+  const mine = parseVersion(accountVersion);
+  if (!mine) return false;
+  const wanted = (versions || []).map(parseVersion).filter(Boolean);
+  if (!wanted.length) return false;
+  if (op === "in") return wanted.some((v) => compareVersions(mine, v) === 0);
+  const c = compareVersions(mine, wanted[0]);
+  if (op === "gt") return c > 0;
+  if (op === "lt") return c < 0;
+  if (op === "eq") return c === 0;
+  return false;
+}
+
 // Accounts per page of a broadcast: one batch of inbox items (under
 // Firestore's 500 writes) and one multicast (FCM takes 500 tokens).
 const BROADCAST_PAGE = 400;
@@ -314,6 +352,7 @@ function broadcastItemId(runKey) {
 // call without them (the console's "send now") runs to the end as before.
 async function notifyAll({
   fromUid, title, message, audience = "all", uids = null, platform = "all",
+  versionOp = "any", versions = [],
   resume = null, deadline = null, onProgress = null, runKey = null,
   db = admin.firestore(), messaging = null, pushFlag = null,
 }) {
@@ -331,7 +370,7 @@ async function notifyAll({
   let cursor = (resume && typeof resume.cursor === "string" && resume.cursor) || null;
 
   for (;;) {
-    let query = db.collection("users").orderBy(admin.firestore.FieldPath.documentId()).select("pushToken", "platform").limit(BROADCAST_PAGE);
+    let query = db.collection("users").orderBy(admin.firestore.FieldPath.documentId()).select("pushToken", "platform", "appVersion").limit(BROADCAST_PAGE);
     if (cursor) query = query.startAfter(cursor);
     const page = await query.get();
     if (page.empty) break;
@@ -343,6 +382,7 @@ async function notifyAll({
     }
     const premiumOf = (uid) => remoteFlags.isPremium(entitlementByUid.get(uid));
     const targets = page.docs.filter((doc) => onPlatform({ platform, accountPlatform: doc.get("platform") })
+      && onVersion({ op: versionOp, versions, accountVersion: doc.get("appVersion") })
       && inAudience({ audience, uid: doc.id, uidSet, premium: premiumOf(doc.id) }));
 
     // Each account's notification choices, read in bounded parallel groups:
@@ -490,4 +530,4 @@ exports.adminUsers = onRequest(
 
 // The account actions are shared with adminPanel.js (the web console), which
 // adds its own actions on top of the same checks.
-exports.internals = { claimsWithDisabled, setDisabledClaim, parseRequest, validId, isAdmin, remove, deleteInteractionOwners, disable, enable, releaseSession, notifyOne, notifyAll, inAudience, onPlatform, PLATFORMS, broadcastItemId, directSendRefusal, AUDIENCES, BROADCAST_PAGE, DIRECT_SEND_MAX };
+exports.internals = { claimsWithDisabled, setDisabledClaim, parseRequest, validId, isAdmin, remove, deleteInteractionOwners, disable, enable, releaseSession, notifyOne, notifyAll, inAudience, onPlatform, PLATFORMS, onVersion, parseVersion, compareVersions, VERSION_OPS, broadcastItemId, directSendRefusal, AUDIENCES, BROADCAST_PAGE, DIRECT_SEND_MAX };

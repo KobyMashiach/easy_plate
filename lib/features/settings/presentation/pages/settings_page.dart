@@ -22,6 +22,7 @@ import '../widgets/settings_widgets.dart';
 import '../../../../core/features/feature_gate.dart';
 import '../../../../core/services/account_deletion_guard.dart';
 import '../../../../core/services/presence_service.dart';
+import '../../../../core/services/store_review_service.dart';
 import '../../../auth/domain/repositories/auth_repository.dart';
 import '../../../auth/presentation/widgets/session_takeover_sheet.dart';
 import '../../data/account_deletion_remote_datasource.dart';
@@ -193,6 +194,16 @@ class _SettingsBody extends StatelessWidget {
             child: const TextSizeSelector(),
           ),
         ),
+        // Rate us: the store's own review page (stars + text).
+        FeatureGate(
+          feature: FeaturesFlags.rateApp,
+          child: SettingsNavRow(
+            icon: Icons.star_rate_rounded,
+            label: t.settings.rateApp,
+            hint: t.settings.rateAppHint,
+            onTap: () => _rateApp(context),
+          ),
+        ),
         // The stores require account deletion to be reachable in the app.
         // No feature flag on purpose: it may never be hidden.
         SettingsGroupLabel(t.settings.dangerZone),
@@ -208,6 +219,14 @@ class _SettingsBody extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+/// Opens the store's review page; a store that would not open says so.
+Future<void> _rateApp(BuildContext context) async {
+  final opened = await StoreReviewService().openReviewPage();
+  if (!opened && context.mounted) {
+    AppDialog.error(message: t.settings.rateAppFailed).show(context);
   }
 }
 

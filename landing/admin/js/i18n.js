@@ -36,7 +36,7 @@ const en = {
     targets: { "tab:recipes": "Recipes tab", "tab:library": "Library tab", "tab:mealPlan": "Meal plan tab", "tab:groceries": "Groceries tab", "tab:community": "Community tab", ingestion: "Add a recipe", assistant: "Shefi", price_book: "Price book", settings: "Settings", preferences: "Preferences", notification_settings: "Notification settings", account_menu: "Account", notifications: "Inbox", profile_edit: "Profile", sharing: "Sharing", household: "Household", join_code: "Join with a code", scan_code: "Scan a code", home_widgets: "Home widgets", wake_word: "Hey Shefi", support: "Support", help: "Help", premium: "Premium", tutorial: "Guide" },
   },
   notif: {
-    platform: "Devices", platforms: { all: "Everyone" }, platformOnly: "{p} only", tabSent: "Sent", tabTemplates: "Templates", filterAll: "All", toAll: "Everyone", toUser: "One user", user: "User", pickUser: "Pick a user", target: "Send to",
+    platform: "Devices", platforms: { all: "Everyone" }, platformOnly: "{p} only", version: "App version", versionOps: {"any": "All", "gt": "Newer than", "lt": "Older than", "eq": "Exactly", "in": "Specific versions"}, versionPick: "Pick a version", versionNeed: "Pick at least one version", versionSuffix: "version {op} {v}", versionHint: "Accounts with no recorded version are left out. Each account counts as the last version it was opened on.", versionCount: "{n} accounts", versionLoading: "loading versions…", tabSent: "Sent", tabTemplates: "Templates", filterAll: "All", toAll: "Everyone", toUser: "One user", user: "User", pickUser: "Pick a user", target: "Send to",
     sendNow: "Send a notification", sendNowShort: "Send now", newTemplate: "New template", editTemplate: "Edit template", deleteTemplate: "Delete this template?",
     sendTemplateNow: "Send “{name}” now?", confirmAll: "This goes to every account.", needBody: "Write the text first.", sentOne: "Sent", saved: "Saved", savedNext: "Saved — next send {date}",
     name: "Template name", nameHint: "Only you see it", when: "When", at: "Date and time", time: "Time", israelTime: "Israel time", weekdays: "Days", dayOfMonth: "Day of the month", dayOfMonthHint: "A shorter month uses its last day",
@@ -49,6 +49,8 @@ const en = {
     targets: { all: "Everyone", premium: "All Premium users", free: "All free users", users: "Picked users", user: "One user" },
     users: "Users", pickUsers: "Pick at least one user", pickedCount: "{n} picked", usersCount: "{n} users", confirmUsers: "This goes to {n} picked users.",
     confirm: { all: "This goes to every account.", premium: "This goes to every account with active Premium.", free: "This goes to every account without Premium." },
+    preset: "Ready-made message", presetPick: "Pick a ready-made message…", presetBuiltIn: "Ready-made", presetMine: "My templates", presetHint: "Fills the title and text; you can still edit them",
+    presets: { update: { label: "New version", title: "A new version is out 🎉", body: "Update EasyPlate from the store to get the latest improvements and fixes." }, rate: { label: "Rate us", title: "Enjoying EasyPlate? ⭐", body: "A quick rating in the store helps us a lot — thank you!" }, fixed: { label: "Issue fixed", title: "The issue is fixed ✅", body: "Thanks for reporting it! Update the app and let us know if everything works." }, maintenance: { label: "Maintenance", title: "Short maintenance 🛠️", body: "The app may be briefly unavailable soon. Your recipes are safe — thanks for your patience!" }, cook: { label: "Cooking idea", title: "What's cooking today? 🍳", body: "Tell Shefi what's in your fridge and get a recipe idea in seconds." } },
   },
   common: {
     emojiSearch: "Search emoji (smile, heart, pizza…)", emoji: "Emoji", tooLong: "No room left in this field", save: "Save", cancel: "Cancel", delete: "Delete", edit: "Edit", close: "Close", confirm: "Confirm", yes: "Yes", no: "No",
@@ -67,13 +69,13 @@ const en = {
     users: "Accounts", newUsers: "New accounts", premium: "Premium", disabled: "Blocked", online: "Online now", withPush: "With push token",
     payments: "Payments", sandbox: "{n} sandbox skipped", aiCost: "AI cost", aiCalls: "AI calls", tokens: "Tokens", cacheHits: "Cache hits",
     recipes: "Shared recipes", posts: "Threads", tickets: "Tickets", personas: "Personas", households: "Households",
-    byPlatform: "By platform", byVersion: "By app version", byModel: "By model", byKind: "By feature", signups: "Sign-ups per day",
+    byPlatform: "By platform", byVersion: "By app version", byModel: "By model", byKind: "By feature", signups: "User sign-ups per day",
     dailyCost: "AI cost per day", topUsers: "Accounts by AI cost", syncPricing: "Sync prices", synced: "Prices and rate refreshed",
     costNote: "Costs in ₪ at {rate} ₪/$ (prices {source}, updated {when}).", searches: "Searches", cost: "Cost", calls: "Calls",
     input: "In", output: "Out", cached: "Cached", noData: "No data for this range.", unpaid: "no payments", calc: "{calls} calls · {tokens} tokens",
   },
   users: {
-    filter: { all: "All", online: "Online", premium: "Premium", disabled: "Blocked", session: "With device session" },
+    filter: { all: "All", online: "Online", premium: "Premium", disabled: "Blocked", session: "With device session", web: "Web" },
     online: "Online", offline: "Offline", lastSeen: "Last seen", device: "Device", version: "Version", session: "Session", sessionUntil: "until {date}", permission: "Permission", permissionAdmin: "Admin", permissionUser: "User", permissionHint: "An administrator has the whole console, the support inbox and every account's data, and no device limit. Your own permission cannot be changed here.", permissionSuperuser: "Superuser", permissionSuperuserHint: "A superuser sees every feature, Premium ones included, whatever the flags say, and has no device limit. No administrator powers.", hardwareId: "Phone id (hash)", releaseRequest: "Sign-out request", takeoverAt: "New device gets in at {date}", declined: "declined",
     noSession: "no session", premium: "Premium", free: "Free", disabled: "Blocked", broadcast: "Broadcast", broadcastTitle: "Message to every account",
     broadcastSent: "{items} inbox items, {sent} pushes sent, {failed} failed", count: "{n} accounts", joined: "Joined", persona: "Persona",
@@ -194,6 +196,12 @@ const en = {
     categories: { recipes: "Recipes", books: "Books", shopping: "Shopping", assistant: "Shefi", translate: "Translation", admin: "Console", other: "Other" },
     actions: { recipe_text: "Recipe from text", recipe_photo: "Recipe from a photo", recipe_pdf: "Recipe from a PDF", recipe_audio: "Recipe from a recording", recipe_file: "Recipe from a file", recipe_url: "Recipe from a link", recipe_video: "Recipe from a video", recipe_generate: "New recipe generated", recipe_refine: "Recipe improved", recipe_search: "Recipe web search", recipe_suggest: "Recipe suggestions", nutrition: "Nutrition values", receipt_scan: "Receipt scan", image_recipe: "Picture for a recipe", image_book_cover: "Book cover", image_other: "Picture", assistant_chat: "Chat with Shefi", translate: "Content translation", whatsapp: "WhatsApp bot", admin: "Console content", other: "Other" },
   },
+  payments: {
+    when: "Date", store: "Store", type: "Event", product: "Product", amount: "Amount",
+  },
+  revenue: {
+    title: "Revenue", byStore: "Revenue by store", byPlatform: "Revenue by platform", google: "Google Play", apple: "App Store", web: "Web", storeNote: "The store that charged the payment.", platformNote: "The device the payer uses today (as on the Accounts page), not where they bought.", note: "Real payments in the selected range, in ₪ (USD at {rate}). Sandbox and admin grants are left out.", none: "No payments in this range",
+  },
   os: {
     title: "Users and Premium by OS", os: "System", users: "Users", premium: "Premium", free: "Free", pctPremium: "% Premium", pctUsers: "% of all users", pctAllPremium: "% of all Premium", other: "Other / unknown", total: "Total",
   },
@@ -227,7 +235,7 @@ const he = {
     targets: { "tab:recipes": "טאב מתכונים", "tab:library": "טאב ספרייה", "tab:mealPlan": "טאב תפריטים", "tab:groceries": "טאב קניות", "tab:community": "טאב קהילה", ingestion: "הוספת מתכון", assistant: "שפי", price_book: "ספר מחירים", settings: "הגדרות", preferences: "העדפות", notification_settings: "הגדרות התראות", account_menu: "חשבון", notifications: "תיבת הודעות", profile_edit: "פרופיל", sharing: "שיתוף", household: "חשבון משותף", join_code: "הצטרפות עם קוד", scan_code: "סריקת קוד", home_widgets: "ווידג'טים", wake_word: "היי שפי", support: "תמיכה", help: "עזרה", premium: "פרימיום", tutorial: "מדריך" },
   },
   notif: {
-    platform: "מכשירים", platforms: { all: "כולם" }, platformOnly: "{p} בלבד", tabSent: "נשלחו", tabTemplates: "תבניות", filterAll: "הכול", toAll: "לכולם", toUser: "למשתמש", user: "משתמש", pickUser: "בחירת משתמש", target: "למי",
+    platform: "מכשירים", platforms: { all: "כולם" }, platformOnly: "{p} בלבד", version: "גרסת אפליקציה", versionOps: {"any": "כל הגרסאות", "gt": "גדולה מ-", "lt": "קטנה מ-", "eq": "שווה ל-", "in": "גרסאות ספציפיות"}, versionPick: "בחירת גרסה", versionNeed: "צריך לבחור לפחות גרסה אחת", versionSuffix: "גרסה {op} {v}", versionHint: "חשבון בלי גרסה רשומה לא יקבל. כל חשבון נספר לפי הגרסה האחרונה שבה נפתחה האפליקציה.", versionCount: "{n} חשבונות", versionLoading: "טוען גרסאות…", tabSent: "נשלחו", tabTemplates: "תבניות", filterAll: "הכול", toAll: "לכולם", toUser: "למשתמש", user: "משתמש", pickUser: "בחירת משתמש", target: "למי",
     sendNow: "שליחת התראה", sendNowShort: "שלח עכשיו", newTemplate: "תבנית חדשה", editTemplate: "עריכת תבנית", deleteTemplate: "למחוק את התבנית?",
     sendTemplateNow: "לשלוח עכשיו את “{name}”?", confirmAll: "זה יישלח לכל החשבונות.", needBody: "צריך לכתוב טקסט.", sentOne: "נשלח", saved: "נשמר", savedNext: "נשמר — השליחה הבאה {date}",
     name: "שם התבנית", nameHint: "רק אתה רואה אותו", when: "מתי", at: "תאריך ושעה", time: "שעה", israelTime: "שעון ישראל", weekdays: "ימים", dayOfMonth: "יום בחודש", dayOfMonthHint: "בחודש קצר יותר — ביום האחרון שלו",
@@ -240,6 +248,8 @@ const he = {
     targets: { all: "כולם", premium: "כל משתמשי הפרימיום", free: "כל המשתמשים החינמיים", users: "בחירת משתמשים", user: "משתמש אחד" },
     users: "משתמשים", pickUsers: "צריך לבחור לפחות משתמש אחד", pickedCount: "{n} נבחרו", usersCount: "{n} משתמשים", confirmUsers: "זה יישלח ל-{n} המשתמשים שנבחרו.",
     confirm: { all: "זה יישלח לכל החשבונות.", premium: "זה יישלח לכל החשבונות עם פרימיום פעיל.", free: "זה יישלח לכל החשבונות בלי פרימיום." },
+    preset: "הודעה מוכנה", presetPick: "בחירת הודעה מוכנה…", presetBuiltIn: "הודעות מוכנות", presetMine: "התבניות שלי", presetHint: "ממלא את הכותרת והטקסט, ואפשר לערוך לפני השליחה",
+    presets: { update: { label: "גרסה חדשה", title: "גרסה חדשה זמינה 🎉", body: "עדכנו את EasyPlate בחנות כדי לקבל את השיפורים והתיקונים האחרונים." }, rate: { label: "בקשת דירוג", title: "נהנים מ-EasyPlate? ⭐", body: "נשמח אם תדרגו אותנו בחנות — זה עוזר לנו מאוד. תודה!" }, fixed: { label: "התקלה תוקנה", title: "התקלה תוקנה ✅", body: "תודה שדיווחת! עדכנו את האפליקציה ונשמח לשמוע אם הכול עובד." }, maintenance: { label: "תחזוקה", title: "עבודות תחזוקה קצרות 🛠️", body: "בזמן הקרוב ייתכנו שיבושים קצרים באפליקציה. המתכונים שלך שמורים, תודה על הסבלנות!" }, cook: { label: "השראה לבישול", title: "מה מבשלים היום? 🍳", body: "ספרו לשפי מה יש לכם במקרר ותקבלו רעיון למתכון תוך שניות." } },
   },
   common: {
     emojiSearch: "חיפוש (חיוך, לב, פיצה…)", emoji: "אימוג׳י", tooLong: "אין מקום בשדה הזה", save: "שמירה", cancel: "ביטול", delete: "מחיקה", edit: "עריכה", close: "סגירה", confirm: "אישור", yes: "כן", no: "לא",
@@ -258,13 +268,13 @@ const he = {
     users: "חשבונות", newUsers: "חשבונות חדשים", premium: "פרימיום", disabled: "חסומים", online: "מחוברים עכשיו", withPush: "עם טוקן פוש",
     payments: "תשלומים", sandbox: "{n} בדיקה (sandbox) דולגו", aiCost: "עלות AI", aiCalls: "קריאות AI", tokens: "טוקנים", cacheHits: "פגיעות cache",
     recipes: "מתכונים משותפים", posts: "שרשורים", tickets: "פניות", personas: "דמויות", households: "חשבונות משותפים",
-    byPlatform: "לפי פלטפורמה", byVersion: "לפי גרסת אפליקציה", byModel: "לפי מודל", byKind: "לפי פיצ׳ר", signups: "הרשמות ליום",
+    byPlatform: "לפי פלטפורמה", byVersion: "לפי גרסת אפליקציה", byModel: "לפי מודל", byKind: "לפי פיצ׳ר", signups: "רישום משתמשים ליום",
     dailyCost: "עלות AI ליום", topUsers: "חשבונות לפי עלות AI", syncPricing: "סנכרון מחירים", synced: "המחירים והשער עודכנו",
     costNote: "העלויות ב-₪ לפי {rate} ₪/$ (מחירים {source}, עודכן {when}).", searches: "חיפושים", cost: "עלות", calls: "קריאות",
     input: "קלט", output: "פלט", cached: "מטמון", noData: "אין נתונים לטווח הזה.", unpaid: "אין תשלומים", calc: "{calls} קריאות · {tokens} טוקנים",
   },
   users: {
-    filter: { all: "הכול", online: "מחוברים", premium: "פרימיום", disabled: "חסומים", session: "עם סשן מכשיר" },
+    filter: { all: "הכול", online: "מחוברים", premium: "פרימיום", disabled: "חסומים", session: "עם סשן מכשיר", web: "אתר" },
     online: "מחובר", offline: "לא מחובר", lastSeen: "נראה לאחרונה", device: "מכשיר", version: "גרסה", session: "סשן", sessionUntil: "עד {date}", permission: "הרשאה", permissionAdmin: "מנהל", permissionUser: "משתמש", permissionHint: "מנהל מקבל את כל הקונסולה, את פניות התמיכה ואת הנתונים של כל חשבון, בלי הגבלת מכשירים. את ההרשאה של עצמך אי אפשר לשנות כאן.", permissionSuperuser: "סופר-משתמש", permissionSuperuserHint: "סופר-משתמש רואה את כל הפיצ'רים, כולל פרימיום, בלי קשר לדגלים, ובלי הגבלת מכשירים. בלי סמכויות מנהל.", hardwareId: "מזהה טלפון (hash)", releaseRequest: "בקשת התנתקות", takeoverAt: "המכשיר החדש ייכנס ב-{date}", declined: "נדחתה",
     noSession: "אין סשן", premium: "פרימיום", free: "חינמי", disabled: "חסום", broadcast: "הודעה לכולם", broadcastTitle: "הודעה לכל החשבונות",
     broadcastSent: "{items} הודעות בתיבה, {sent} פושים נשלחו, {failed} נכשלו", count: "{n} חשבונות", joined: "הצטרף", persona: "דמות",
@@ -385,6 +395,12 @@ const he = {
     categories: { recipes: "מתכונים", books: "ספרים", shopping: "קניות", assistant: "שפי", translate: "תרגום", admin: "קונסולה", other: "אחר" },
     actions: { recipe_text: "קריאת מתכון מטקסט", recipe_photo: "קריאת מתכון מתמונה", recipe_pdf: "קריאת מתכון מ־PDF", recipe_audio: "קריאת מתכון מהקלטה", recipe_file: "קריאת מתכון מקובץ", recipe_url: "קריאת מתכון מקישור", recipe_video: "קריאת מתכון מסרטון", recipe_generate: "יצירת מתכון חדש", recipe_refine: "שיפור מתכון", recipe_search: "חיפוש מתכונים ברשת", recipe_suggest: "הצעות מתכונים", nutrition: "חישוב ערכים תזונתיים", receipt_scan: "סריקת קבלה", image_recipe: "תמונה למתכון", image_book_cover: "כריכה לספר", image_other: "תמונה", assistant_chat: "שיחה עם שפי", translate: "תרגום תוכן", whatsapp: "בוט וואטסאפ", admin: "תוכן מהקונסולה", other: "אחר" },
   },
+  payments: {
+    when: "תאריך", store: "חנות", type: "אירוע", product: "מוצר", amount: "סכום",
+  },
+  revenue: {
+    title: "הכנסות", byStore: "רווח לפי חנות", byPlatform: "רווח לפי פלטפורמה", google: "Google Play", apple: "App Store", web: "אתר", storeNote: "החנות שגבתה את התשלום.", platformNote: "המכשיר שהמשלם משתמש בו היום (כמו בעמוד החשבונות), לא איפה שקנה.", note: "תשלומים אמיתיים בטווח שנבחר, ב־₪ (דולר לפי {rate}). בלי Sandbox ובלי הענקות מהאדמין.", none: "אין תשלומים בטווח הזה",
+  },
   os: {
     title: "משתמשים ופרימיום לפי מערכת הפעלה", os: "מערכת", users: "משתמשים", premium: "פרימיום", free: "חינמי", pctPremium: "% פרימיום", pctUsers: "% מכלל המשתמשים", pctAllPremium: "% מכלל הפרימיום", other: "אחר / לא ידוע", total: "סה״כ",
   },
@@ -411,7 +427,7 @@ const ar = {
     targets: { "tab:recipes": "تبويب الوصفات", "tab:library": "تبويب المكتبة", "tab:mealPlan": "تبويب القوائم", "tab:groceries": "تبويب المشتريات", "tab:community": "تبويب المجتمع", ingestion: "إضافة وصفة", assistant: "شيفي", price_book: "دفتر الأسعار", settings: "الإعدادات", preferences: "التفضيلات", notification_settings: "إعدادات الإشعارات", account_menu: "الحساب", notifications: "صندوق الوارد", profile_edit: "الملف الشخصي", sharing: "المشاركة", household: "الحساب المشترك", join_code: "الانضمام برمز", scan_code: "مسح رمز", home_widgets: "ودجات الشاشة الرئيسية", wake_word: "هاي شيفي", support: "الدعم", help: "المساعدة", premium: "بريميوم", tutorial: "الدليل" },
   },
   notif: {
-    platform: "الأجهزة", platforms: { all: "الجميع" }, platformOnly: "{p} فقط", tabSent: "المُرسلة", tabTemplates: "القوالب", filterAll: "الكل", toAll: "للجميع", toUser: "لمستخدم", user: "المستخدم", pickUser: "اختر مستخدمًا", target: "إلى",
+    platform: "الأجهزة", platforms: { all: "الجميع" }, platformOnly: "{p} فقط", version: "إصدار التطبيق", versionOps: {"any": "كل الإصدارات", "gt": "أحدث من", "lt": "أقدم من", "eq": "يساوي", "in": "إصدارات محددة"}, versionPick: "اختر إصدارًا", versionNeed: "اختر إصدارًا واحدًا على الأقل", versionSuffix: "الإصدار {op} {v}", versionHint: "الحسابات بلا إصدار مسجّل لا تُشمل. يُحسب كل حساب حسب آخر إصدار فُتح عليه.", versionCount: "{n} حسابات", versionLoading: "جارٍ تحميل الإصدارات…", tabSent: "المُرسلة", tabTemplates: "القوالب", filterAll: "الكل", toAll: "للجميع", toUser: "لمستخدم", user: "المستخدم", pickUser: "اختر مستخدمًا", target: "إلى",
     sendNow: "إرسال إشعار", sendNowShort: "أرسل الآن", newTemplate: "قالب جديد", editTemplate: "تعديل القالب", deleteTemplate: "حذف هذا القالب؟",
     sendTemplateNow: "إرسال «{name}» الآن؟", confirmAll: "سيُرسل إلى كل الحسابات.", needBody: "اكتب النص أولًا.", sentOne: "أُرسل", saved: "تم الحفظ", savedNext: "تم الحفظ — الإرسال التالي {date}",
     name: "اسم القالب", nameHint: "تراه أنت فقط", when: "متى", at: "التاريخ والوقت", time: "الوقت", israelTime: "توقيت إسرائيل", weekdays: "الأيام", dayOfMonth: "يوم الشهر", dayOfMonthHint: "في الشهر الأقصر — آخر يوم فيه",
@@ -424,6 +440,8 @@ const ar = {
     targets: { all: "الجميع", premium: "كل مستخدمي بريميوم", free: "كل المستخدمين المجانيين", users: "مستخدمون مختارون", user: "مستخدم واحد" },
     users: "المستخدمون", pickUsers: "اختر مستخدمًا واحدًا على الأقل", pickedCount: "تم اختيار {n}", usersCount: "{n} مستخدمين", confirmUsers: "سيُرسل إلى {n} مستخدمين مختارين.",
     confirm: { all: "سيُرسل إلى كل الحسابات.", premium: "سيُرسل إلى كل الحسابات التي لديها بريميوم فعّال.", free: "سيُرسل إلى كل الحسابات بدون بريميوم." },
+    preset: "رسالة جاهزة", presetPick: "اختر رسالة جاهزة…", presetBuiltIn: "رسائل جاهزة", presetMine: "قوالبي", presetHint: "يملأ العنوان والنص، ويمكن تعديلهما قبل الإرسال",
+    presets: { update: { label: "إصدار جديد", title: "إصدار جديد متاح 🎉", body: "حدّث EasyPlate من المتجر للحصول على أحدث التحسينات والإصلاحات." }, rate: { label: "طلب تقييم", title: "هل تستمتع بـ EasyPlate؟ ⭐", body: "تقييم سريع في المتجر يساعدنا كثيرًا — شكرًا لك!" }, fixed: { label: "تم إصلاح المشكلة", title: "تم إصلاح المشكلة ✅", body: "شكرًا على البلاغ! حدّث التطبيق وأخبرنا إن كان كل شيء يعمل." }, maintenance: { label: "صيانة", title: "صيانة قصيرة 🛠️", body: "قد يتوقف التطبيق لفترة قصيرة قريبًا. وصفاتك محفوظة، شكرًا على صبرك!" }, cook: { label: "فكرة للطبخ", title: "ماذا نطبخ اليوم؟ 🍳", body: "أخبر شيفي بما في ثلاجتك واحصل على فكرة وصفة خلال ثوانٍ." } },
   },
   common: {
     emojiSearch: "بحث (smile, heart…)", emoji: "رموز تعبيرية", tooLong: "لا مساحة متبقية في هذا الحقل", save: "حفظ", cancel: "إلغاء", delete: "حذف", edit: "تعديل", close: "إغلاق", confirm: "تأكيد", yes: "نعم", no: "لا",
@@ -448,7 +466,7 @@ const ar = {
     input: "إدخال", output: "إخراج", cached: "مخزّن", noData: "لا بيانات لهذه الفترة.", unpaid: "لا مدفوعات", calc: "{calls} استدعاء · {tokens} رمز",
   },
   users: {
-    filter: { all: "الكل", online: "متصل", premium: "بريميوم", disabled: "محظور", session: "بجلسة جهاز" },
+    filter: { all: "الكل", online: "متصل", premium: "بريميوم", disabled: "محظور", session: "بجلسة جهاز", web: "الويب" },
     online: "متصل", offline: "غير متصل", lastSeen: "آخر ظهور", device: "الجهاز", version: "الإصدار", session: "الجلسة", sessionUntil: "حتى {date}", permission: "الصلاحية", permissionAdmin: "مسؤول", permissionUser: "مستخدم", permissionHint: "المسؤول يملك وحدة التحكم كاملة وصندوق الدعم وبيانات كل الحسابات، وبلا حد للأجهزة. لا يمكن تغيير صلاحيتك أنت من هنا.", permissionSuperuser: "مستخدم خارق", permissionSuperuserHint: "المستخدم الخارق يرى كل الميزات بما فيها بريميوم مهما كانت الأعلام، وبلا حد للأجهزة. بلا صلاحيات مسؤول.", hardwareId: "معرّف الهاتف (hash)", releaseRequest: "طلب تسجيل خروج", takeoverAt: "يدخل الجهاز الجديد في {date}", declined: "مرفوض",
     noSession: "لا جلسة", premium: "بريميوم", free: "مجاني", disabled: "محظور", broadcast: "رسالة للجميع", broadcastTitle: "رسالة إلى كل الحسابات",
     broadcastSent: "{items} في صناديق الوارد، {sent} إشعارًا أُرسل، {failed} فشل", count: "{n} حسابات", joined: "انضم", persona: "شخصية",
@@ -569,6 +587,12 @@ const ar = {
     categories: { recipes: "الوصفات", books: "الكتب", shopping: "التسوق", assistant: "شيفي", translate: "الترجمة", admin: "لوحة الإدارة", other: "أخرى" },
     actions: { recipe_text: "وصفة من نص", recipe_photo: "وصفة من صورة", recipe_pdf: "وصفة من PDF", recipe_audio: "وصفة من تسجيل", recipe_file: "وصفة من ملف", recipe_url: "وصفة من رابط", recipe_video: "وصفة من فيديو", recipe_generate: "إنشاء وصفة جديدة", recipe_refine: "تحسين وصفة", recipe_search: "بحث وصفات على الويب", recipe_suggest: "اقتراحات وصفات", nutrition: "القيم الغذائية", receipt_scan: "مسح إيصال", image_recipe: "صورة لوصفة", image_book_cover: "غلاف كتاب", image_other: "صورة", assistant_chat: "محادثة مع شيفي", translate: "ترجمة المحتوى", whatsapp: "بوت واتساب", admin: "محتوى من لوحة الإدارة", other: "أخرى" },
   },
+  payments: {
+    when: "التاريخ", store: "المتجر", type: "الحدث", product: "المنتج", amount: "المبلغ",
+  },
+  revenue: {
+    title: "الإيرادات", byStore: "الإيرادات حسب المتجر", byPlatform: "الإيرادات حسب المنصة", google: "Google Play", apple: "App Store", web: "الويب", storeNote: "المتجر الذي حصّل الدفعة.", platformNote: "الجهاز الذي يستخدمه الدافع اليوم (كما في صفحة الحسابات)، وليس مكان الشراء.", note: "دفعات حقيقية في النطاق المحدد، بالشيكل (الدولار بسعر {rate}). بدون Sandbox ومنح المسؤول.", none: "لا توجد دفعات في هذا النطاق",
+  },
   os: {
     title: "المستخدمون وبريميوم حسب نظام التشغيل", os: "النظام", users: "المستخدمون", premium: "بريميوم", free: "مجاني", pctPremium: "% بريميوم", pctUsers: "% من كل المستخدمين", pctAllPremium: "% من كل بريميوم", other: "أخرى / غير معروف", total: "المجموع",
   },
@@ -595,7 +619,7 @@ const fr = {
     targets: { "tab:recipes": "Onglet Recettes", "tab:library": "Onglet Bibliothèque", "tab:mealPlan": "Onglet Menus", "tab:groceries": "Onglet Courses", "tab:community": "Onglet Communauté", ingestion: "Ajouter une recette", assistant: "Shefi", price_book: "Carnet de prix", settings: "Réglages", preferences: "Préférences", notification_settings: "Réglages des notifications", account_menu: "Compte", notifications: "Boîte de réception", profile_edit: "Profil", sharing: "Partage", household: "Compte partagé", join_code: "Rejoindre avec un code", scan_code: "Scanner un code", home_widgets: "Widgets", wake_word: "Hey Shefi", support: "Support", help: "Aide", premium: "Premium", tutorial: "Guide" },
   },
   notif: {
-    platform: "Appareils", platforms: { all: "Tout le monde" }, platformOnly: "{p} uniquement", tabSent: "Envoyées", tabTemplates: "Modèles", filterAll: "Toutes", toAll: "Tout le monde", toUser: "Un utilisateur", user: "Utilisateur", pickUser: "Choisir un utilisateur", target: "Destinataires",
+    platform: "Appareils", platforms: { all: "Tout le monde" }, platformOnly: "{p} uniquement", version: "Version de l’app", versionOps: {"any": "Toutes", "gt": "Plus récente que", "lt": "Plus ancienne que", "eq": "Égale à", "in": "Versions précises"}, versionPick: "Choisir une version", versionNeed: "Choisissez au moins une version", versionSuffix: "version {op} {v}", versionHint: "Les comptes sans version enregistrée sont exclus. Chaque compte compte pour la dernière version ouverte.", versionCount: "{n} comptes", versionLoading: "chargement des versions…", tabSent: "Envoyées", tabTemplates: "Modèles", filterAll: "Toutes", toAll: "Tout le monde", toUser: "Un utilisateur", user: "Utilisateur", pickUser: "Choisir un utilisateur", target: "Destinataires",
     sendNow: "Envoyer une notification", sendNowShort: "Envoyer", newTemplate: "Nouveau modèle", editTemplate: "Modifier le modèle", deleteTemplate: "Supprimer ce modèle ?",
     sendTemplateNow: "Envoyer « {name} » maintenant ?", confirmAll: "Cela part vers tous les comptes.", needBody: "Écrivez d’abord le texte.", sentOne: "Envoyé", saved: "Enregistré", savedNext: "Enregistré — prochain envoi {date}",
     name: "Nom du modèle", nameHint: "Visible par vous seul", when: "Quand", at: "Date et heure", time: "Heure", israelTime: "heure d’Israël", weekdays: "Jours", dayOfMonth: "Jour du mois", dayOfMonthHint: "Un mois plus court utilise son dernier jour",
@@ -608,6 +632,8 @@ const fr = {
     targets: { all: "Tout le monde", premium: "Tous les utilisateurs Premium", free: "Tous les utilisateurs gratuits", users: "Utilisateurs choisis", user: "Un utilisateur" },
     users: "Utilisateurs", pickUsers: "Choisissez au moins un utilisateur", pickedCount: "{n} choisis", usersCount: "{n} utilisateurs", confirmUsers: "Cela part vers {n} utilisateurs choisis.",
     confirm: { all: "Cela part vers tous les comptes.", premium: "Cela part vers tous les comptes Premium actifs.", free: "Cela part vers tous les comptes sans Premium." },
+    preset: "Message prêt", presetPick: "Choisir un message prêt…", presetBuiltIn: "Messages prêts", presetMine: "Mes modèles", presetHint: "Remplit le titre et le texte, modifiables avant l’envoi",
+    presets: { update: { label: "Nouvelle version", title: "Une nouvelle version est là 🎉", body: "Mettez EasyPlate à jour depuis le store pour profiter des dernières améliorations." }, rate: { label: "Demande d’avis", title: "Vous aimez EasyPlate ? ⭐", body: "Une note rapide sur le store nous aide beaucoup — merci !" }, fixed: { label: "Problème corrigé", title: "Le problème est corrigé ✅", body: "Merci pour votre signalement ! Mettez l’app à jour et dites-nous si tout fonctionne." }, maintenance: { label: "Maintenance", title: "Courte maintenance 🛠️", body: "L’app pourrait être brièvement indisponible. Vos recettes sont en sécurité, merci de votre patience !" }, cook: { label: "Idée cuisine", title: "On cuisine quoi aujourd’hui ? 🍳", body: "Dites à Shefi ce qu’il y a dans votre frigo et recevez une idée de recette en quelques secondes." } },
   },
   common: {
     emojiSearch: "Rechercher (smile, heart…)", emoji: "Émoji", tooLong: "Plus de place dans ce champ", save: "Enregistrer", cancel: "Annuler", delete: "Supprimer", edit: "Modifier", close: "Fermer", confirm: "Confirmer", yes: "Oui", no: "Non",
@@ -632,7 +658,7 @@ const fr = {
     input: "Entrée", output: "Sortie", cached: "Cache", noData: "Pas de données pour cette période.", unpaid: "aucun paiement", calc: "{calls} appels · {tokens} jetons",
   },
   users: {
-    filter: { all: "Tous", online: "En ligne", premium: "Premium", disabled: "Bloqués", session: "Avec session" },
+    filter: { all: "Tous", online: "En ligne", premium: "Premium", disabled: "Bloqués", session: "Avec session", web: "Web" },
     online: "En ligne", offline: "Hors ligne", lastSeen: "Vu", device: "Appareil", version: "Version", session: "Session", sessionUntil: "jusqu’au {date}", permission: "Permission", permissionAdmin: "Admin", permissionUser: "Utilisateur", permissionHint: "Un admin dispose de toute la console, de la boîte de support et des données de chaque compte, sans limite d’appareils. Votre propre permission ne se change pas ici.", permissionSuperuser: "Super-utilisateur", permissionSuperuserHint: "Un super-utilisateur voit toutes les fonctionnalités, Premium comprises, quels que soient les flags, sans limite d'appareils. Sans pouvoirs d'administrateur.", hardwareId: "Id du téléphone (hash)", releaseRequest: "Demande de déconnexion", takeoverAt: "Le nouvel appareil entre le {date}", declined: "refusée",
     noSession: "pas de session", premium: "Premium", free: "Gratuit", disabled: "Bloqué", broadcast: "Message à tous", broadcastTitle: "Message à tous les comptes",
     broadcastSent: "{items} messages, {sent} push envoyés, {failed} échecs", count: "{n} comptes", joined: "Inscrit", persona: "Persona",
@@ -753,6 +779,12 @@ const fr = {
     categories: { recipes: "Recettes", books: "Livres", shopping: "Courses", assistant: "Shefi", translate: "Traduction", admin: "Console", other: "Autre" },
     actions: { recipe_text: "Recette depuis un texte", recipe_photo: "Recette depuis une photo", recipe_pdf: "Recette depuis un PDF", recipe_audio: "Recette depuis un enregistrement", recipe_file: "Recette depuis un fichier", recipe_url: "Recette depuis un lien", recipe_video: "Recette depuis une vidéo", recipe_generate: "Nouvelle recette générée", recipe_refine: "Recette améliorée", recipe_search: "Recherche de recettes sur le web", recipe_suggest: "Suggestions de recettes", nutrition: "Valeurs nutritionnelles", receipt_scan: "Scan de ticket", image_recipe: "Image pour une recette", image_book_cover: "Couverture de livre", image_other: "Image", assistant_chat: "Discussion avec Shefi", translate: "Traduction du contenu", whatsapp: "Bot WhatsApp", admin: "Contenu de la console", other: "Autre" },
   },
+  payments: {
+    when: "Date", store: "Boutique", type: "Événement", product: "Produit", amount: "Montant",
+  },
+  revenue: {
+    title: "Revenus", byStore: "Revenus par boutique", byPlatform: "Revenus par plateforme", google: "Google Play", apple: "App Store", web: "Web", storeNote: "La boutique qui a encaissé le paiement.", platformNote: "L’appareil que le payeur utilise aujourd’hui (comme sur la page Comptes), pas le lieu d’achat.", note: "Paiements réels sur la période choisie, en ₪ (USD à {rate}). Sandbox et attributions admin exclus.", none: "Aucun paiement sur cette période",
+  },
   os: {
     title: "Utilisateurs et Premium par système", os: "Système", users: "Utilisateurs", premium: "Premium", free: "Gratuit", pctPremium: "% Premium", pctUsers: "% de tous les utilisateurs", pctAllPremium: "% de tous les Premium", other: "Autre / inconnu", total: "Total",
   },
@@ -779,7 +811,7 @@ const ru = {
     targets: { "tab:recipes": "Вкладка «Рецепты»", "tab:library": "Вкладка «Библиотека»", "tab:mealPlan": "Вкладка «Меню»", "tab:groceries": "Вкладка «Покупки»", "tab:community": "Вкладка «Сообщество»", ingestion: "Добавить рецепт", assistant: "Шефи", price_book: "Книга цен", settings: "Настройки", preferences: "Предпочтения", notification_settings: "Настройки уведомлений", account_menu: "Аккаунт", notifications: "Входящие", profile_edit: "Профиль", sharing: "Общий доступ", household: "Общий аккаунт", join_code: "Присоединиться по коду", scan_code: "Сканировать код", home_widgets: "Виджеты", wake_word: "Hey Shefi", support: "Поддержка", help: "Помощь", premium: "Премиум", tutorial: "Справочник" },
   },
   notif: {
-    platform: "Устройства", platforms: { all: "Все" }, platformOnly: "только {p}", tabSent: "Отправленные", tabTemplates: "Шаблоны", filterAll: "Все", toAll: "Всем", toUser: "Пользователю", user: "Пользователь", pickUser: "Выберите пользователя", target: "Кому",
+    platform: "Устройства", platforms: { all: "Все" }, platformOnly: "только {p}", version: "Версия приложения", versionOps: {"any": "Все версии", "gt": "Новее чем", "lt": "Старше чем", "eq": "Равна", "in": "Конкретные версии"}, versionPick: "Выберите версию", versionNeed: "Выберите хотя бы одну версию", versionSuffix: "версия {op} {v}", versionHint: "Аккаунты без записанной версии не получат. Аккаунт считается по последней версии, в которой открывали приложение.", versionCount: "{n} аккаунтов", versionLoading: "загрузка версий…", tabSent: "Отправленные", tabTemplates: "Шаблоны", filterAll: "Все", toAll: "Всем", toUser: "Пользователю", user: "Пользователь", pickUser: "Выберите пользователя", target: "Кому",
     sendNow: "Отправить уведомление", sendNowShort: "Отправить", newTemplate: "Новый шаблон", editTemplate: "Изменить шаблон", deleteTemplate: "Удалить шаблон?",
     sendTemplateNow: "Отправить «{name}» сейчас?", confirmAll: "Уйдёт во все аккаунты.", needBody: "Сначала напишите текст.", sentOne: "Отправлено", saved: "Сохранено", savedNext: "Сохранено — следующая отправка {date}",
     name: "Название шаблона", nameHint: "Видно только вам", when: "Когда", at: "Дата и время", time: "Время", israelTime: "время Израиля", weekdays: "Дни", dayOfMonth: "День месяца", dayOfMonthHint: "В коротком месяце — последний день",
@@ -792,6 +824,8 @@ const ru = {
     targets: { all: "Всем", premium: "Всем пользователям Премиум", free: "Всем бесплатным пользователям", users: "Выбранным пользователям", user: "Одному пользователю" },
     users: "Пользователи", pickUsers: "Выберите хотя бы одного пользователя", pickedCount: "Выбрано: {n}", usersCount: "{n} польз.", confirmUsers: "Уйдёт {n} выбранным пользователям.",
     confirm: { all: "Уйдёт во все аккаунты.", premium: "Уйдёт во все аккаунты с активным Премиум.", free: "Уйдёт во все аккаунты без Премиум." },
+    preset: "Готовое сообщение", presetPick: "Выбрать готовое сообщение…", presetBuiltIn: "Готовые", presetMine: "Мои шаблоны", presetHint: "Заполняет заголовок и текст, их можно изменить перед отправкой",
+    presets: { update: { label: "Новая версия", title: "Вышла новая версия 🎉", body: "Обновите EasyPlate в магазине, чтобы получить последние улучшения и исправления." }, rate: { label: "Просьба оценить", title: "Нравится EasyPlate? ⭐", body: "Короткая оценка в магазине очень нам поможет — спасибо!" }, fixed: { label: "Проблема исправлена", title: "Проблема исправлена ✅", body: "Спасибо за сообщение! Обновите приложение и напишите, всё ли работает." }, maintenance: { label: "Обслуживание", title: "Короткое обслуживание 🛠️", body: "Приложение может ненадолго быть недоступно. Ваши рецепты в сохранности, спасибо за терпение!" }, cook: { label: "Идея для готовки", title: "Что готовим сегодня? 🍳", body: "Расскажите Шефи, что у вас в холодильнике, и получите идею рецепта за секунды." } },
   },
   common: {
     emojiSearch: "Поиск (smile, heart…)", emoji: "Эмодзи", tooLong: "В поле не осталось места", save: "Сохранить", cancel: "Отмена", delete: "Удалить", edit: "Изменить", close: "Закрыть", confirm: "Подтвердить", yes: "Да", no: "Нет",
@@ -816,7 +850,7 @@ const ru = {
     input: "Вход", output: "Выход", cached: "Кэш", noData: "Нет данных за этот период.", unpaid: "платежей нет", calc: "{calls} вызовов · {tokens} токенов",
   },
   users: {
-    filter: { all: "Все", online: "Онлайн", premium: "Premium", disabled: "Заблокированы", session: "С сессией устройства" },
+    filter: { all: "Все", online: "Онлайн", premium: "Premium", disabled: "Заблокированы", session: "С сессией устройства", web: "Веб" },
     online: "Онлайн", offline: "Не в сети", lastSeen: "Был(а)", device: "Устройство", version: "Версия", session: "Сессия", sessionUntil: "до {date}", permission: "Права", permissionAdmin: "Администратор", permissionUser: "Пользователь", permissionHint: "Администратор получает всю консоль, поддержку и данные каждой учётной записи, без лимита устройств. Свои собственные права здесь изменить нельзя.", permissionSuperuser: "Суперпользователь", permissionSuperuserHint: "Суперпользователь видит все функции, включая Премиум, независимо от флагов, и без лимита устройств. Без прав администратора.", hardwareId: "Id телефона (hash)", releaseRequest: "Запрос на выход", takeoverAt: "Новое устройство войдёт {date}", declined: "отклонён",
     noSession: "нет сессии", premium: "Premium", free: "Бесплатно", disabled: "Заблокирован", broadcast: "Сообщение всем", broadcastTitle: "Сообщение всем аккаунтам",
     broadcastSent: "{items} сообщений, {sent} push отправлено, {failed} не удалось", count: "{n} аккаунтов", joined: "Зарегистрирован", persona: "Персонаж",
@@ -936,6 +970,12 @@ const ru = {
     what: "Что сделали", byAction: "По действию", area: "Раздел", byCategory: "По разделам",
     categories: { recipes: "Рецепты", books: "Книги", shopping: "Покупки", assistant: "Шефи", translate: "Перевод", admin: "Консоль", other: "Другое" },
     actions: { recipe_text: "Рецепт из текста", recipe_photo: "Рецепт по фото", recipe_pdf: "Рецепт из PDF", recipe_audio: "Рецепт из записи", recipe_file: "Рецепт из файла", recipe_url: "Рецепт по ссылке", recipe_video: "Рецепт из видео", recipe_generate: "Новый рецепт", recipe_refine: "Улучшение рецепта", recipe_search: "Поиск рецептов в сети", recipe_suggest: "Подборка рецептов", nutrition: "Пищевая ценность", receipt_scan: "Скан чека", image_recipe: "Картинка для рецепта", image_book_cover: "Обложка книги", image_other: "Картинка", assistant_chat: "Чат с Шефи", translate: "Перевод контента", whatsapp: "Бот WhatsApp", admin: "Контент из консоли", other: "Другое" },
+  },
+  payments: {
+    when: "Дата", store: "Магазин", type: "Событие", product: "Продукт", amount: "Сумма",
+  },
+  revenue: {
+    title: "Доход", byStore: "Доход по магазину", byPlatform: "Доход по платформе", google: "Google Play", apple: "App Store", web: "Веб", storeNote: "Магазин, который списал платёж.", platformNote: "Устройство, которым плательщик пользуется сегодня (как на странице аккаунтов), а не место покупки.", note: "Реальные платежи за выбранный период, в ₪ (USD по {rate}). Без Sandbox и выдач администратора.", none: "Нет платежей за этот период",
   },
   os: {
     title: "Пользователи и Premium по ОС", os: "Система", users: "Пользователи", premium: "Premium", free: "Бесплатно", pctPremium: "% Premium", pctUsers: "% от всех пользователей", pctAllPremium: "% от всех Premium", other: "Другая / неизвестна", total: "Итого",

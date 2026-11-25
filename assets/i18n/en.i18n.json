@@ -237,6 +237,9 @@
     "dangerZone": "Danger zone",
     "deleteAccount": "Delete account",
     "deleteAccountHint": "Permanently delete the account and everything in it",
+    "rateApp": "Rate us in the store",
+    "rateAppHint": "A few stars and a kind word help others find us",
+    "rateAppFailed": "We couldn't open the store. Please try again later.",
     "deleteAccountTitle": "Delete the account for good?",
     "deleteAccountBody": "Your account, recipes, books, meal plans, grocery lists, receipts, photos, posts and replies will be permanently deleted from our servers and from this device and cannot be recovered. What you shared is removed from the people you shared it with. An active subscription is not cancelled automatically: cancel it in the App Store or Google Play.",
     "deleteAccountConfirm": "Delete permanently",
@@ -2101,7 +2104,8 @@
     "webCheckoutIl": "Buy on the web (Israel)",
     "webCheckoutIntl": "Buy on the web (abroad)",
     "whatsappBot": "WhatsApp grocery bot",
-    "profanityFilter": "Community swear filter"
+    "profanityFilter": "Community swear filter",
+    "rateApp": "Rate-us button"
   },
   "adminConfig": {
     "intro": "Every value here is Firebase Remote Config. A change is published to all users at once (default values; console conditions are left as they are).",

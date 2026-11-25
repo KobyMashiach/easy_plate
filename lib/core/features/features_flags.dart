@@ -223,6 +223,11 @@ enum FeaturesFlags {
   /// no more than once a season. Hidden, the sheet is never requested.
   storeReview('ff_store_review'),
 
+  /// The "rate us in the store" row in Settings: opens the App Store's
+  /// write-a-review screen (stars + text) or the Google Play listing.
+  /// Hidden, the row is gone; the automatic ask (storeReview) is separate.
+  rateApp('ff_rate_app'),
+
   /// The app icon's long-press menu: talk to Shefi, add to the grocery
   /// list, add a receipt, contact support. Each shortcut also needs its
   /// own feature visible; hidden, the menu is empty.

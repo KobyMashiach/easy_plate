@@ -833,6 +833,13 @@
           "description": "בקשת דירוג בחנות: חלון הדירוג המובנה של App Store / Google Play מוצג אחרי המתכון השני שנשמר, ושוב לכל היותר אחת ל-120 יום (עד 3 פעמים). 0 = מוסתר (לא מבקשים דירוג בכלל), 1 = בקרוב (לא מבקשים), 2 = פעיל.",
           "valueType": "NUMBER"
         },
+        "ff_rate_app": {
+          "defaultValue": {
+            "value": "2"
+          },
+          "description": "כפתור ״דרגו אותנו בחנות״ בהגדרות: פותח את מסך כתיבת הביקורת (כוכבים וטקסט) ב-App Store, או את דף האפליקציה ב-Google Play. 0 = מוסתר, 1 = בקרוב, 2 = פעיל.",
+          "valueType": "NUMBER"
+        },
         "ff_multi_shopping_days": {
           "defaultValue": {
             "value": "2"

@@ -140,7 +140,7 @@ function cleanSchedule(raw) {
 // The log.
 // ---------------------------------------------------------------------------
 
-async function log(db, { by, target, platform = "all", uid = null, uids = null, title, body, source, templateId = null, result = {}, error = null }) {
+async function log(db, { by, target, platform = "all", versionOp = "any", versions = [], uid = null, uids = null, title, body, source, templateId = null, result = {}, error = null }) {
   let targetName = null;
   if (target === "user" && uid) {
     try {
@@ -154,6 +154,9 @@ async function log(db, { by, target, platform = "all", uid = null, uids = null, 
       by: by || null,
       target,
       platform: platform === "android" || platform === "ios" ? platform : "all",
+      // The app-version filter, when there was one ("gt" + ["1.2.0"]).
+      versionOp: versionOp && versionOp !== "any" ? versionOp : null,
+      versions: versionOp && versionOp !== "any" ? (versions || []).slice(0, 50) : null,
       uid,
       uids: target === "users" ? (uids || []).slice(0, 500) : null,
       targetName,

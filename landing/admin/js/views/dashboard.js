@@ -2,10 +2,10 @@
 // dashboard tab shows, read from the same documents.
 import { db, collection, getDocs, query, where, orderBy, limit, documentId, getCountFromServer, Timestamp } from "../firebase.js";
 import { t, fmtNumber, fmtMoney, fmtDate, fmtAgo } from "../i18n.js";
-import { h, clear, spinner, button, busy, chips, bars, hbars, table, toast, toastError, avatar } from "../ui.js";
+import { h, clear, spinner, button, busy, chips, bars, hbars, table, toast, toastError, avatar, modal } from "../ui.js";
 import { pricing, tally, addTally, ZERO, costUsd, costIls, isOnline, premiumActive, platformLabel, modelName } from "../data.js";
 import { call } from "../api.js";
-import { platformPies } from "./stores.js";
+import { platformPies, donut } from "./stores.js";
 import { actionTallies, actionKey, categoryTallies } from "../aiActions.js";
 
 const CLAUDE_UID = "claude";
@@ -42,6 +42,24 @@ const PAYMENT_TYPES = new Set(["INITIAL_PURCHASE", "RENEWAL", "NON_RENEWING_PURC
 function osOf(platform) {
   const p = String(platform || "").toLowerCase();
   return p === "ios" || p === "android" ? p : "other";
+}
+
+// The store a payment was charged by: Google, Apple, or a web checkout
+// (Paddle / Stripe / PayPlus / RevenueCat Billing).
+function storeOf(store) {
+  const s = String(store || "").toUpperCase();
+  if (s === "PLAY_STORE") return "google";
+  if (s === "APP_STORE" || s === "MAC_APP_STORE") return "apple";
+  return "web";
+}
+
+// A payment in shekels: ILS as is, USD at the pricing rate; any other
+// currency is left out (null) rather than guessed.
+function toIls(price, currency, usdToIls) {
+  const c = String(currency || "").toUpperCase();
+  if (c === "ILS") return price;
+  if (c === "USD") return price * (usdToIls || 3.7);
+  return null;
 }
 
 // A share with one decimal, or "—" when there is nothing to divide by.
@@ -111,6 +129,8 @@ async function load(range) {
   for (const uid of Object.keys(entitlements)) if (!profiles[uid] && premiumActive(entitlements[uid], nowMs)) premium++;
 
   const payments = {};
+  const paymentRows = [];
+  const revenue = { byStore: { google: 0, apple: 0, web: 0 }, byOs: { android: 0, ios: 0, web: 0, unknown: 0 } };
   let paymentsCount = 0, sandbox = 0;
   for (const d of eventSnap.docs) {
     const e = d.data();
@@ -119,6 +139,14 @@ async function load(range) {
     paymentsCount++;
     const cur = String(e.currency || "").toUpperCase() || "?";
     payments[cur] = (payments[cur] || 0) + e.price;
+    const ils = toIls(e.price, cur, prices.usdToIls);
+    const rawOs = String((profiles[e.uid] || {}).platform || "").toLowerCase();
+    paymentRows.push({ os: rawOs === "android" || rawOs === "ios" ? rawOs : rawOs ? "web" : "unknown", uid: e.uid, at: e.eventAt && e.eventAt.toDate ? e.eventAt.toDate() : null, type: e.type, store: storeOf(e.store), productId: e.planId || e.productId || "", price: e.price, currency: cur, ils });
+    if (ils === null) continue;
+    revenue.byStore[storeOf(e.store)] += ils;
+    // Where the payer is today (users/{uid}.platform), like the Accounts page.
+    const raw = String((profiles[e.uid] || {}).platform || "").toLowerCase();
+    revenue.byOs[raw === "android" || raw === "ios" ? raw : raw ? "web" : "unknown"] += ils;
   }
 
   const days = dailySnap.docs.map((d) => ({ day: d.id, data: d.data() })).sort((a, b) => a.day.localeCompare(b.day));
@@ -159,13 +187,82 @@ async function load(range) {
 
   return {
     usersTotal: users.docs.length, newUsers, premium, disabled, online, withPush, byPlatform, byVersion,
-    payments, paymentsCount, sandbox, total, byModel, byAction, byOs, usersByCost, profiles, entitlements, chart, prices,
+    payments, paymentRows, paymentsCount, sandbox, revenue, total, byModel, byAction, byOs, usersByCost, profiles, entitlements, chart, prices,
     counts: { recipes: counts[0], posts: counts[1], tickets: counts[2], personas: counts[3], households: counts[4] },
   };
 }
 
-function tile(label, value, sub, accent) {
-  return h(`div.tile${accent ? ".accent" : ""}`, h("div.label", label), h("div.value", value), sub ? h("div.sub", sub) : null);
+// Two donuts of the range's real payments in shekels: by the store that
+// charged them, and by the device the payer uses now.
+function revenueCard(d) {
+  const revenue = d.revenue, rate = d.prices.usdToIls;
+  const money = (v) => `₪${fmtNumber(Math.round(v))}`;
+  const total = Object.values(revenue.byStore).reduce((a, b) => a + b, 0);
+  // One card per pie, side by side like the daily-cost / sign-ups pair.
+  const card = (title, slices, onPick, ...notes) => h("div.card", h("h2", title),
+    h("div.row", { style: { justifyContent: "center", marginTop: "12px" } },
+      total > 0 ? h("div.row", { style: { width: "100%", maxWidth: "320px" } }, donut(slices, title, money, onPick)) : h("p.small.muted", t("revenue.none"))),
+    notes.map((n) => h("p.small.muted", { style: { margin: "8px 0 0" } }, n)));
+  // The store pie borrows the platform colours: Google green, Apple purple.
+  const storeSlices = [
+    { key: "android", label: t("revenue.google"), value: revenue.byStore.google },
+    { key: "ios", label: t("revenue.apple"), value: revenue.byStore.apple },
+    { key: "web", label: t("revenue.web"), value: revenue.byStore.web },
+  ].filter((x) => x.key !== "web" || x.value > 0);
+  const osSlices = [
+    { key: "android", label: t("stores.android"), value: revenue.byOs.android },
+    { key: "ios", label: t("stores.ios"), value: revenue.byOs.ios },
+    { key: "web", label: t("stores.web"), value: revenue.byOs.web },
+    { key: "unknown", label: t("stores.unknownDevice"), value: revenue.byOs.unknown },
+  ].filter((x) => x.key === "android" || x.key === "ios" || x.value > 0);
+  return h("div.grid2",
+    // A slice opens the payments behind it.
+    card(t("revenue.byStore"), storeSlices, (s) => openPayments(d, { store: { android: "google", ios: "apple", web: "web" }[s.key] }), t("revenue.storeNote"), t("revenue.note", { rate: fmtNumber(rate || 3.7, 2) })),
+    card(t("revenue.byPlatform"), osSlices, (s) => openPayments(d, { os: s.key }), t("revenue.platformNote")));
+}
+
+// [go] makes the tile a link: a "#/…" hash to open, or a function to run.
+function tile(label, value, sub, accent, go) {
+  const el = h(`div.tile${accent ? ".accent" : ""}${go ? ".link" : ""}`, h("div.label", label), h("div.value", value), sub ? h("div.sub", sub) : null);
+  if (go) {
+    const open = () => (typeof go === "function" ? go() : (location.hash = go));
+    el.setAttribute("role", "link");
+    el.tabIndex = 0;
+    el.addEventListener("click", open);
+    el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  }
+  return el;
+}
+
+// A card further down this page, for the tiles that summarise it.
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// The payments behind the "Payments" tile: one row per real charge in the
+// range, newest first; a row opens that account.
+// [only] narrows it to one store ({ store }) or one current device ({ os }).
+function openPayments(d, only = {}) {
+  const label = { google: t("revenue.google"), apple: t("revenue.apple"), web: t("revenue.web") };
+  const osLabel = { android: t("stores.android"), ios: t("stores.ios"), web: t("stores.web"), unknown: t("stores.unknownDevice") };
+  const rows = d.paymentRows.filter((r) => (!only.store || r.store === only.store) && (!only.os || r.os === only.os));
+  const scope = only.store ? label[only.store] : only.os ? osLabel[only.os] : null;
+  modal({
+    title: scope ? `${t("dash.payments")} · ${scope}` : t("dash.payments"),
+    wide: true,
+    body: (close) => h("div.stack",
+      table([
+        { label: t("payments.when"), cell: (r) => (r.at ? fmtDate(r.at) : "—") },
+        { label: t("common.name"), cell: (r) => { const p = d.profiles[r.uid] || {}; return h("div.row", avatar(p.fullName || r.uid || "?", p.photoUrl, "sm"), h("span", p.fullName || p.email || r.uid || "—")); } },
+        { label: t("payments.store"), cell: (r) => label[r.store] },
+        { label: t("payments.type"), cell: (r) => r.type },
+        { label: t("payments.product"), cell: (r) => h("span.small", r.productId) },
+        { label: t("payments.amount"), num: true, cell: (r) => fmtMoney(r.price, r.currency) },
+        { label: "₪", num: true, cell: (r) => (r.ils === null ? "—" : fmtMoney(r.ils)) },
+      ], rows, { onRow: (r) => { if (r.uid) { close(); location.hash = `#/users/${r.uid}`; } }, emptyText: t("revenue.none") }),
+      d.sandbox ? h("p.small.muted", t("dash.sandbox", { n: d.sandbox })) : null),
+  });
 }
 
 // Users vs Premium per operating system: a table (users, premium, free and
@@ -222,19 +319,19 @@ export async function mount({ view, actions }) {
       clear(body);
       const totalCost = costIls(d.byModel, d.prices);
       body.append(h("div.tiles",
-        tile(t("dash.users"), fmtNumber(d.usersTotal), `+${fmtNumber(d.newUsers)} ${t("dash.newUsers").toLowerCase()}`),
-        tile(t("dash.online"), fmtNumber(d.online), null, true),
-        tile(t("dash.premium"), fmtNumber(d.premium)),
-        tile(t("dash.disabled"), fmtNumber(d.disabled)),
-        tile(t("dash.withPush"), fmtNumber(d.withPush)),
-        tile(t("dash.payments"), Object.keys(d.payments).length ? Object.entries(d.payments).map(([c, v]) => fmtMoney(v, c)).join(" · ") : t("dash.unpaid"), d.sandbox ? t("dash.sandbox", { n: d.sandbox }) : `${fmtNumber(d.paymentsCount)}`),
-        tile(t("dash.aiCost"), fmtMoney(totalCost), t("dash.calc", { calls: fmtNumber(d.total.calls), tokens: fmtNumber(d.total.total) }), true),
-        tile(t("dash.cacheHits"), fmtNumber(d.total.cacheHits)),
-        tile(t("dash.recipes"), fmtNumber(d.counts.recipes)),
-        tile(t("dash.posts"), fmtNumber(d.counts.posts)),
-        tile(t("dash.tickets"), fmtNumber(d.counts.tickets)),
-        tile(t("dash.personas"), fmtNumber(d.counts.personas)),
-        tile(t("dash.households"), fmtNumber(d.counts.households)),
+        tile(t("dash.users"), fmtNumber(d.usersTotal), `+${fmtNumber(d.newUsers)} ${t("dash.newUsers").toLowerCase()}`, false, "#/users"),
+        tile(t("dash.online"), fmtNumber(d.online), null, true, "#/users?f=online"),
+        tile(t("dash.premium"), fmtNumber(d.premium), null, false, "#/users?f=premium"),
+        tile(t("dash.disabled"), fmtNumber(d.disabled), null, false, "#/users?f=disabled"),
+        tile(t("dash.withPush"), fmtNumber(d.withPush), null, false, "#/notifications"),
+        tile(t("dash.payments"), Object.keys(d.payments).length ? Object.entries(d.payments).map(([c, v]) => fmtMoney(v, c)).join(" · ") : t("dash.unpaid"), d.sandbox ? t("dash.sandbox", { n: d.sandbox }) : `${fmtNumber(d.paymentsCount)}`, false, () => openPayments(d)),
+        tile(t("dash.aiCost"), fmtMoney(totalCost), t("dash.calc", { calls: fmtNumber(d.total.calls), tokens: fmtNumber(d.total.total) }), true, () => scrollTo("dash-cost")),
+        tile(t("dash.cacheHits"), fmtNumber(d.total.cacheHits), null, false, () => scrollTo("dash-ai")),
+        tile(t("dash.recipes"), fmtNumber(d.counts.recipes), null, false, "#/recipes"),
+        tile(t("dash.posts"), fmtNumber(d.counts.posts), null, false, "#/community"),
+        tile(t("dash.tickets"), fmtNumber(d.counts.tickets), null, false, "#/tickets"),
+        tile(t("dash.personas"), fmtNumber(d.counts.personas), null, false, "#/personas"),
+        tile(t("dash.households"), fmtNumber(d.counts.households), null, false, "#/households"),
       ));
       body.append(h("p.small.muted", t("dash.costNote", { rate: fmtNumber(d.prices.usdToIls, 2), source: d.prices.source || "—", when: d.prices.updatedAt ? fmtAgo(d.prices.updatedAt) : "—" })));
 
@@ -243,13 +340,14 @@ export async function mount({ view, actions }) {
         h("div.card", h("h2", t("dash.signups")), d.chart.length ? bars(d.chart.map((c) => ({ label: c.day, value: c.signups }))) : h("p.muted", t("dash.noData"))),
       ));
 
+      body.append(revenueCard(d));
       body.append(platformPies());
       body.append(osCard(d.byOs));
 
       const modelRows = Object.entries(d.byModel).map(([k, v]) => [modelName(k), costUsd(v, k, d.prices) * (d.prices.usdToIls || 3.7)]).sort((a, b) => b[1] - a[1]);
       const actionRows = Object.entries(d.byAction).map(([k, v]) => [actionKey(k) ? t(actionKey(k)) : k, v.calls]).sort((a, b) => b[1] - a[1]);
       const categoryRows = Object.entries(categoryTallies(d.byAction)).map(([k, v]) => [t(`ai.categories.${k}`), v.calls]).sort((a, b) => b[1] - a[1]);
-      body.append(h("div.grid2",
+      body.append(h("div.grid2", { id: "dash-ai" },
         h("div.card", h("h2", t("ai.byCategory")), categoryRows.length ? hbars(categoryRows, (v) => fmtNumber(v)) : h("p.muted", t("dash.noData"))),
         h("div.card", h("h2", t("dash.byModel")), modelRows.length ? hbars(modelRows, (v) => fmtMoney(v)) : h("p.muted", t("dash.noData"))),
         h("div.card", h("h2", t("ai.byAction")), actionRows.length ? hbars(actionRows, (v) => fmtNumber(v)) : h("p.muted", t("dash.noData"))),
@@ -257,7 +355,7 @@ export async function mount({ view, actions }) {
         h("div.card", h("h2", t("dash.byVersion")), hbars(Object.entries(d.byVersion).sort((a, b) => b[1] - a[1]).slice(0, 8), fmtNumber)),
       ));
 
-      const costCard = h("div.card");
+      const costCard = h("div.card", { id: "dash-cost" });
       const drawCost = () => {
         clear(costCard);
         costCard.append(h("h2", t("dash.topUsers")), table([

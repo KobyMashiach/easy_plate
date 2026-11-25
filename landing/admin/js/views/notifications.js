@@ -5,8 +5,9 @@
 // which also works out when a template runs next, in Israel time.
 import { db, collection, onSnapshot, query, orderBy, limit, getDocs } from "../firebase.js";
 import { t, fmtNumber, fmtDate } from "../i18n.js";
-import { h, clear, badge, when, button, busy, chips, input, textarea, select, toggle, field, modal, confirmDialog, toast, toastError, empty, debounce, withEmoji } from "../ui.js";
+import { h, clear, badge, when, button, busy, chips, multiChips, input, textarea, select, toggle, field, modal, confirmDialog, toast, toastError, empty, debounce, withEmoji } from "../ui.js";
 import { call } from "../api.js";
+import { presetPicker } from "../presets.js";
 
 const KINDS = ["manual", "once", "daily", "weekly", "monthly"];
 const SOURCE_COLORS = { console: "brand", app: "mint", template: "amber", schedule: "green" };
@@ -27,6 +28,67 @@ export function platformControl(value = "all") {
   let current = value;
   const el = field(t("notif.platform"), chips([["all", t("notif.platforms.all")], ["android", "Android"], ["ios", "iOS"]], current, (v) => { current = v; }));
   return { el, value: () => current };
+}
+
+// The app versions accounts were last opened on (users/{uid}.appVersion),
+// newest first, with how many accounts sit on each. Read once per visit.
+let versionsCache = null;
+function compareVersions(a, b) {
+  const pa = String(a).split("+")[0].split(".").map(Number), pb = String(b).split("+")[0].split(".").map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const d = (pa[i] || 0) - (pb[i] || 0);
+    if (d) return d;
+  }
+  return 0;
+}
+function loadVersions() {
+  versionsCache ||= getDocs(query(collection(db, "users"), limit(5000))).then((snap) => {
+    const counts = new Map();
+    for (const d of snap.docs) {
+      if (d.id.startsWith("seed_")) continue;
+      const v = String(d.get("appVersion") || "").trim();
+      if (/^\d+(\.\d+)*$/.test(v)) counts.set(v, (counts.get(v) || 0) + 1);
+    }
+    return [...counts].sort((a, b) => compareVersions(b[0], a[0])).map(([v, n]) => ({ v, n }));
+  }).catch((e) => { versionsCache = null; throw e; });
+  return versionsCache;
+}
+
+// "App version": every version, newer / older than / exactly one version,
+// or a picked set of versions. The server (adminUsers.onVersion) applies it;
+// an account with no recorded version only gets an "every version" send.
+export function versionControl() {
+  let op = "any", one = "", many = [], known = [];
+  const pickArea = h("div");
+  const label = (x) => `${x.v} · ${t("notif.versionCount", { n: x.n })}`;
+  const paint = () => {
+    clear(pickArea);
+    if (op === "any") return;
+    if (!known.length) { pickArea.append(h("span.small.muted", t("notif.versionLoading"))); return; }
+    if (op === "in") {
+      many = many.filter((v) => known.some((x) => x.v === v));
+      pickArea.append(multiChips(known.map((x) => [x.v, label(x)]), many, (vals) => { many = vals; }));
+    } else {
+      if (!known.some((x) => x.v === one)) one = "";
+      const sel = select([["", t("notif.versionPick")], ...known.map((x) => [x.v, label(x)])], { value: one });
+      sel.addEventListener("change", () => { one = sel.value; });
+      pickArea.append(sel);
+    }
+  };
+  const opChips = chips(["any", "gt", "lt", "eq", "in"].map((k) => [k, t(`notif.versionOps.${k}`)]), op, (v) => { op = v; paint(); });
+  const el = field(t("notif.version"), h("div.stack", { style: { gap: "6px" } }, opChips, pickArea), t("notif.versionHint"));
+  loadVersions().then((list) => { known = list; paint(); }).catch(() => {});
+  return {
+    el,
+    value: () => (op === "any" ? { versionOp: "any", versions: [] } : { versionOp: op, versions: op === "in" ? many : one ? [one] : [] }),
+    check: () => (op !== "any" && !(op === "in" ? many.length : one) ? t("notif.versionNeed") : null),
+  };
+}
+
+// Appended to a confirmation: " · version newer than 1.2.0".
+export function versionSuffix({ versionOp, versions } = {}) {
+  if (!versionOp || versionOp === "any" || !(versions || []).length) return "";
+  return ` · ${t("notif.versionSuffix", { op: t(`notif.versionOps.${versionOp}`), v: versions.join(", ") })}`;
 }
 
 // Appended to a confirmation: " · Android only".
@@ -106,22 +168,23 @@ export async function mount({ view, actions }) {
   async function sendNow() {
     const audience = audienceControl(await ensureUsers());
     const devices = platformControl();
+    const version = versionControl();
     const titleCtl = input({ maxLength: 80 });
     const text = textarea({ rows: 4, maxLength: 1000 });
     modal({
       title: t("notif.sendNow"),
-      body: h("div.stack", audience.el, devices.el, field(t("common.title"), withEmoji(titleCtl)), field(t("common.body"), withEmoji(text))),
+      body: h("div.stack", audience.el, devices.el, version.el, presetPicker(titleCtl, text), field(t("common.title"), withEmoji(titleCtl)), field(t("common.body"), withEmoji(text))),
       actions: [(c) => button(t("common.cancel"), { onclick: c }), (c) => {
         const b = button(t("common.send"), { kind: "primary" });
         b.addEventListener("click", busy(b, async () => {
           const message = text.value.trim();
           if (!message) return toast(t("notif.needBody"), "error");
-          const problem = audience.check();
+          const problem = audience.check() || version.check();
           if (problem) return toast(problem, "error");
           const { target, uids } = audience.value();
-          if (!(await confirmDialog({ title: t("notif.sendNow"), text: audienceText({ target, uids }) + platformSuffix(devices.value()), danger: false }))) return;
+          if (!(await confirmDialog({ title: t("notif.sendNow"), text: audienceText({ target, uids }) + platformSuffix(devices.value()) + versionSuffix(version.value()), danger: false }))) return;
           try {
-            const r = await call("user.notifyAudience", { audience: target, platform: devices.value(), ...(uids ? { uids } : {}), title: titleCtl.value.trim(), body: message });
+            const r = await call("user.notifyAudience", { audience: target, platform: devices.value(), ...version.value(), ...(uids ? { uids } : {}), title: titleCtl.value.trim(), body: message });
             toast(t("users.broadcastSent", { items: r.items, sent: r.sent, failed: r.failed }), "ok");
             c();
           } catch (e) { toastError(e); }
@@ -170,6 +233,7 @@ export async function mount({ view, actions }) {
       body: h("div.stack",
         field(t("notif.name"), nameCtl, t("notif.nameHint")),
         audience.el,
+        presetPicker(titleCtl, text),
         field(t("common.title"), withEmoji(titleCtl)), field(t("common.body"), withEmoji(text)),
         // When, the time and the day side by side; they wrap on a narrow
         // screen, and the weekday boxes take a line of their own.
@@ -237,8 +301,11 @@ export async function mount({ view, actions }) {
       return h("span.badge", { title: names.join(", ") }, t("notif.usersCount", { n: names.length }));
     }
     const who = badge(t(`notif.targets.${row.target || "all"}`), row.target === "premium" ? "mint" : row.target === "free" ? "amber" : "brand");
-    if (row.platform !== "android" && row.platform !== "ios") return who;
-    return h("span.row", { style: { gap: "4px" } }, who, badge(row.platform === "ios" ? "iOS" : "Android", ""));
+    const extras = [];
+    if (row.platform === "android" || row.platform === "ios") extras.push(badge(row.platform === "ios" ? "iOS" : "Android", ""));
+    if (row.versionOp && (row.versions || []).length) extras.push(badge(versionSuffix(row).replace(/^ · /, ""), ""));
+    if (!extras.length) return who;
+    return h("span.row", { style: { gap: "4px" } }, who, ...extras);
   }
 
   // The confirmation line before a send that reaches more than one account.

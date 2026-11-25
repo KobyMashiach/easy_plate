@@ -384,6 +384,9 @@ class _Translations$settings$ar extends Translations$settings$he {
 	@override String get dangerZone => 'منطقة الخطر';
 	@override String get deleteAccount => 'حذف الحساب';
 	@override String get deleteAccountHint => 'حذف الحساب وكل ما فيه نهائياً';
+	@override String get rateApp => 'قيّمنا في المتجر';
+	@override String get rateAppHint => 'بضع نجوم وكلمة طيبة تساعد الآخرين على إيجادنا';
+	@override String get rateAppFailed => 'تعذّر فتح المتجر. حاول مرة أخرى لاحقًا.';
 	@override String get deleteAccountTitle => 'حذف الحساب نهائياً؟';
 	@override String get deleteAccountBody => 'سيُحذف حسابك ووصفاتك وكتبك وخطط وجباتك وقوائم التسوق والإيصالات والصور والمنشورات والردود نهائياً من خوادمنا ومن هذا الجهاز ولا يمكن استرجاعها. ما شاركته سيُزال أيضاً ممن شاركتهم إياه. الاشتراك النشط لا يُلغى تلقائياً: ألغِه من App Store أو Google Play.';
 	@override String get deleteAccountConfirm => 'حذف نهائي';
@@ -2206,6 +2209,7 @@ class _Translations$featureName$ar extends Translations$featureName$he {
 	@override String get webCheckoutIntl => 'الشراء عبر الموقع (خارج إسرائيل)';
 	@override String get whatsappBot => 'بوت واتساب لقائمة المشتريات';
 	@override String get profanityFilter => 'تصفية الشتائم في المجتمع';
+	@override String get rateApp => 'زر التقييم في المتجر';
 }
 
 // Path: wakeWord
@@ -3072,6 +3076,9 @@ extension on TranslationsAr {
 			'settings.dangerZone' => 'منطقة الخطر',
 			'settings.deleteAccount' => 'حذف الحساب',
 			'settings.deleteAccountHint' => 'حذف الحساب وكل ما فيه نهائياً',
+			'settings.rateApp' => 'قيّمنا في المتجر',
+			'settings.rateAppHint' => 'بضع نجوم وكلمة طيبة تساعد الآخرين على إيجادنا',
+			'settings.rateAppFailed' => 'تعذّر فتح المتجر. حاول مرة أخرى لاحقًا.',
 			'settings.deleteAccountTitle' => 'حذف الحساب نهائياً؟',
 			'settings.deleteAccountBody' => 'سيُحذف حسابك ووصفاتك وكتبك وخطط وجباتك وقوائم التسوق والإيصالات والصور والمنشورات والردود نهائياً من خوادمنا ومن هذا الجهاز ولا يمكن استرجاعها. ما شاركته سيُزال أيضاً ممن شاركتهم إياه. الاشتراك النشط لا يُلغى تلقائياً: ألغِه من App Store أو Google Play.',
 			'settings.deleteAccountConfirm' => 'حذف نهائي',
@@ -3358,11 +3365,11 @@ extension on TranslationsAr {
 			'community.offensiveText' => 'لا يمكن نشر الشتائم أو الكلمات المسيئة. يرجى إعادة الصياغة.',
 			'sharing.title' => 'مشاركة الوصفة',
 			'sharing.contactLabel' => 'بريد أو هاتف الشريك',
+			_ => null,
+		} ?? switch (path) {
 			'sharing.contactHint' => 'name@example.com أو 05…',
 			'sharing.roleTitle' => 'الصلاحية',
 			'sharing.roleViewer' => 'عرض فقط',
-			_ => null,
-		} ?? switch (path) {
 			'sharing.roleViewerHint' => 'يرى الوصفة ولا يمكنه تغييرها',
 			'sharing.roleEditor' => 'تعديل',
 			'sharing.roleEditorHint' => 'تعديلاته تظهر لديكم أيضًا',
@@ -3872,11 +3879,11 @@ extension on TranslationsAr {
 			'unit.tablespoon' => 'ملعقة كبيرة',
 			'unit.cup' => 'كوب',
 			'unit.unit' => 'وحدة',
+			_ => null,
+		} ?? switch (path) {
 			'unit.pinch' => 'رشّة',
 			'unit.unspecified' => '—',
 			'image.add' => 'إضافة صورة',
-			_ => null,
-		} ?? switch (path) {
 			'image.change' => 'تغيير الصورة',
 			'image.gallery' => 'اختيار من المعرض',
 			'image.camera' => 'التقاط صورة',
@@ -4386,11 +4393,11 @@ extension on TranslationsAr {
 			'adminDashboard.osPlan.title' => 'المستخدمون وبريميوم حسب نظام التشغيل',
 			'adminDashboard.osPlan.os' => 'النظام',
 			'adminDashboard.osPlan.users' => 'المستخدمون',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.osPlan.premium' => 'بريميوم',
 			'adminDashboard.osPlan.free' => 'مجاني',
 			'adminDashboard.osPlan.premiumShare' => '% بريميوم',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.osPlan.ofUsers' => '% من المستخدمين',
 			'adminDashboard.osPlan.ofPremium' => '% من بريميوم',
 			'adminDashboard.osPlan.total' => 'المجموع',
@@ -4766,6 +4773,7 @@ extension on TranslationsAr {
 			'featureName.webCheckoutIntl' => 'الشراء عبر الموقع (خارج إسرائيل)',
 			'featureName.whatsappBot' => 'بوت واتساب لقائمة المشتريات',
 			'featureName.profanityFilter' => 'تصفية الشتائم في المجتمع',
+			'featureName.rateApp' => 'زر التقييم في المتجر',
 			'wakeWord.title' => 'هاي شيفي',
 			'wakeWord.hint' => 'ابدأ الحديث مع شيفي بصوتك دون لمس الهاتف',
 			'wakeWord.intro' => 'قل "هاي شيفي" فيفتح شيفي ويستمع. يمكنك متابعة الجملة نفسها وسيجيب شيفي فورًا.',

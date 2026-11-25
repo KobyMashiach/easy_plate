@@ -384,6 +384,9 @@ class _Translations$settings$ru extends Translations$settings$he {
 	@override String get dangerZone => 'Опасная зона';
 	@override String get deleteAccount => 'Удалить аккаунт';
 	@override String get deleteAccountHint => 'Безвозвратно удалить аккаунт и всё его содержимое';
+	@override String get rateApp => 'Оцените нас в магазине';
+	@override String get rateAppHint => 'Пара звёзд и доброе слово помогают другим найти нас';
+	@override String get rateAppFailed => 'Не удалось открыть магазин. Попробуйте позже.';
 	@override String get deleteAccountTitle => 'Удалить аккаунт навсегда?';
 	@override String get deleteAccountBody => 'Ваш аккаунт, рецепты, книги, планы питания, списки покупок, чеки, фото, посты и ответы будут безвозвратно удалены с наших серверов и с этого устройства, восстановить их будет невозможно. То, чем вы делились, исчезнет и у тех, с кем вы делились. Активная подписка не отменяется автоматически: отмените её в App Store или Google Play.';
 	@override String get deleteAccountConfirm => 'Удалить навсегда';
@@ -2190,6 +2193,7 @@ class _Translations$featureName$ru extends Translations$featureName$he {
 	@override String get webCheckoutIntl => 'Покупка на сайте (за рубежом)';
 	@override String get whatsappBot => 'Бот WhatsApp для списка покупок';
 	@override String get profanityFilter => 'Фильтр ругательств';
+	@override String get rateApp => 'Кнопка оценки в магазине';
 }
 
 // Path: wakeWord
@@ -3056,6 +3060,9 @@ extension on TranslationsRu {
 			'settings.dangerZone' => 'Опасная зона',
 			'settings.deleteAccount' => 'Удалить аккаунт',
 			'settings.deleteAccountHint' => 'Безвозвратно удалить аккаунт и всё его содержимое',
+			'settings.rateApp' => 'Оцените нас в магазине',
+			'settings.rateAppHint' => 'Пара звёзд и доброе слово помогают другим найти нас',
+			'settings.rateAppFailed' => 'Не удалось открыть магазин. Попробуйте позже.',
 			'settings.deleteAccountTitle' => 'Удалить аккаунт навсегда?',
 			'settings.deleteAccountBody' => 'Ваш аккаунт, рецепты, книги, планы питания, списки покупок, чеки, фото, посты и ответы будут безвозвратно удалены с наших серверов и с этого устройства, восстановить их будет невозможно. То, чем вы делились, исчезнет и у тех, с кем вы делились. Активная подписка не отменяется автоматически: отмените её в App Store или Google Play.',
 			'settings.deleteAccountConfirm' => 'Удалить навсегда',
@@ -3342,11 +3349,11 @@ extension on TranslationsRu {
 			'community.offensiveText' => 'Нельзя публиковать ругательства и оскорбления. Пожалуйста, перефразируйте.',
 			'sharing.title' => 'Поделиться рецептом',
 			'sharing.contactLabel' => 'Почта или телефон человека',
+			_ => null,
+		} ?? switch (path) {
 			'sharing.contactHint' => 'name@example.com или 05…',
 			'sharing.roleTitle' => 'Права',
 			'sharing.roleViewer' => 'Только просмотр',
-			_ => null,
-		} ?? switch (path) {
 			'sharing.roleViewerHint' => 'Видит рецепт, но не может менять',
 			'sharing.roleEditor' => 'Редактирование',
 			'sharing.roleEditorHint' => 'Его изменения появятся и у вас',
@@ -3856,11 +3863,11 @@ extension on TranslationsRu {
 			'unit.tablespoon' => 'ст. л.',
 			'unit.cup' => 'стакан',
 			'unit.unit' => 'шт.',
+			_ => null,
+		} ?? switch (path) {
 			'unit.pinch' => 'щепотка',
 			'unit.unspecified' => '—',
 			'image.add' => 'Добавить фото',
-			_ => null,
-		} ?? switch (path) {
 			'image.change' => 'Изменить фото',
 			'image.gallery' => 'Выбрать из галереи',
 			'image.camera' => 'Сделать фото',
@@ -4370,11 +4377,11 @@ extension on TranslationsRu {
 			'adminDashboard.osPlan.title' => 'Пользователи и Premium по ОС',
 			'adminDashboard.osPlan.os' => 'ОС',
 			'adminDashboard.osPlan.users' => 'Пользователи',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.osPlan.premium' => 'Premium',
 			'adminDashboard.osPlan.free' => 'Бесплатно',
 			'adminDashboard.osPlan.premiumShare' => '% Premium',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.osPlan.ofUsers' => '% от пользователей',
 			'adminDashboard.osPlan.ofPremium' => '% от Premium',
 			'adminDashboard.osPlan.total' => 'Итого',
@@ -4750,6 +4757,7 @@ extension on TranslationsRu {
 			'featureName.webCheckoutIntl' => 'Покупка на сайте (за рубежом)',
 			'featureName.whatsappBot' => 'Бот WhatsApp для списка покупок',
 			'featureName.profanityFilter' => 'Фильтр ругательств',
+			'featureName.rateApp' => 'Кнопка оценки в магазине',
 			'wakeWord.title' => 'Эй, Шефи',
 			'wakeWord.hint' => 'Начните разговор с Шефи голосом, не касаясь телефона',
 			'wakeWord.intro' => 'Скажите «Эй, Шефи», и Шефи откроется и будет слушать. Можно продолжить той же фразой, и Шефи сразу ответит.',

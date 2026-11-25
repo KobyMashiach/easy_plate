@@ -237,6 +237,9 @@
     "dangerZone": "Zone sensible",
     "deleteAccount": "Supprimer le compte",
     "deleteAccountHint": "Supprimer définitivement le compte et tout son contenu",
+    "rateApp": "Notez-nous dans le store",
+    "rateAppHint": "Quelques étoiles et un mot gentil aident les autres à nous trouver",
+    "rateAppFailed": "Impossible d’ouvrir le store. Réessayez plus tard.",
     "deleteAccountTitle": "Supprimer définitivement le compte ?",
     "deleteAccountBody": "Votre compte, vos recettes, livres, plans de repas, listes de courses, tickets, photos, publications et réponses seront définitivement supprimés de nos serveurs et de cet appareil, sans possibilité de récupération. Ce que vous avez partagé est retiré chez les personnes concernées. Un abonnement actif n’est pas annulé automatiquement : annulez-le dans l’App Store ou Google Play.",
     "deleteAccountConfirm": "Supprimer définitivement",
@@ -2083,7 +2086,8 @@
     "webCheckoutIl": "Achat sur le site (Israël)",
     "webCheckoutIntl": "Achat sur le site (étranger)",
     "whatsappBot": "Bot WhatsApp de liste de courses",
-    "profanityFilter": "Filtre de grossièretés"
+    "profanityFilter": "Filtre de grossièretés",
+    "rateApp": "Bouton « Notez-nous »"
   },
   "wakeWord": {
     "title": "Hé Shefi",

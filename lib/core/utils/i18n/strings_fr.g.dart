@@ -384,6 +384,9 @@ class _Translations$settings$fr extends Translations$settings$he {
 	@override String get dangerZone => 'Zone sensible';
 	@override String get deleteAccount => 'Supprimer le compte';
 	@override String get deleteAccountHint => 'Supprimer définitivement le compte et tout son contenu';
+	@override String get rateApp => 'Notez-nous dans le store';
+	@override String get rateAppHint => 'Quelques étoiles et un mot gentil aident les autres à nous trouver';
+	@override String get rateAppFailed => 'Impossible d’ouvrir le store. Réessayez plus tard.';
 	@override String get deleteAccountTitle => 'Supprimer définitivement le compte ?';
 	@override String get deleteAccountBody => 'Votre compte, vos recettes, livres, plans de repas, listes de courses, tickets, photos, publications et réponses seront définitivement supprimés de nos serveurs et de cet appareil, sans possibilité de récupération. Ce que vous avez partagé est retiré chez les personnes concernées. Un abonnement actif n’est pas annulé automatiquement : annulez-le dans l’App Store ou Google Play.';
 	@override String get deleteAccountConfirm => 'Supprimer définitivement';
@@ -2186,6 +2189,7 @@ class _Translations$featureName$fr extends Translations$featureName$he {
 	@override String get webCheckoutIntl => 'Achat sur le site (étranger)';
 	@override String get whatsappBot => 'Bot WhatsApp de liste de courses';
 	@override String get profanityFilter => 'Filtre de grossièretés';
+	@override String get rateApp => 'Bouton « Notez-nous »';
 }
 
 // Path: wakeWord
@@ -3052,6 +3056,9 @@ extension on TranslationsFr {
 			'settings.dangerZone' => 'Zone sensible',
 			'settings.deleteAccount' => 'Supprimer le compte',
 			'settings.deleteAccountHint' => 'Supprimer définitivement le compte et tout son contenu',
+			'settings.rateApp' => 'Notez-nous dans le store',
+			'settings.rateAppHint' => 'Quelques étoiles et un mot gentil aident les autres à nous trouver',
+			'settings.rateAppFailed' => 'Impossible d’ouvrir le store. Réessayez plus tard.',
 			'settings.deleteAccountTitle' => 'Supprimer définitivement le compte ?',
 			'settings.deleteAccountBody' => 'Votre compte, vos recettes, livres, plans de repas, listes de courses, tickets, photos, publications et réponses seront définitivement supprimés de nos serveurs et de cet appareil, sans possibilité de récupération. Ce que vous avez partagé est retiré chez les personnes concernées. Un abonnement actif n’est pas annulé automatiquement : annulez-le dans l’App Store ou Google Play.',
 			'settings.deleteAccountConfirm' => 'Supprimer définitivement',
@@ -3338,11 +3345,11 @@ extension on TranslationsFr {
 			'community.offensiveText' => 'Les grossièretés et propos offensants ne peuvent pas être publiés. Merci de reformuler.',
 			'sharing.title' => 'Partager la recette',
 			'sharing.contactLabel' => 'E-mail ou téléphone de la personne',
+			_ => null,
+		} ?? switch (path) {
 			'sharing.contactHint' => 'nom@exemple.com ou 05…',
 			'sharing.roleTitle' => 'Autorisation',
 			'sharing.roleViewer' => 'Lecture seule',
-			_ => null,
-		} ?? switch (path) {
 			'sharing.roleViewerHint' => 'Voit la recette sans pouvoir la modifier',
 			'sharing.roleEditor' => 'Modification',
 			'sharing.roleEditorHint' => 'Ses modifications apparaissent aussi chez vous',
@@ -3852,11 +3859,11 @@ extension on TranslationsFr {
 			'unit.tablespoon' => 'c. à s.',
 			'unit.cup' => 'tasse',
 			'unit.unit' => 'unité',
+			_ => null,
+		} ?? switch (path) {
 			'unit.pinch' => 'pincée',
 			'unit.unspecified' => '—',
 			'image.add' => 'Ajouter une photo',
-			_ => null,
-		} ?? switch (path) {
 			'image.change' => 'Changer la photo',
 			'image.gallery' => 'Choisir dans la galerie',
 			'image.camera' => 'Prendre une photo',
@@ -4366,11 +4373,11 @@ extension on TranslationsFr {
 			'adminDashboard.osPlan.title' => 'Utilisateurs et Premium par système',
 			'adminDashboard.osPlan.os' => 'Système',
 			'adminDashboard.osPlan.users' => 'Utilisateurs',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.osPlan.premium' => 'Premium',
 			'adminDashboard.osPlan.free' => 'Gratuit',
 			'adminDashboard.osPlan.premiumShare' => '% Premium',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.osPlan.ofUsers' => '% des utilisateurs',
 			'adminDashboard.osPlan.ofPremium' => '% du Premium',
 			'adminDashboard.osPlan.total' => 'Total',
@@ -4746,6 +4753,7 @@ extension on TranslationsFr {
 			'featureName.webCheckoutIntl' => 'Achat sur le site (étranger)',
 			'featureName.whatsappBot' => 'Bot WhatsApp de liste de courses',
 			'featureName.profanityFilter' => 'Filtre de grossièretés',
+			'featureName.rateApp' => 'Bouton « Notez-nous »',
 			'wakeWord.title' => 'Hé Shefi',
 			'wakeWord.hint' => 'Parlez à Shefi à la voix, sans toucher le téléphone',
 			'wakeWord.intro' => 'Dites « Hé Shefi » : Shefi s\'ouvre et écoute. Vous pouvez enchaîner dans la même phrase et Shefi répond aussitôt.',

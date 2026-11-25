@@ -244,7 +244,9 @@ function chart(points) {
 
 // A donut of [{ key, label, value }]: the total in the hole, a legend with
 // count and share under it. Zero slices stay in the legend, off the ring.
-function donut(slices, ariaLabel) {
+// [format] prints a value (counts by default, money for the revenue pies).
+// [onPick], when given, makes each slice and its legend row clickable.
+export function donut(slices, ariaLabel, format = fmtNumber, onPick = null) {
   const total = slices.reduce((n, s) => n + s.value, 0);
   const size = 160, r = 62, stroke = 22, c = 2 * Math.PI * r;
   const ns = (tag, attrs) => {
@@ -266,19 +268,29 @@ function donut(slices, ariaLabel) {
       transform: `rotate(-90 ${size / 2} ${size / 2})`,
     });
     const title = ns("title", {});
-    title.textContent = `${s.label}: ${fmtNumber(s.value)} (${pct(s.value, total)})`;
+    title.textContent = `${s.label}: ${format(s.value)} (${pct(s.value, total)})`;
     arc.append(title);
+    if (onPick) { arc.style.cursor = "pointer"; arc.addEventListener("click", () => onPick(s)); }
     svg.append(arc);
     offset += len;
   }
   const num = ns("text", { x: size / 2, y: size / 2 + 2, "text-anchor": "middle", "dominant-baseline": "middle", fill: "currentColor", "font-size": 28, "font-weight": 700 });
-  num.textContent = fmtNumber(total);
+  num.textContent = format(total);
   const sub = ns("text", { x: size / 2, y: size / 2 + 24, "text-anchor": "middle", fill: "currentColor", opacity: 0.6, "font-size": 11 });
   sub.textContent = t("common.total");
   svg.append(num, sub);
-  const legend = h("div.stack", { style: { gap: "4px", width: "100%" } }, slices.map((s) => h("div.row", { style: { justifyContent: "space-between", fontSize: "13px" } },
-    h("span.row", h("i.swatch", { style: { background: SLICE_COLORS[s.key] || "#8a8fa8" } }), s.label),
-    h("span", { style: { fontVariantNumeric: "tabular-nums" } }, `${fmtNumber(s.value)} · ${pct(s.value, total)}`))));
+  const legend = h("div.stack", { style: { gap: "4px", width: "100%" } }, slices.map((s) => {
+    const row = h(`div.row${onPick ? ".pick" : ""}`, { style: { justifyContent: "space-between", fontSize: "13px" } },
+      h("span.row", h("i.swatch", { style: { background: SLICE_COLORS[s.key] || "#8a8fa8" } }), s.label),
+      h("span", { style: { fontVariantNumeric: "tabular-nums" } }, `${format(s.value)} · ${pct(s.value, total)}`));
+    if (onPick) {
+      row.setAttribute("role", "link");
+      row.tabIndex = 0;
+      row.addEventListener("click", () => onPick(s));
+      row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(s); } });
+    }
+    return row;
+  }));
   return h("div.stack", { style: { alignItems: "center", gap: "12px", flex: "1 1 180px", minWidth: "0" } }, svg, legend);
 }
 
@@ -530,9 +542,13 @@ export function platformPies() {
   const root = h("div.grid2", spinner());
   let activeWindow = "3";
   try { activeWindow = localStorage.getItem("ep-admin-stores-window") || "3"; } catch (_) {}
+  // A download slice opens the Downloads page; a device slice opens the
+  // Accounts page filtered to that device.
+  const toStores = () => { location.hash = "#/stores"; };
+  const toAccounts = (s) => { location.hash = `#/users?f=${s.key}`; };
   const pieBlock = (title, slices, note) => h("div.stack", { style: { flex: "1 1 220px", minWidth: "0", gap: "8px" } },
     h("h3", { style: { margin: "0", fontSize: "14px" } }, title),
-    slices ? donut(slices, title) : h("p.small.muted", t("stores.noData")),
+    slices ? donut(slices, title, fmtNumber, title === t("stores.shareStore") ? toStores : toAccounts) : h("p.small.muted", t("stores.noData")),
     h("p.small.muted", { style: { margin: "0" } }, note));
   const pair = (left, right) => h("div.row", { style: { flexWrap: "wrap", gap: "24px", alignItems: "flex-start", marginTop: "12px" } }, left, right);
   const storeSlices = (android, ios) => [

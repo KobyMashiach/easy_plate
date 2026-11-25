@@ -335,3 +335,18 @@ test("onPlatform: all keeps every account, android/ios keep their own", () => {
   assert.equal(onPlatform({ platform: "ios", accountPlatform: "ios" }), true);
   assert.equal(onPlatform({ platform: "ios", accountPlatform: "web" }), false);
 });
+
+test("onVersion: newer, older, exactly, a picked list, unknown versions", () => {
+  const { onVersion, VERSION_OPS } = require("./adminUsers").internals;
+  assert.deepEqual(VERSION_OPS, ["any", "gt", "lt", "eq", "in"]);
+  assert.equal(onVersion({ op: "any", accountVersion: "" }), true);
+  assert.equal(onVersion({ op: "gt", versions: ["1.2.0"], accountVersion: "1.10.0" }), true);
+  assert.equal(onVersion({ op: "gt", versions: ["1.2.0"], accountVersion: "1.2.0" }), false);
+  assert.equal(onVersion({ op: "lt", versions: ["1.2.0"], accountVersion: "1.1.9" }), true);
+  assert.equal(onVersion({ op: "lt", versions: ["1.2.0"], accountVersion: "1.2.0" }), false);
+  assert.equal(onVersion({ op: "eq", versions: ["1.2"], accountVersion: "1.2.0+22" }), true);
+  assert.equal(onVersion({ op: "in", versions: ["1.0.4", "1.2.0"], accountVersion: "1.2.0" }), true);
+  assert.equal(onVersion({ op: "in", versions: ["1.0.4", "1.2.0"], accountVersion: "1.1.0" }), false);
+  assert.equal(onVersion({ op: "gt", versions: ["1.0.0"], accountVersion: "" }), false);
+  assert.equal(onVersion({ op: "gt", versions: [], accountVersion: "1.0.0" }), false);
+});

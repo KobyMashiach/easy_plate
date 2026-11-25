@@ -1,8 +1,11 @@
+import 'dart:io' show Platform;
+
 import 'package:flutter/foundation.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:in_app_review/in_app_review.dart';
 
 import '../features/features_flags.dart';
+import 'firebase_service.dart';
 
 /// Asks the store for its own "rate this app" sheet at a good moment.
 ///
@@ -58,6 +61,34 @@ class StoreReviewService {
       await _request();
     } catch (e) {
       debugPrint('Store review request failed: $e');
+    }
+  }
+
+  /// The App Store id of Easy Plate AI; the console's iosAppStoreId wins
+  /// when it is set.
+  static const appStoreId = '6809243199';
+
+  /// The user asked to rate (the Settings row): open the store's own
+  /// review page straight away, without the pacing above. On iOS that is
+  /// the App Store's write-a-review screen (stars and text); on Android the
+  /// Play listing, whose "rate this app" stars open the review form.
+  ///
+  /// Not the in-app sheet: both stores throttle it silently and forbid
+  /// showing it from a button, so a tap could do nothing at all.
+  Future<bool> openReviewPage() async {
+    try {
+      final fromConsole = FirebaseService().remoteString(
+        FirebaseService.iosAppStoreIdKey,
+      );
+      await InAppReview.instance.openStoreListing(
+        appStoreId: Platform.isIOS
+            ? (fromConsole.isEmpty ? appStoreId : fromConsole)
+            : null,
+      );
+      return true;
+    } catch (e) {
+      debugPrint('Opening the store review page failed: $e');
+      return false;
     }
   }
 

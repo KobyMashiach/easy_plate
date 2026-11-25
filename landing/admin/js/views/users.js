@@ -5,7 +5,8 @@ import { t, fmtNumber, fmtDate, locale, toDate } from "../i18n.js";
 import { h, clear, table, avatar, dot, badge, when, button, busy, chips, input, textarea, field, modal, confirmDialog, toast, toastError, debounce, withEmoji } from "../ui.js";
 import { isOnline, premiumActive, platformLabel } from "../data.js";
 import { call } from "../api.js";
-import { platformControl, platformSuffix } from "./notifications.js";
+import { platformControl, platformSuffix, versionControl, versionSuffix } from "./notifications.js";
+import { presetPicker } from "../presets.js";
 
 // Rows drawn at once; the rest come on "show more". The filters, the
 // search and the count still run over every account.
@@ -61,6 +62,15 @@ const SORTS = {
   joined: (r) => millisOf(r.createdAt) || null,
 };
 
+// [params][0] is the filter a dashboard tile opened the page with (#/users?f=premium).
+const FILTERS = new Set(["all", "online", "premium", "disabled", "session", "android", "ios", "web", "unknown"]);
+
+// The device bucket of an account, as the dashboard pies count it.
+function deviceOf(platform) {
+  const raw = String(platform || "").toLowerCase();
+  return raw === "android" || raw === "ios" ? raw : raw ? "web" : "unknown";
+}
+
 // The hour under the joined date (in the viewer's timezone), e.g. "14:32".
 function joinedTime(value) {
   const date = toDate(value);
@@ -69,9 +79,9 @@ function joinedTime(value) {
 
 const SORT_KEY = "ep-admin-users-sort";
 
-export async function mount({ view, actions }) {
+export async function mount({ view, actions, params = [] }) {
   let users = [], sessions = {}, statuses = {}, entitlements = {};
-  let filter = "all", search = "", shown = PAGE;
+  let filter = FILTERS.has(params[0]) ? params[0] : "all", search = "", shown = PAGE;
   // A heading click sorts by that column; a second click on it reverses.
   // null = the default order (online first, then last seen).
   // The last sort is remembered in this browser: leaving and coming back (or a refresh) keeps it.
@@ -91,7 +101,7 @@ export async function mount({ view, actions }) {
   const refilter = () => { shown = PAGE; render(true); };
   const searchBox = input({ placeholder: t("common.search"), oninput: debounce((e) => { search = e.target.value.trim().toLowerCase(); refilter(); }, 150) });
   view.append(
-    h("div.toolbar", h("div.search", searchBox), chips([["all", t("users.filter.all")], ["online", t("users.filter.online")], ["premium", t("users.filter.premium")], ["disabled", t("users.filter.disabled")], ["session", t("users.filter.session")]], filter, (v) => { filter = v; refilter(); }), count),
+    h("div.toolbar", h("div.search", searchBox), chips([["all", t("users.filter.all")], ["online", t("users.filter.online")], ["premium", t("users.filter.premium")], ["disabled", t("users.filter.disabled")], ["session", t("users.filter.session")], ["android", "Android"], ["ios", "iOS"], ["web", t("users.filter.web")], ...(filter === "unknown" ? [["unknown", t("stores.unknownDevice")]] : [])], filter, (v) => { filter = v; refilter(); }), count),
     h("p.small.muted", t("users.hint")),
     body,
   );
@@ -101,14 +111,17 @@ export async function mount({ view, actions }) {
     const title = input({ placeholder: "EasyPlate" });
     const text = textarea({ placeholder: "" });
     const devices = platformControl();
+    const version = versionControl();
     const close = modal({
       title: t("users.broadcastTitle"),
-      body: h("div.stack", devices.el, field(t("common.title"), withEmoji(title)), field(t("common.body"), withEmoji(text))),
+      body: h("div.stack", devices.el, version.el, presetPicker(title, text), field(t("common.title"), withEmoji(title)), field(t("common.body"), withEmoji(text))),
       actions: [(c) => button(t("common.cancel"), { onclick: c }), (c) => { const b = button(t("common.send"), { kind: "primary" }); b.addEventListener("click", busy(b, async () => {
         if (!text.value.trim()) return;
+        const problem = version.check();
+        if (problem) return toast(problem, "error");
         // A push to every account: one more explicit yes, as the notifications page asks.
-        if (!(await confirmDialog({ title: t("users.broadcastTitle"), text: t("notif.confirm.all") + platformSuffix(devices.value()), danger: false }))) return;
-        try { const r = await call("user.notifyAll", { title: title.value.trim(), body: text.value.trim(), platform: devices.value() }); toast(t("users.broadcastSent", { items: r.items, sent: r.sent, failed: r.failed }), "ok"); c(); } catch (err) { toastError(err); }
+        if (!(await confirmDialog({ title: t("users.broadcastTitle"), text: t("notif.confirm.all") + platformSuffix(devices.value()) + versionSuffix(version.value()), danger: false }))) return;
+        try { const r = await call("user.notifyAll", { title: title.value.trim(), body: text.value.trim(), platform: devices.value(), ...version.value() }); toast(t("users.broadcastSent", { items: r.items, sent: r.sent, failed: r.failed }), "ok"); c(); } catch (err) { toastError(err); }
       })); return b; }],
     });
     void close;
@@ -134,6 +147,7 @@ export async function mount({ view, actions }) {
     if (filter === "premium") rows = rows.filter((r) => r.premium);
     if (filter === "disabled") rows = rows.filter((r) => r.disabled);
     if (filter === "session") rows = rows.filter((r) => r.session);
+    if (["android", "ios", "web", "unknown"].includes(filter)) rows = rows.filter((r) => deviceOf(r.platform) === filter);
     if (search) rows = rows.filter((r) => [r.fullName, r.email, r.phoneNumber, r.uid].some((v) => String(v || "").toLowerCase().includes(search)));
     // Online accounts by name (their lastSeenAt moves every heartbeat and
     // would shuffle the rows); the rest by when they were last seen.

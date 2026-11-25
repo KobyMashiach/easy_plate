@@ -117,8 +117,8 @@ const ACTIONS = {
   "user.delete": { uid: str(128, true) },
   "user.kick": { uid: str(128, true) },
   "user.notify": { uid: str(128, true), title: str(80), body: str(1000, true) },
-  "user.notifyAll": { title: str(80), body: str(1000, true), platform: anyOf(["all", "android", "ios"]) },
-  "user.notifyAudience": { audience: anyOf(["all", "premium", "free", "users"], true), platform: anyOf(["all", "android", "ios"]), uids: strList(500, 128), title: str(80), body: str(1000, true) },
+  "user.notifyAll": { title: str(80), body: str(1000, true), platform: anyOf(["all", "android", "ios"]), versionOp: anyOf(["any", "gt", "lt", "eq", "in"]), versions: strList(50, 32) },
+  "user.notifyAudience": { audience: anyOf(["all", "premium", "free", "users"], true), platform: anyOf(["all", "android", "ios"]), versionOp: anyOf(["any", "gt", "lt", "eq", "in"]), versions: strList(50, 32), uids: strList(500, 128), title: str(80), body: str(1000, true) },
   "notify.template.save": { id: str(128), name: str(80, false, { clear: true }), title: str(80), body: str(1000, true), target: anyOf(["all", "user", "users", "premium", "free"], true), uid: str(128), uids: strList(500, 128), schedule: obj(true), enabled: bool() },
   "notify.template.delete": { id: str(128, true) },
   "notify.template.send": { id: str(128, true) },
@@ -854,8 +854,10 @@ async function run(request, { caller, db, bucket, keys, fetchImpl = fetch }) {
       const tooMany = await accounts.directSendRefusal(db);
       if (tooMany) throw refused(tooMany.message, tooMany.error, 409);
       const platform = request.platform || "all";
-      const result = await accounts.notifyAll({ fromUid: caller.uid, title: request.title || "", message: request.body, platform });
-      await notifications.log(db, { by: caller.uid, target: "all", platform, title: request.title, body: request.body, source: "console", result });
+      const versionOp = request.versionOp || "any";
+      const versions = request.versions || [];
+      const result = await accounts.notifyAll({ fromUid: caller.uid, title: request.title || "", message: request.body, platform, versionOp, versions });
+      await notifications.log(db, { by: caller.uid, target: "all", platform, versionOp, versions, title: request.title, body: request.body, source: "console", result });
       return result;
     }
 
@@ -864,8 +866,10 @@ async function run(request, { caller, db, bucket, keys, fetchImpl = fetch }) {
       const tooMany = await accounts.directSendRefusal(db);
       if (tooMany) throw refused(tooMany.message, tooMany.error, 409);
       const platform = request.platform || "all";
-      const result = await accounts.notifyAll({ fromUid: caller.uid, title: request.title || "", message: request.body, audience: request.audience, uids: request.uids, platform });
-      await notifications.log(db, { by: caller.uid, target: request.audience, platform, uids: request.uids, title: request.title, body: request.body, source: "console", result });
+      const versionOp = request.versionOp || "any";
+      const versions = request.versions || [];
+      const result = await accounts.notifyAll({ fromUid: caller.uid, title: request.title || "", message: request.body, audience: request.audience, uids: request.uids, platform, versionOp, versions });
+      await notifications.log(db, { by: caller.uid, target: request.audience, platform, versionOp, versions, uids: request.uids, title: request.title, body: request.body, source: "console", result });
       return result;
     }
 
