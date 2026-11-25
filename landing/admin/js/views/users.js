@@ -67,14 +67,22 @@ function joinedTime(value) {
   return date ? h("div.muted", new Intl.DateTimeFormat(locale(), { timeStyle: "short" }).format(date)) : null;
 }
 
+const SORT_KEY = "ep-admin-users-sort";
+
 export async function mount({ view, actions }) {
   let users = [], sessions = {}, statuses = {}, entitlements = {};
   let filter = "all", search = "", shown = PAGE;
   // A heading click sorts by that column; a second click on it reverses.
   // null = the default order (online first, then last seen).
+  // The last sort is remembered in this browser: leaving and coming back (or a refresh) keeps it.
   let sort = null;
+  try {
+    const saved = JSON.parse(localStorage.getItem(SORT_KEY) || "null");
+    if (saved && SORTS[saved.key] && (saved.dir === "asc" || saved.dir === "desc")) sort = { key: saved.key, dir: saved.dir };
+  } catch (_) {}
   const onSort = (key) => {
     sort = sort && sort.key === key ? { key, dir: sort.dir === "asc" ? "desc" : "asc" } : { key, dir: "asc" };
+    try { localStorage.setItem(SORT_KEY, JSON.stringify(sort)); } catch (_) {}
     shown = PAGE;
     render(true);
   };
