@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Meta (Facebook) App Events: the Easy Plate AI app in Meta for Developers. Install and app-open events let
+     Meta measure the app-promotion ads and find people likely to install. The client token is not a secret
+     (it ships inside every app build by design). -->
+<resources>
+    <string name="facebook_app_id" translatable="false">1711399877248777</string>
+    <string name="facebook_client_token" translatable="false">f25c84c04619129c2c886cd96bf61111</string>
+</resources>

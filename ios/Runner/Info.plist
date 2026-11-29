@@ -62,6 +62,13 @@
 			</array>
 		</dict>
 		<dict>
+			<!-- Meta SDK: fb<App ID>, so links from Meta ads can open the app. -->
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fb1711399877248777</string>
+			</array>
+		</dict>
+		<dict>
 			<!-- Share links (easyplate://open/s/CODE): the router reads the
 			     path and opens the join screen. -->
 			<key>CFBundleTypeRole</key>
@@ -84,6 +91,21 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<!-- Meta App Events (facebook_app_events): installs and app opens for the app-promotion ads.
+	     The client token is not a secret (it ships in every build). The SDK follows the App Tracking
+	     Transparency answer (asked by Google's consent flow) by itself. -->
+	<key>FacebookAppID</key>
+	<string>1711399877248777</string>
+	<key>FacebookClientToken</key>
+	<string>f25c84c04619129c2c886cd96bf61111</string>
+	<key>FacebookDisplayName</key>
+	<string>Easy Plate AI</string>
+	<key>FacebookAutoLogAppEventsEnabled</key>
+	<true/>
+	<key>FacebookAdvertiserIDCollectionEnabled</key>
+	<true/>
+	<key>FBSDKAutoLogMetaDataEnabled</key>
+	<false/>
 	<key>GADApplicationIdentifier</key>
 	<!-- AdMob App ID (tilde form). Google's sample; replace with the EasyPlate
 	     iOS App ID from the AdMob console before an App Store build. -->
