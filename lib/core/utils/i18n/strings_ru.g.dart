@@ -73,6 +73,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$update$ru update = _Translations$update$ru._(_root);
 	@override late final _Translations$ads$ru ads = _Translations$ads$ru._(_root);
 	@override late final _Translations$premium$ru premium = _Translations$premium$ru._(_root);
+	@override late final _Translations$upsell$ru upsell = _Translations$upsell$ru._(_root);
 	@override late final _Translations$walkthrough$ru walkthrough = _Translations$walkthrough$ru._(_root);
 	@override late final _Translations$whatsNew$ru whatsNew = _Translations$whatsNew$ru._(_root);
 	@override late final _Translations$feedback$ru feedback = _Translations$feedback$ru._(_root);
@@ -1571,6 +1572,55 @@ class _Translations$premium$ru extends Translations$premium$he {
 	@override String get webLinkFailed => 'Не удалось открыть сайт. Попробуйте ещё раз.';
 }
 
+// Path: upsell
+class _Translations$upsell$ru extends Translations$upsell$he {
+	_Translations$upsell$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get channelName => 'Предложения Премиум';
+	@override String get nudge1Title => 'Вас ждёт бесплатный пробный Премиум';
+	@override String get nudge1Body => 'Без рекламы, больше ИИ каждый день и все закрытые инструменты. Отмена в любой момент.';
+	@override String get nudge3Title => 'Что готовим на этой неделе?';
+	@override String get nudge3Body => 'С Премиум добавляйте рецепт из любой ссылки, видео или файла без рекламы. Попробуйте бесплатно.';
+	@override String get nudge5Title => 'Пробный период всё ещё доступен';
+	@override String get nudge5Body => 'Попробуйте Премиум бесплатно, без обязательств. Отмена в одно касание в настройках магазина.';
+	@override String get abandonedTitle => 'Ещё думаете?';
+	@override String get abandonedBody => 'Премиум всё ещё ждёт: без рекламы и больше ИИ каждый день. Отмена в любой момент в настройках магазина.';
+	@override String get quotaPremium => 'Премиум: без видео и без ожидания';
+	@override String get quotaSpentTitle => 'Лимит на сегодня исчерпан';
+	@override String get quotaSpentPitch => 'В Премиум больше возможностей каждый день, без видео и без рекламы.';
+	@override String get quotaSpentConfirm => 'Попробовать Премиум';
+	@override String get notNow => 'Не сейчас';
+	@override String get seePlans => 'Посмотреть Премиум';
+	@override String get tryFree => 'Попробовать бесплатно';
+	@override String tryFreeDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: '${n} день бесплатно',
+		few: '${n} дня бесплатно',
+		many: '${n} дней бесплатно',
+		other: '${n} дня бесплатно',
+	);
+	@override String momentTitle({required Object n}) => 'Уже сохранено рецептов: ${n}!';
+	@override String momentBody({required Object count}) => 'С Премиум: до ${count} ИИ-анализов в день без видео, без рекламы и все инструменты, закрытые в бесплатном аккаунте.';
+	@override String get headlineB => 'Больше готовьте, меньше ищите';
+	@override String get headlineC => 'Ваша кухня на новом уровне';
+	@override String get colFree => 'Бесплатно';
+	@override String get colPremium => 'Премиум';
+	@override String get rowAi => 'ИИ-анализ рецептов';
+	@override String perDayWithVideo({required Object n}) => '${n} в день, с видео';
+	@override String perDay({required Object n}) => 'До ${n} в день';
+	@override String get none => '—';
+	@override String get rowAds => 'Реклама';
+	@override String get adsYes => 'Есть';
+	@override String get adsNo => 'Нет';
+	@override String get rowShared => 'Рецепты сообщества';
+	@override String sharedFree({required Object n, required Object m}) => '${n} в день + ${m} с видео';
+	@override String get noDailyLimit => 'Без дневного лимита';
+	@override String get cancelAnytime => 'Без обязательств. Отмена в любой момент в настройках магазина.';
+	@override String get continueFree => 'Продолжить бесплатно';
+}
+
 // Path: walkthrough
 class _Translations$walkthrough$ru extends Translations$walkthrough$he {
 	_Translations$walkthrough$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -2194,6 +2244,10 @@ class _Translations$featureName$ru extends Translations$featureName$he {
 	@override String get whatsappBot => 'Бот WhatsApp для списка покупок';
 	@override String get profanityFilter => 'Фильтр ругательств';
 	@override String get rateApp => 'Кнопка оценки в магазине';
+	@override String get paywallFirstRun => 'Экран Премиум после регистрации';
+	@override String get paywallMoments => 'Предложение Премиум в удачный момент';
+	@override String get paywallOnQuota => 'Предложение Премиум при исчерпании лимита';
+	@override String get trialNudges => 'Напоминания о пробном Премиум';
 }
 
 // Path: wakeWord
@@ -2662,6 +2716,11 @@ class _Translations$adminConfig$labels$ru extends Translations$adminConfig$label
 	@override String get admin_all_features => 'Показывать администратору все функции';
 	@override String get quota_whatsapp_free_monthly => 'Месячный лимит WhatsApp (бесплатно)';
 	@override String get quota_whatsapp_premium_monthly => 'Месячный лимит WhatsApp (Premium)';
+	@override String get paywall_headline_variant => 'Заголовок экрана Премиум (тест 0/1/2)';
+	@override String get paywall_first_run_timing => 'Когда первый экран Премиум (0 сразу, 1 после рецепта)';
+	@override String get upsell_recipe_moment => 'Предложение Премиум после рецепта №';
+	@override String get upsell_cooldown_days => 'Дней между предложениями Премиум';
+	@override String get paywall_social_proof => 'Строка доверия на экране Премиум';
 }
 
 // Path: walkthrough.topics.addRecipe
@@ -3996,6 +4055,41 @@ extension on TranslationsRu {
 			'premium.paymentPending' => 'Платёж ожидает подтверждения. Премиум включится сам, когда он пройдёт, покупать заново не нужно.',
 			'premium.webOpen' => 'Открыть сайт',
 			'premium.webLinkFailed' => 'Не удалось открыть сайт. Попробуйте ещё раз.',
+			'upsell.channelName' => 'Предложения Премиум',
+			'upsell.nudge1Title' => 'Вас ждёт бесплатный пробный Премиум',
+			'upsell.nudge1Body' => 'Без рекламы, больше ИИ каждый день и все закрытые инструменты. Отмена в любой момент.',
+			'upsell.nudge3Title' => 'Что готовим на этой неделе?',
+			'upsell.nudge3Body' => 'С Премиум добавляйте рецепт из любой ссылки, видео или файла без рекламы. Попробуйте бесплатно.',
+			'upsell.nudge5Title' => 'Пробный период всё ещё доступен',
+			'upsell.nudge5Body' => 'Попробуйте Премиум бесплатно, без обязательств. Отмена в одно касание в настройках магазина.',
+			'upsell.abandonedTitle' => 'Ещё думаете?',
+			'upsell.abandonedBody' => 'Премиум всё ещё ждёт: без рекламы и больше ИИ каждый день. Отмена в любой момент в настройках магазина.',
+			'upsell.quotaPremium' => 'Премиум: без видео и без ожидания',
+			'upsell.quotaSpentTitle' => 'Лимит на сегодня исчерпан',
+			'upsell.quotaSpentPitch' => 'В Премиум больше возможностей каждый день, без видео и без рекламы.',
+			'upsell.quotaSpentConfirm' => 'Попробовать Премиум',
+			'upsell.notNow' => 'Не сейчас',
+			'upsell.seePlans' => 'Посмотреть Премиум',
+			'upsell.tryFree' => 'Попробовать бесплатно',
+			'upsell.tryFreeDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} день бесплатно', few: '${n} дня бесплатно', many: '${n} дней бесплатно', other: '${n} дня бесплатно', ), 
+			'upsell.momentTitle' => ({required Object n}) => 'Уже сохранено рецептов: ${n}!',
+			'upsell.momentBody' => ({required Object count}) => 'С Премиум: до ${count} ИИ-анализов в день без видео, без рекламы и все инструменты, закрытые в бесплатном аккаунте.',
+			'upsell.headlineB' => 'Больше готовьте, меньше ищите',
+			'upsell.headlineC' => 'Ваша кухня на новом уровне',
+			'upsell.colFree' => 'Бесплатно',
+			'upsell.colPremium' => 'Премиум',
+			'upsell.rowAi' => 'ИИ-анализ рецептов',
+			'upsell.perDayWithVideo' => ({required Object n}) => '${n} в день, с видео',
+			'upsell.perDay' => ({required Object n}) => 'До ${n} в день',
+			'upsell.none' => '—',
+			'upsell.rowAds' => 'Реклама',
+			'upsell.adsYes' => 'Есть',
+			'upsell.adsNo' => 'Нет',
+			'upsell.rowShared' => 'Рецепты сообщества',
+			'upsell.sharedFree' => ({required Object n, required Object m}) => '${n} в день + ${m} с видео',
+			'upsell.noDailyLimit' => 'Без дневного лимита',
+			'upsell.cancelAnytime' => 'Без обязательств. Отмена в любой момент в настройках магазина.',
+			'upsell.continueFree' => 'Продолжить бесплатно',
 			'walkthrough.title' => 'Обучение',
 			'walkthrough.start' => 'Запустить обучение',
 			'walkthrough.startHint' => 'Пошаговая экскурсия по всем возможностям приложения',
@@ -4342,6 +4436,8 @@ extension on TranslationsRu {
 			'adminDashboard.actions.image_recipe' => 'Картинка для рецепта',
 			'adminDashboard.actions.image_book_cover' => 'Обложка для книги',
 			'adminDashboard.actions.image_other' => 'Картинка',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.actions.assistant_chat' => 'Чат с Шефи',
 			'adminDashboard.actions.translate' => 'Перевод контента',
 			'adminDashboard.actions.whatsapp' => 'Бот WhatsApp',
@@ -4377,8 +4473,6 @@ extension on TranslationsRu {
 			'adminDashboard.osPlan.title' => 'Пользователи и Premium по ОС',
 			'adminDashboard.osPlan.os' => 'ОС',
 			'adminDashboard.osPlan.users' => 'Пользователи',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.osPlan.premium' => 'Premium',
 			'adminDashboard.osPlan.free' => 'Бесплатно',
 			'adminDashboard.osPlan.premiumShare' => '% Premium',
@@ -4758,6 +4852,10 @@ extension on TranslationsRu {
 			'featureName.whatsappBot' => 'Бот WhatsApp для списка покупок',
 			'featureName.profanityFilter' => 'Фильтр ругательств',
 			'featureName.rateApp' => 'Кнопка оценки в магазине',
+			'featureName.paywallFirstRun' => 'Экран Премиум после регистрации',
+			'featureName.paywallMoments' => 'Предложение Премиум в удачный момент',
+			'featureName.paywallOnQuota' => 'Предложение Премиум при исчерпании лимита',
+			'featureName.trialNudges' => 'Напоминания о пробном Премиум',
 			'wakeWord.title' => 'Эй, Шефи',
 			'wakeWord.hint' => 'Начните разговор с Шефи голосом, не касаясь телефона',
 			'wakeWord.intro' => 'Скажите «Эй, Шефи», и Шефи откроется и будет слушать. Можно продолжить той же фразой, и Шефи сразу ответит.',
@@ -4816,6 +4914,11 @@ extension on TranslationsRu {
 			'adminConfig.labels.admin_all_features' => 'Показывать администратору все функции',
 			'adminConfig.labels.quota_whatsapp_free_monthly' => 'Месячный лимит WhatsApp (бесплатно)',
 			'adminConfig.labels.quota_whatsapp_premium_monthly' => 'Месячный лимит WhatsApp (Premium)',
+			'adminConfig.labels.paywall_headline_variant' => 'Заголовок экрана Премиум (тест 0/1/2)',
+			'adminConfig.labels.paywall_first_run_timing' => 'Когда первый экран Премиум (0 сразу, 1 после рецепта)',
+			'adminConfig.labels.upsell_recipe_moment' => 'Предложение Премиум после рецепта №',
+			'adminConfig.labels.upsell_cooldown_days' => 'Дней между предложениями Премиум',
+			'adminConfig.labels.paywall_social_proof' => 'Строка доверия на экране Премиум',
 			'quickActions.shefi' => 'Поговорить с Шефи',
 			'quickActions.groceryAdd' => 'Добавить в список покупок',
 			'quickActions.receipt' => 'Добавить чек',
@@ -4847,6 +4950,8 @@ extension on TranslationsRu {
 			'whatsappBot.notConnected' => 'WhatsApp не подключён',
 			'whatsappBot.intro' => 'Напишите боту EasyPlate в WhatsApp, что купить — «молоко, 2 батона и оливковое масло» — и покупки появятся в вашем списке.',
 			'whatsappBot.howTitle' => 'Как подключить',
+			_ => null,
+		} ?? switch (path) {
 			'whatsappBot.step1' => 'Нажмите «Получить код», чтобы получить 6-значный код.',
 			'whatsappBot.step2' => 'Нажмите «Отправить код в WhatsApp» — откроется чат с ботом с готовым сообщением.',
 			'whatsappBot.step3' => 'Отправьте его. Номер, с которого оно пришло, привяжется к аккаунту.',

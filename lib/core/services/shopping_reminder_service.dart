@@ -5,6 +5,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../constants/app_enums.dart';
 import '../monetization/monetization_config.dart';
+import '../monetization/upsell_reminders.dart';
 import '../navigation/main_tabs.dart';
 import '../utils/i18n/strings.g.dart';
 import 'cook_session_service.dart';
@@ -70,6 +71,11 @@ class ShoppingReminderService {
   void _openGroceries() => MainTabs.index.value = MainTabs.groceries;
 
   void _openFor(String? payload) {
+    // A Premium reminder opens the paywall, once the shell is ready for it.
+    if (payload != null && payload.startsWith(UpsellReminders.payloadPrefix)) {
+      UpsellReminders.pendingTap.value = true;
+      return;
+    }
     if (!CookSessionService().handlePayload(payload)) _openGroceries();
   }
 

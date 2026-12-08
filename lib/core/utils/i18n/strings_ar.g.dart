@@ -73,6 +73,7 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$update$ar update = _Translations$update$ar._(_root);
 	@override late final _Translations$ads$ar ads = _Translations$ads$ar._(_root);
 	@override late final _Translations$premium$ar premium = _Translations$premium$ar._(_root);
+	@override late final _Translations$upsell$ar upsell = _Translations$upsell$ar._(_root);
 	@override late final _Translations$walkthrough$ar walkthrough = _Translations$walkthrough$ar._(_root);
 	@override late final _Translations$whatsNew$ar whatsNew = _Translations$whatsNew$ar._(_root);
 	@override late final _Translations$feedback$ar feedback = _Translations$feedback$ar._(_root);
@@ -1583,6 +1584,53 @@ class _Translations$premium$ar extends Translations$premium$he {
 	@override String get webLinkFailed => 'لم نتمكن من فتح الموقع. حاول مرة أخرى.';
 }
 
+// Path: upsell
+class _Translations$upsell$ar extends Translations$upsell$he {
+	_Translations$upsell$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get channelName => 'عروض بريميوم';
+	@override String get nudge1Title => 'تجربة بريميوم المجانية بانتظارك';
+	@override String get nudge1Body => 'بلا إعلانات، ذكاء اصطناعي أكثر كل يوم وكل الأدوات المقفلة. إلغاء في أي وقت.';
+	@override String get nudge3Title => 'ماذا نطبخ هذا الأسبوع؟';
+	@override String get nudge3Body => 'مع بريميوم أضف وصفة من أي رابط أو فيديو أو ملف دون انتظار إعلان. جرّبه مجانًا.';
+	@override String get nudge5Title => 'التجربة المجانية ما زالت متاحة';
+	@override String get nudge5Body => 'جرّب بريميوم مجانًا وبلا التزام. الإلغاء بنقرة من إعدادات المتجر.';
+	@override String get abandonedTitle => 'ما زلت مترددًا؟';
+	@override String get abandonedBody => 'بريميوم ما زال بانتظارك: بلا إعلانات وذكاء اصطناعي أكثر كل يوم. إلغاء في أي وقت من إعدادات المتجر.';
+	@override String get quotaPremium => 'بريميوم: بلا فيديوهات وبلا انتظار';
+	@override String get quotaSpentTitle => 'انتهت حصة اليوم';
+	@override String get quotaSpentPitch => 'في بريميوم تحصل على المزيد كل يوم، بلا فيديوهات وبلا إعلانات.';
+	@override String get quotaSpentConfirm => 'جرّب بريميوم';
+	@override String get notNow => 'ليس الآن';
+	@override String get seePlans => 'عرض بريميوم';
+	@override String get tryFree => 'جرّبه مجانًا';
+	@override String tryFreeDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		one: 'جرّب يومًا واحدًا مجانًا',
+		other: 'جرّب ${n} أيام مجانًا',
+	);
+	@override String momentTitle({required Object n}) => 'حفظت ${n} وصفات حتى الآن!';
+	@override String momentBody({required Object count}) => 'مع بريميوم: حتى ${count} تحليلات بالذكاء الاصطناعي يوميًا بلا فيديوهات، بلا إعلانات، وكل الأدوات المقفلة في الحساب المجاني.';
+	@override String get headlineB => 'اطبخ أكثر، وابحث أقل';
+	@override String get headlineC => 'مطبخك بمستوى أعلى';
+	@override String get colFree => 'مجاني';
+	@override String get colPremium => 'بريميوم';
+	@override String get rowAi => 'تحليل الوصفات بالذكاء الاصطناعي';
+	@override String perDayWithVideo({required Object n}) => '${n} يوميًا، مع فيديو';
+	@override String perDay({required Object n}) => 'حتى ${n} يوميًا';
+	@override String get none => '—';
+	@override String get rowAds => 'الإعلانات';
+	@override String get adsYes => 'نعم';
+	@override String get adsNo => 'لا يوجد';
+	@override String get rowShared => 'وصفات المجتمع';
+	@override String sharedFree({required Object n, required Object m}) => '${n} يوميًا + ${m} مع فيديو';
+	@override String get noDailyLimit => 'بلا حد يومي';
+	@override String get cancelAnytime => 'بلا التزام. إلغاء في أي وقت من إعدادات المتجر.';
+	@override String get continueFree => 'المتابعة مجانًا';
+}
+
 // Path: walkthrough
 class _Translations$walkthrough$ar extends Translations$walkthrough$he {
 	_Translations$walkthrough$ar._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -2210,6 +2258,10 @@ class _Translations$featureName$ar extends Translations$featureName$he {
 	@override String get whatsappBot => 'بوت واتساب لقائمة المشتريات';
 	@override String get profanityFilter => 'تصفية الشتائم في المجتمع';
 	@override String get rateApp => 'زر التقييم في المتجر';
+	@override String get paywallFirstRun => 'شاشة بريميوم بعد التسجيل';
+	@override String get paywallMoments => 'عرض بريميوم في اللحظات المناسبة';
+	@override String get paywallOnQuota => 'عرض بريميوم عند نفاد الحصة';
+	@override String get trialNudges => 'تذكيرات تجربة بريميوم';
 }
 
 // Path: wakeWord
@@ -2678,6 +2730,11 @@ class _Translations$adminConfig$labels$ar extends Translations$adminConfig$label
 	@override String get admin_all_features => 'إظهار كل الميزات للمسؤول';
 	@override String get quota_whatsapp_free_monthly => 'حصة واتساب الشهرية (مجاني)';
 	@override String get quota_whatsapp_premium_monthly => 'حصة واتساب الشهرية (Premium)';
+	@override String get paywall_headline_variant => 'عنوان شاشة بريميوم (تجربة 0/1/2)';
+	@override String get paywall_first_run_timing => 'توقيت أول شاشة بريميوم (0 فورًا، 1 بعد وصفة)';
+	@override String get upsell_recipe_moment => 'عرض بريميوم بعد الوصفة رقم';
+	@override String get upsell_cooldown_days => 'أيام بين عروض بريميوم';
+	@override String get paywall_social_proof => 'سطر ثقة في شاشة بريميوم';
 }
 
 // Path: walkthrough.topics.addRecipe
@@ -4012,6 +4069,41 @@ extension on TranslationsAr {
 			'premium.paymentPending' => 'دفعتك قيد الانتظار. يتم تفعيل بريميوم تلقائيًا عند اكتمالها، فلا داعي للشراء مرة أخرى.',
 			'premium.webOpen' => 'فتح الموقع',
 			'premium.webLinkFailed' => 'لم نتمكن من فتح الموقع. حاول مرة أخرى.',
+			'upsell.channelName' => 'عروض بريميوم',
+			'upsell.nudge1Title' => 'تجربة بريميوم المجانية بانتظارك',
+			'upsell.nudge1Body' => 'بلا إعلانات، ذكاء اصطناعي أكثر كل يوم وكل الأدوات المقفلة. إلغاء في أي وقت.',
+			'upsell.nudge3Title' => 'ماذا نطبخ هذا الأسبوع؟',
+			'upsell.nudge3Body' => 'مع بريميوم أضف وصفة من أي رابط أو فيديو أو ملف دون انتظار إعلان. جرّبه مجانًا.',
+			'upsell.nudge5Title' => 'التجربة المجانية ما زالت متاحة',
+			'upsell.nudge5Body' => 'جرّب بريميوم مجانًا وبلا التزام. الإلغاء بنقرة من إعدادات المتجر.',
+			'upsell.abandonedTitle' => 'ما زلت مترددًا؟',
+			'upsell.abandonedBody' => 'بريميوم ما زال بانتظارك: بلا إعلانات وذكاء اصطناعي أكثر كل يوم. إلغاء في أي وقت من إعدادات المتجر.',
+			'upsell.quotaPremium' => 'بريميوم: بلا فيديوهات وبلا انتظار',
+			'upsell.quotaSpentTitle' => 'انتهت حصة اليوم',
+			'upsell.quotaSpentPitch' => 'في بريميوم تحصل على المزيد كل يوم، بلا فيديوهات وبلا إعلانات.',
+			'upsell.quotaSpentConfirm' => 'جرّب بريميوم',
+			'upsell.notNow' => 'ليس الآن',
+			'upsell.seePlans' => 'عرض بريميوم',
+			'upsell.tryFree' => 'جرّبه مجانًا',
+			'upsell.tryFreeDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'جرّب يومًا واحدًا مجانًا', other: 'جرّب ${n} أيام مجانًا', ), 
+			'upsell.momentTitle' => ({required Object n}) => 'حفظت ${n} وصفات حتى الآن!',
+			'upsell.momentBody' => ({required Object count}) => 'مع بريميوم: حتى ${count} تحليلات بالذكاء الاصطناعي يوميًا بلا فيديوهات، بلا إعلانات، وكل الأدوات المقفلة في الحساب المجاني.',
+			'upsell.headlineB' => 'اطبخ أكثر، وابحث أقل',
+			'upsell.headlineC' => 'مطبخك بمستوى أعلى',
+			'upsell.colFree' => 'مجاني',
+			'upsell.colPremium' => 'بريميوم',
+			'upsell.rowAi' => 'تحليل الوصفات بالذكاء الاصطناعي',
+			'upsell.perDayWithVideo' => ({required Object n}) => '${n} يوميًا، مع فيديو',
+			'upsell.perDay' => ({required Object n}) => 'حتى ${n} يوميًا',
+			'upsell.none' => '—',
+			'upsell.rowAds' => 'الإعلانات',
+			'upsell.adsYes' => 'نعم',
+			'upsell.adsNo' => 'لا يوجد',
+			'upsell.rowShared' => 'وصفات المجتمع',
+			'upsell.sharedFree' => ({required Object n, required Object m}) => '${n} يوميًا + ${m} مع فيديو',
+			'upsell.noDailyLimit' => 'بلا حد يومي',
+			'upsell.cancelAnytime' => 'بلا التزام. إلغاء في أي وقت من إعدادات المتجر.',
+			'upsell.continueFree' => 'المتابعة مجانًا',
 			'walkthrough.title' => 'الدليل',
 			'walkthrough.start' => 'تشغيل الدليل',
 			'walkthrough.startHint' => 'جولة إرشادية في كل وظائف التطبيق، خطوة بخطوة',
@@ -4358,6 +4450,8 @@ extension on TranslationsAr {
 			'adminDashboard.actions.image_recipe' => 'صورة لوصفة',
 			'adminDashboard.actions.image_book_cover' => 'غلاف لكتاب',
 			'adminDashboard.actions.image_other' => 'صورة',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.actions.assistant_chat' => 'محادثة مع شيفي',
 			'adminDashboard.actions.translate' => 'ترجمة المحتوى',
 			'adminDashboard.actions.whatsapp' => 'بوت واتساب',
@@ -4393,8 +4487,6 @@ extension on TranslationsAr {
 			'adminDashboard.osPlan.title' => 'المستخدمون وبريميوم حسب نظام التشغيل',
 			'adminDashboard.osPlan.os' => 'النظام',
 			'adminDashboard.osPlan.users' => 'المستخدمون',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.osPlan.premium' => 'بريميوم',
 			'adminDashboard.osPlan.free' => 'مجاني',
 			'adminDashboard.osPlan.premiumShare' => '% بريميوم',
@@ -4774,6 +4866,10 @@ extension on TranslationsAr {
 			'featureName.whatsappBot' => 'بوت واتساب لقائمة المشتريات',
 			'featureName.profanityFilter' => 'تصفية الشتائم في المجتمع',
 			'featureName.rateApp' => 'زر التقييم في المتجر',
+			'featureName.paywallFirstRun' => 'شاشة بريميوم بعد التسجيل',
+			'featureName.paywallMoments' => 'عرض بريميوم في اللحظات المناسبة',
+			'featureName.paywallOnQuota' => 'عرض بريميوم عند نفاد الحصة',
+			'featureName.trialNudges' => 'تذكيرات تجربة بريميوم',
 			'wakeWord.title' => 'هاي شيفي',
 			'wakeWord.hint' => 'ابدأ الحديث مع شيفي بصوتك دون لمس الهاتف',
 			'wakeWord.intro' => 'قل "هاي شيفي" فيفتح شيفي ويستمع. يمكنك متابعة الجملة نفسها وسيجيب شيفي فورًا.',
@@ -4832,6 +4928,11 @@ extension on TranslationsAr {
 			'adminConfig.labels.admin_all_features' => 'إظهار كل الميزات للمسؤول',
 			'adminConfig.labels.quota_whatsapp_free_monthly' => 'حصة واتساب الشهرية (مجاني)',
 			'adminConfig.labels.quota_whatsapp_premium_monthly' => 'حصة واتساب الشهرية (Premium)',
+			'adminConfig.labels.paywall_headline_variant' => 'عنوان شاشة بريميوم (تجربة 0/1/2)',
+			'adminConfig.labels.paywall_first_run_timing' => 'توقيت أول شاشة بريميوم (0 فورًا، 1 بعد وصفة)',
+			'adminConfig.labels.upsell_recipe_moment' => 'عرض بريميوم بعد الوصفة رقم',
+			'adminConfig.labels.upsell_cooldown_days' => 'أيام بين عروض بريميوم',
+			'adminConfig.labels.paywall_social_proof' => 'سطر ثقة في شاشة بريميوم',
 			'quickActions.shefi' => 'تحدّث مع شيفي',
 			'quickActions.groceryAdd' => 'إضافة إلى قائمة التسوق',
 			'quickActions.receipt' => 'إضافة إيصال',
@@ -4863,6 +4964,8 @@ extension on TranslationsAr {
 			'whatsappBot.notConnected' => 'واتساب غير مربوط',
 			'whatsappBot.intro' => 'اكتب لبوت EasyPlate على واتساب ما تريد شراءه — "حليب، رغيفا خبز وزيت زيتون" — فتُضاف المشتريات إلى قائمتك.',
 			'whatsappBot.howTitle' => 'طريقة الربط',
+			_ => null,
+		} ?? switch (path) {
 			'whatsappBot.step1' => 'اضغط "الحصول على رمز ربط" لتحصل على رمز من 6 أرقام.',
 			'whatsappBot.step2' => 'اضغط "إرسال الرمز عبر واتساب" — تُفتح محادثة مع البوت والرسالة جاهزة.',
 			'whatsappBot.step3' => 'أرسلها. يُربط الرقم الذي أُرسلت منه بحسابك.',

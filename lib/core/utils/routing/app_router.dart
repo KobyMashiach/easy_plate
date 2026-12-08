@@ -54,6 +54,7 @@ import '../../../features/share_codes/domain/pending_share_code.dart';
 import '../../../features/share_codes/presentation/pages/join_by_code_page.dart';
 import '../../../features/share_codes/presentation/pages/scan_share_code_page.dart';
 import '../../features/features_flags.dart';
+import '../../../features/premium/domain/paywall_source.dart';
 import '../../../features/more/presentation/pages/help_menu_page.dart';
 import '../../../features/assistant/domain/assistant_scope.dart';
 import '../../../features/settings/presentation/pages/home_widgets_page.dart';
@@ -125,7 +126,12 @@ Future<String?> Function(BuildContext, GoRouterState) featureRedirect(
   return switch (feature.access) {
     FeatureAccess.enabled => null,
     FeatureAccess.locked =>
-      lockedOpens ? null : state.namedLocation(Routing.premium),
+      lockedOpens
+          ? null
+          : state.namedLocation(
+              Routing.premium,
+              queryParameters: {'from': 'locked'},
+            ),
     _ => Routing.home,
   };
 };
@@ -432,7 +438,9 @@ GoRouter buildRouter() {
             path: Routing.premium,
             name: Routing.premium,
             redirect: featureRedirect(FeaturesFlags.premium, lockedOpens: true),
-            builder: (context, state) => const PaywallPage(),
+            builder: (context, state) => PaywallPage(
+              source: PaywallSource.parse(state.uri.queryParameters['from']),
+            ),
           ),
           GoRoute(
             path: Routing.forumThread,

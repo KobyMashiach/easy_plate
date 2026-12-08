@@ -391,7 +391,12 @@ enum _Section {
   static _Section of(RemoteParam p) {
     final n = p.name;
     if (n.startsWith('ff_')) return features;
-    if (n.startsWith('ads_') || n.startsWith('quota_')) return adsQuotas;
+    if (n.startsWith('ads_') ||
+        n.startsWith('quota_') ||
+        n.startsWith('paywall_') ||
+        n.startsWith('upsell_')) {
+      return adsQuotas;
+    }
     if (n.startsWith('share_free_')) return sharing;
     if (n.startsWith('tts_')) return voice;
     if (n.startsWith('gemini_')) return gemini;

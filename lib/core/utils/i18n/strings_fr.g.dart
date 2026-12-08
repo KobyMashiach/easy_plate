@@ -73,6 +73,7 @@ class TranslationsFr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$update$fr update = _Translations$update$fr._(_root);
 	@override late final _Translations$ads$fr ads = _Translations$ads$fr._(_root);
 	@override late final _Translations$premium$fr premium = _Translations$premium$fr._(_root);
+	@override late final _Translations$upsell$fr upsell = _Translations$upsell$fr._(_root);
 	@override late final _Translations$walkthrough$fr walkthrough = _Translations$walkthrough$fr._(_root);
 	@override late final _Translations$whatsNew$fr whatsNew = _Translations$whatsNew$fr._(_root);
 	@override late final _Translations$feedback$fr feedback = _Translations$feedback$fr._(_root);
@@ -1567,6 +1568,53 @@ class _Translations$premium$fr extends Translations$premium$he {
 	@override String get webLinkFailed => 'Impossible d’ouvrir le site. Réessayez.';
 }
 
+// Path: upsell
+class _Translations$upsell$fr extends Translations$upsell$he {
+	_Translations$upsell$fr._(TranslationsFr root) : this._root = root, super.internal(root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get channelName => 'Offres Premium';
+	@override String get nudge1Title => 'Votre essai gratuit de Premium vous attend';
+	@override String get nudge1Body => 'Sans pub, plus d’IA chaque jour et tous les outils verrouillés. Résiliable à tout moment.';
+	@override String get nudge3Title => 'On cuisine quoi cette semaine ?';
+	@override String get nudge3Body => 'Avec Premium, ajoutez une recette depuis un lien, une vidéo ou un fichier sans attendre de pub. Essayez gratuitement.';
+	@override String get nudge5Title => 'Votre essai gratuit est toujours ouvert';
+	@override String get nudge5Body => 'Essayez Premium gratuitement, sans engagement. Résiliation en un geste dans les réglages du store.';
+	@override String get abandonedTitle => 'Encore en réflexion ?';
+	@override String get abandonedBody => 'Premium vous attend toujours : sans pub et plus d’IA chaque jour. Résiliable à tout moment dans les réglages du store.';
+	@override String get quotaPremium => 'Premium : sans vidéos, sans attente';
+	@override String get quotaSpentTitle => 'Le quota du jour est épuisé';
+	@override String get quotaSpentPitch => 'Premium vous donne plus chaque jour, sans vidéos ni pubs.';
+	@override String get quotaSpentConfirm => 'Essayer Premium';
+	@override String get notNow => 'Pas maintenant';
+	@override String get seePlans => 'Voir Premium';
+	@override String get tryFree => 'Essayer gratuitement';
+	@override String tryFreeDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: 'Essayer 1 jour gratuit',
+		other: 'Essayer ${n} jours gratuits',
+	);
+	@override String momentTitle({required Object n}) => 'Déjà ${n} recettes enregistrées !';
+	@override String momentBody({required Object count}) => 'Avec Premium : jusqu’à ${count} analyses IA par jour sans vidéos, sans pub, et tous les outils verrouillés en compte gratuit.';
+	@override String get headlineB => 'Cuisinez plus, cherchez moins';
+	@override String get headlineC => 'Votre cuisine, niveau supérieur';
+	@override String get colFree => 'Gratuit';
+	@override String get colPremium => 'Premium';
+	@override String get rowAi => 'Analyses IA de recettes';
+	@override String perDayWithVideo({required Object n}) => '${n} par jour, avec une vidéo';
+	@override String perDay({required Object n}) => 'Jusqu’à ${n} par jour';
+	@override String get none => '—';
+	@override String get rowAds => 'Publicités';
+	@override String get adsYes => 'Oui';
+	@override String get adsNo => 'Aucune';
+	@override String get rowShared => 'Recettes de la communauté';
+	@override String sharedFree({required Object n, required Object m}) => '${n} par jour + ${m} avec une vidéo';
+	@override String get noDailyLimit => 'Sans limite quotidienne';
+	@override String get cancelAnytime => 'Sans engagement. Résiliable à tout moment dans les réglages du store.';
+	@override String get continueFree => 'Continuer gratuitement';
+}
+
 // Path: walkthrough
 class _Translations$walkthrough$fr extends Translations$walkthrough$he {
 	_Translations$walkthrough$fr._(TranslationsFr root) : this._root = root, super.internal(root);
@@ -2190,6 +2238,10 @@ class _Translations$featureName$fr extends Translations$featureName$he {
 	@override String get whatsappBot => 'Bot WhatsApp de liste de courses';
 	@override String get profanityFilter => 'Filtre de grossièretés';
 	@override String get rateApp => 'Bouton « Notez-nous »';
+	@override String get paywallFirstRun => 'Écran Premium après l’inscription';
+	@override String get paywallMoments => 'Offre Premium aux bons moments';
+	@override String get paywallOnQuota => 'Offre Premium quand le quota est épuisé';
+	@override String get trialNudges => 'Rappels d’essai Premium';
 }
 
 // Path: wakeWord
@@ -2658,6 +2710,11 @@ class _Translations$adminConfig$labels$fr extends Translations$adminConfig$label
 	@override String get admin_all_features => 'Montrer toutes les fonctionnalités à l\'admin';
 	@override String get quota_whatsapp_free_monthly => 'Allocation WhatsApp mensuelle (gratuit)';
 	@override String get quota_whatsapp_premium_monthly => 'Allocation WhatsApp mensuelle (Premium)';
+	@override String get paywall_headline_variant => 'Titre de l’écran Premium (test 0/1/2)';
+	@override String get paywall_first_run_timing => 'Moment du premier écran Premium (0 tout de suite, 1 après une recette)';
+	@override String get upsell_recipe_moment => 'Offre Premium après la recette n°';
+	@override String get upsell_cooldown_days => 'Jours entre deux offres Premium';
+	@override String get paywall_social_proof => 'Ligne de preuve sociale sur l’écran Premium';
 }
 
 // Path: walkthrough.topics.addRecipe
@@ -3992,6 +4049,41 @@ extension on TranslationsFr {
 			'premium.paymentPending' => 'Votre paiement est en attente. Premium s\'activera tout seul une fois validé, inutile d\'acheter à nouveau.',
 			'premium.webOpen' => 'Ouvrir le site',
 			'premium.webLinkFailed' => 'Impossible d’ouvrir le site. Réessayez.',
+			'upsell.channelName' => 'Offres Premium',
+			'upsell.nudge1Title' => 'Votre essai gratuit de Premium vous attend',
+			'upsell.nudge1Body' => 'Sans pub, plus d’IA chaque jour et tous les outils verrouillés. Résiliable à tout moment.',
+			'upsell.nudge3Title' => 'On cuisine quoi cette semaine ?',
+			'upsell.nudge3Body' => 'Avec Premium, ajoutez une recette depuis un lien, une vidéo ou un fichier sans attendre de pub. Essayez gratuitement.',
+			'upsell.nudge5Title' => 'Votre essai gratuit est toujours ouvert',
+			'upsell.nudge5Body' => 'Essayez Premium gratuitement, sans engagement. Résiliation en un geste dans les réglages du store.',
+			'upsell.abandonedTitle' => 'Encore en réflexion ?',
+			'upsell.abandonedBody' => 'Premium vous attend toujours : sans pub et plus d’IA chaque jour. Résiliable à tout moment dans les réglages du store.',
+			'upsell.quotaPremium' => 'Premium : sans vidéos, sans attente',
+			'upsell.quotaSpentTitle' => 'Le quota du jour est épuisé',
+			'upsell.quotaSpentPitch' => 'Premium vous donne plus chaque jour, sans vidéos ni pubs.',
+			'upsell.quotaSpentConfirm' => 'Essayer Premium',
+			'upsell.notNow' => 'Pas maintenant',
+			'upsell.seePlans' => 'Voir Premium',
+			'upsell.tryFree' => 'Essayer gratuitement',
+			'upsell.tryFreeDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Essayer 1 jour gratuit', other: 'Essayer ${n} jours gratuits', ), 
+			'upsell.momentTitle' => ({required Object n}) => 'Déjà ${n} recettes enregistrées !',
+			'upsell.momentBody' => ({required Object count}) => 'Avec Premium : jusqu’à ${count} analyses IA par jour sans vidéos, sans pub, et tous les outils verrouillés en compte gratuit.',
+			'upsell.headlineB' => 'Cuisinez plus, cherchez moins',
+			'upsell.headlineC' => 'Votre cuisine, niveau supérieur',
+			'upsell.colFree' => 'Gratuit',
+			'upsell.colPremium' => 'Premium',
+			'upsell.rowAi' => 'Analyses IA de recettes',
+			'upsell.perDayWithVideo' => ({required Object n}) => '${n} par jour, avec une vidéo',
+			'upsell.perDay' => ({required Object n}) => 'Jusqu’à ${n} par jour',
+			'upsell.none' => '—',
+			'upsell.rowAds' => 'Publicités',
+			'upsell.adsYes' => 'Oui',
+			'upsell.adsNo' => 'Aucune',
+			'upsell.rowShared' => 'Recettes de la communauté',
+			'upsell.sharedFree' => ({required Object n, required Object m}) => '${n} par jour + ${m} avec une vidéo',
+			'upsell.noDailyLimit' => 'Sans limite quotidienne',
+			'upsell.cancelAnytime' => 'Sans engagement. Résiliable à tout moment dans les réglages du store.',
+			'upsell.continueFree' => 'Continuer gratuitement',
 			'walkthrough.title' => 'Guide',
 			'walkthrough.start' => 'Lancer le guide',
 			'walkthrough.startHint' => 'Une visite guidée de toutes les fonctions de l\'application, pas à pas',
@@ -4338,6 +4430,8 @@ extension on TranslationsFr {
 			'adminDashboard.actions.image_recipe' => 'Image pour une recette',
 			'adminDashboard.actions.image_book_cover' => 'Couverture de livre',
 			'adminDashboard.actions.image_other' => 'Image',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.actions.assistant_chat' => 'Discussion avec Shefi',
 			'adminDashboard.actions.translate' => 'Traduction du contenu',
 			'adminDashboard.actions.whatsapp' => 'Bot WhatsApp',
@@ -4373,8 +4467,6 @@ extension on TranslationsFr {
 			'adminDashboard.osPlan.title' => 'Utilisateurs et Premium par système',
 			'adminDashboard.osPlan.os' => 'Système',
 			'adminDashboard.osPlan.users' => 'Utilisateurs',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.osPlan.premium' => 'Premium',
 			'adminDashboard.osPlan.free' => 'Gratuit',
 			'adminDashboard.osPlan.premiumShare' => '% Premium',
@@ -4754,6 +4846,10 @@ extension on TranslationsFr {
 			'featureName.whatsappBot' => 'Bot WhatsApp de liste de courses',
 			'featureName.profanityFilter' => 'Filtre de grossièretés',
 			'featureName.rateApp' => 'Bouton « Notez-nous »',
+			'featureName.paywallFirstRun' => 'Écran Premium après l’inscription',
+			'featureName.paywallMoments' => 'Offre Premium aux bons moments',
+			'featureName.paywallOnQuota' => 'Offre Premium quand le quota est épuisé',
+			'featureName.trialNudges' => 'Rappels d’essai Premium',
 			'wakeWord.title' => 'Hé Shefi',
 			'wakeWord.hint' => 'Parlez à Shefi à la voix, sans toucher le téléphone',
 			'wakeWord.intro' => 'Dites « Hé Shefi » : Shefi s\'ouvre et écoute. Vous pouvez enchaîner dans la même phrase et Shefi répond aussitôt.',
@@ -4812,6 +4908,11 @@ extension on TranslationsFr {
 			'adminConfig.labels.admin_all_features' => 'Montrer toutes les fonctionnalités à l\'admin',
 			'adminConfig.labels.quota_whatsapp_free_monthly' => 'Allocation WhatsApp mensuelle (gratuit)',
 			'adminConfig.labels.quota_whatsapp_premium_monthly' => 'Allocation WhatsApp mensuelle (Premium)',
+			'adminConfig.labels.paywall_headline_variant' => 'Titre de l’écran Premium (test 0/1/2)',
+			'adminConfig.labels.paywall_first_run_timing' => 'Moment du premier écran Premium (0 tout de suite, 1 après une recette)',
+			'adminConfig.labels.upsell_recipe_moment' => 'Offre Premium après la recette n°',
+			'adminConfig.labels.upsell_cooldown_days' => 'Jours entre deux offres Premium',
+			'adminConfig.labels.paywall_social_proof' => 'Ligne de preuve sociale sur l’écran Premium',
 			'quickActions.shefi' => 'Parler à Shefi',
 			'quickActions.groceryAdd' => 'Ajouter aux courses',
 			'quickActions.receipt' => 'Ajouter un ticket',
@@ -4843,6 +4944,8 @@ extension on TranslationsFr {
 			'whatsappBot.notConnected' => 'WhatsApp non connecté',
 			'whatsappBot.intro' => 'Écrivez au bot d\'EasyPlate sur WhatsApp ce qu\'il faut acheter — « lait, 2 baguettes et huile d\'olive » — et les articles arrivent sur votre liste.',
 			'whatsappBot.howTitle' => 'Comment connecter',
+			_ => null,
+		} ?? switch (path) {
 			'whatsappBot.step1' => 'Touchez « Obtenir un code » pour recevoir un code à 6 chiffres.',
 			'whatsappBot.step2' => 'Touchez « Envoyer le code sur WhatsApp » — une conversation avec le bot s\'ouvre, message prêt.',
 			'whatsappBot.step3' => 'Envoyez-le. Le numéro d\'envoi est lié à votre compte.',

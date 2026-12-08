@@ -26,6 +26,10 @@ const GROUPS = [
 // search: a hit on one opens its parent's fold.
 const SUBFLAGS = [
   ["ff_notifications", "notifications", (n) => /^ff_push_/.test(n) || /^quota_invite_push_/.test(n) || n === "ff_shopping_reminder"],
+  // Everything that offers Premium to a free account: the first-run
+  // paywall, the moment sheet, the quota offer, the reminders, and the
+  // numbers behind them (A/B headline, timing, pacing, social proof).
+  ["ff_premium", "premium", (n) => /^ff_paywall_/.test(n) || n === "ff_trial_nudges" || /^(paywall_|upsell_)/.test(n)],
 ];
 const isSubflag = (name) => SUBFLAGS.some(([, , test]) => test(name));
 

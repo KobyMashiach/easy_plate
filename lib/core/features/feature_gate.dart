@@ -397,13 +397,18 @@ Future<void> showPremiumOnlyDialog(
     cancelLabel: t.common.cancel,
   ).show(context);
   if (go != true || !context.mounted) return;
-  openPaywall(context);
+  openPaywall(context, from: 'locked');
 }
 
 /// The paywall, unless the console hid that too — then only the reason.
-void openPaywall(BuildContext context) {
+/// [from] is the door it was opened through (`PaywallSource`'s name),
+/// for the funnel events and the "continue for free" way out.
+Future<void> openPaywall(BuildContext context, {String? from}) async {
   if (FeaturesFlags.premium.isEnabled) {
-    context.pushNamed(Routing.premium);
+    await context.pushNamed(
+      Routing.premium,
+      queryParameters: {'from': ?from},
+    );
   } else {
     AppDialog.info(message: t.feature.premiumOnlyMessage).notify(context);
   }

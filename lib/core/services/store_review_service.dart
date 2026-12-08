@@ -43,8 +43,10 @@ class StoreReviewService {
 
   /// Call after the user finished something worth being proud of (a recipe
   /// saved, for now). Decides on its own whether to ask, so callers never do.
-  Future<void> onSuccessMoment() async {
-    if (!FeaturesFlags.storeReview.isEnabled) return;
+  /// Returns whether the sheet was asked for, so a second offer (Premium)
+  /// is not stacked on it.
+  Future<bool> onSuccessMoment() async {
+    if (!FeaturesFlags.storeReview.isEnabled) return false;
     try {
       final box = await _open();
       final successes = (box.get(_successesKey) ?? 0) + 1;
@@ -54,13 +56,14 @@ class StoreReviewService {
         asks: box.get(_asksKey) ?? 0,
         lastAskMillis: box.get(_lastAskKey),
       )) {
-        return;
+        return false;
       }
       await box.put(_asksKey, (box.get(_asksKey) ?? 0) + 1);
       await box.put(_lastAskKey, now().millisecondsSinceEpoch);
-      await _request();
+      return await _request();
     } catch (e) {
       debugPrint('Store review request failed: $e');
+      return false;
     }
   }
 

@@ -77,6 +77,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$update$he update = Translations$update$he.internal(_root);
 	late final Translations$ads$he ads = Translations$ads$he.internal(_root);
 	late final Translations$premium$he premium = Translations$premium$he.internal(_root);
+	late final Translations$upsell$he upsell = Translations$upsell$he.internal(_root);
 	late final Translations$walkthrough$he walkthrough = Translations$walkthrough$he.internal(_root);
 	late final Translations$whatsNew$he whatsNew = Translations$whatsNew$he.internal(_root);
 	late final Translations$feedback$he feedback = Translations$feedback$he.internal(_root);
@@ -3880,6 +3881,123 @@ class Translations$premium$he {
 	String get webLinkFailed => 'לא הצלחנו לפתוח את האתר. נסו שוב.';
 }
 
+// Path: upsell
+class Translations$upsell$he {
+	Translations$upsell$he.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// he: 'הצעות פרימיום'
+	String get channelName => 'הצעות פרימיום';
+
+	/// he: 'ניסיון חינם של פרימיום מחכה לך'
+	String get nudge1Title => 'ניסיון חינם של פרימיום מחכה לך';
+
+	/// he: 'בלי פרסומות, יותר ניתוחי AI בכל יום וכל הכלים הנעולים. ביטול בכל רגע.'
+	String get nudge1Body => 'בלי פרסומות, יותר ניתוחי AI בכל יום וכל הכלים הנעולים. ביטול בכל רגע.';
+
+	/// he: 'מה מבשלים השבוע?'
+	String get nudge3Title => 'מה מבשלים השבוע?';
+
+	/// he: 'עם פרימיום מוסיפים מתכון מכל קישור, סרטון או קובץ, בלי לחכות לסרטון פרסומת. נסו בחינם.'
+	String get nudge3Body => 'עם פרימיום מוסיפים מתכון מכל קישור, סרטון או קובץ, בלי לחכות לסרטון פרסומת. נסו בחינם.';
+
+	/// he: 'הניסיון החינמי עדיין פתוח'
+	String get nudge5Title => 'הניסיון החינמי עדיין פתוח';
+
+	/// he: 'אפשר לנסות את פרימיום בחינם, בלי התחייבות. ביטול בלחיצה בהגדרות החנות.'
+	String get nudge5Body => 'אפשר לנסות את פרימיום בחינם, בלי התחייבות. ביטול בלחיצה בהגדרות החנות.';
+
+	/// he: 'עוד מתלבטים?'
+	String get abandonedTitle => 'עוד מתלבטים?';
+
+	/// he: 'פרימיום עדיין מחכה לך: בלי פרסומות ויותר AI בכל יום. אפשר לבטל בכל רגע בהגדרות החנות.'
+	String get abandonedBody => 'פרימיום עדיין מחכה לך: בלי פרסומות ויותר AI בכל יום. אפשר לבטל בכל רגע בהגדרות החנות.';
+
+	/// he: 'פרימיום: בלי סרטונים ובלי לחכות'
+	String get quotaPremium => 'פרימיום: בלי סרטונים ובלי לחכות';
+
+	/// he: 'נגמרה המכסה להיום'
+	String get quotaSpentTitle => 'נגמרה המכסה להיום';
+
+	/// he: 'בפרימיום יש יותר בכל יום, בלי סרטונים ובלי פרסומות.'
+	String get quotaSpentPitch => 'בפרימיום יש יותר בכל יום, בלי סרטונים ובלי פרסומות.';
+
+	/// he: 'לנסות פרימיום'
+	String get quotaSpentConfirm => 'לנסות פרימיום';
+
+	/// he: 'לא עכשיו'
+	String get notNow => 'לא עכשיו';
+
+	/// he: 'לראות את פרימיום'
+	String get seePlans => 'לראות את פרימיום';
+
+	/// he: 'לנסות בחינם'
+	String get tryFree => 'לנסות בחינם';
+
+	/// he: '(one) {לנסות יום אחד בחינם} (other) {לנסות $n ימים בחינם}'
+	String tryFreeDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
+		one: 'לנסות יום אחד בחינם',
+		other: 'לנסות ${n} ימים בחינם',
+	);
+
+	/// he: 'כבר $n מתכונים שמורים!'
+	String momentTitle({required Object n}) => 'כבר ${n} מתכונים שמורים!';
+
+	/// he: 'בפרימיום: עד $count ניתוחי AI ביום בלי סרטונים, בלי פרסומות, וכל הכלים שנעולים בחשבון חינמי.'
+	String momentBody({required Object count}) => 'בפרימיום: עד ${count} ניתוחי AI ביום בלי סרטונים, בלי פרסומות, וכל הכלים שנעולים בחשבון חינמי.';
+
+	/// he: 'מבשלים יותר, מחפשים פחות'
+	String get headlineB => 'מבשלים יותר, מחפשים פחות';
+
+	/// he: 'המטבח שלך, ברמה הבאה'
+	String get headlineC => 'המטבח שלך, ברמה הבאה';
+
+	/// he: 'חינם'
+	String get colFree => 'חינם';
+
+	/// he: 'פרימיום'
+	String get colPremium => 'פרימיום';
+
+	/// he: 'ניתוחי AI של מתכונים'
+	String get rowAi => 'ניתוחי AI של מתכונים';
+
+	/// he: '$n ביום, עם סרטון'
+	String perDayWithVideo({required Object n}) => '${n} ביום, עם סרטון';
+
+	/// he: 'עד $n ביום'
+	String perDay({required Object n}) => 'עד ${n} ביום';
+
+	/// he: '—'
+	String get none => '—';
+
+	/// he: 'פרסומות'
+	String get rowAds => 'פרסומות';
+
+	/// he: 'יש'
+	String get adsYes => 'יש';
+
+	/// he: 'אין'
+	String get adsNo => 'אין';
+
+	/// he: 'מתכונים מהקהילה'
+	String get rowShared => 'מתכונים מהקהילה';
+
+	/// he: '$n ביום + $m עם סרטון'
+	String sharedFree({required Object n, required Object m}) => '${n} ביום + ${m} עם סרטון';
+
+	/// he: 'בלי הגבלה יומית'
+	String get noDailyLimit => 'בלי הגבלה יומית';
+
+	/// he: 'בלי התחייבות. ביטול בכל רגע בהגדרות החנות.'
+	String get cancelAnytime => 'בלי התחייבות. ביטול בכל רגע בהגדרות החנות.';
+
+	/// he: 'המשך בחינם'
+	String get continueFree => 'המשך בחינם';
+}
+
 // Path: walkthrough
 class Translations$walkthrough$he {
 	Translations$walkthrough$he.internal(this._root);
@@ -5591,6 +5709,18 @@ class Translations$featureName$he {
 
 	/// he: 'כפתור דירוג בחנות'
 	String get rateApp => 'כפתור דירוג בחנות';
+
+	/// he: 'מסך פרימיום אחרי ההרשמה'
+	String get paywallFirstRun => 'מסך פרימיום אחרי ההרשמה';
+
+	/// he: 'הצעת פרימיום ברגעים טובים'
+	String get paywallMoments => 'הצעת פרימיום ברגעים טובים';
+
+	/// he: 'הצעת פרימיום כשהמכסה נגמרת'
+	String get paywallOnQuota => 'הצעת פרימיום כשהמכסה נגמרת';
+
+	/// he: 'תזכורות לניסיון פרימיום'
+	String get trialNudges => 'תזכורות לניסיון פרימיום';
 }
 
 // Path: adminConfig
@@ -6795,6 +6925,21 @@ class Translations$adminConfig$labels$he {
 
 	/// he: 'מכסת וואטסאפ חודשית (פרימיום)'
 	String get quota_whatsapp_premium_monthly => 'מכסת וואטסאפ חודשית (פרימיום)';
+
+	/// he: 'כותרת מסך הפרימיום (ניסוי 0/1/2)'
+	String get paywall_headline_variant => 'כותרת מסך הפרימיום (ניסוי 0/1/2)';
+
+	/// he: 'מתי מסך הפרימיום הראשון (0 מיד, 1 אחרי מתכון)'
+	String get paywall_first_run_timing => 'מתי מסך הפרימיום הראשון (0 מיד, 1 אחרי מתכון)';
+
+	/// he: 'הצעת פרימיום אחרי מתכון מספר'
+	String get upsell_recipe_moment => 'הצעת פרימיום אחרי מתכון מספר';
+
+	/// he: 'ימים בין הצעות פרימיום'
+	String get upsell_cooldown_days => 'ימים בין הצעות פרימיום';
+
+	/// he: 'שורת אמון במסך הפרימיום'
+	String get paywall_social_proof => 'שורת אמון במסך הפרימיום';
 }
 
 // Path: adminUser.groups
@@ -8507,6 +8652,41 @@ extension on Translations {
 			'premium.paymentPending' => 'התשלום ממתין לאישור. הפרימיום יופעל אוטומטית כשהתשלום יעבור, אין צורך לקנות שוב.',
 			'premium.webOpen' => 'פתיחת האתר',
 			'premium.webLinkFailed' => 'לא הצלחנו לפתוח את האתר. נסו שוב.',
+			'upsell.channelName' => 'הצעות פרימיום',
+			'upsell.nudge1Title' => 'ניסיון חינם של פרימיום מחכה לך',
+			'upsell.nudge1Body' => 'בלי פרסומות, יותר ניתוחי AI בכל יום וכל הכלים הנעולים. ביטול בכל רגע.',
+			'upsell.nudge3Title' => 'מה מבשלים השבוע?',
+			'upsell.nudge3Body' => 'עם פרימיום מוסיפים מתכון מכל קישור, סרטון או קובץ, בלי לחכות לסרטון פרסומת. נסו בחינם.',
+			'upsell.nudge5Title' => 'הניסיון החינמי עדיין פתוח',
+			'upsell.nudge5Body' => 'אפשר לנסות את פרימיום בחינם, בלי התחייבות. ביטול בלחיצה בהגדרות החנות.',
+			'upsell.abandonedTitle' => 'עוד מתלבטים?',
+			'upsell.abandonedBody' => 'פרימיום עדיין מחכה לך: בלי פרסומות ויותר AI בכל יום. אפשר לבטל בכל רגע בהגדרות החנות.',
+			'upsell.quotaPremium' => 'פרימיום: בלי סרטונים ובלי לחכות',
+			'upsell.quotaSpentTitle' => 'נגמרה המכסה להיום',
+			'upsell.quotaSpentPitch' => 'בפרימיום יש יותר בכל יום, בלי סרטונים ובלי פרסומות.',
+			'upsell.quotaSpentConfirm' => 'לנסות פרימיום',
+			'upsell.notNow' => 'לא עכשיו',
+			'upsell.seePlans' => 'לראות את פרימיום',
+			'upsell.tryFree' => 'לנסות בחינם',
+			'upsell.tryFreeDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'לנסות יום אחד בחינם', other: 'לנסות ${n} ימים בחינם', ), 
+			'upsell.momentTitle' => ({required Object n}) => 'כבר ${n} מתכונים שמורים!',
+			'upsell.momentBody' => ({required Object count}) => 'בפרימיום: עד ${count} ניתוחי AI ביום בלי סרטונים, בלי פרסומות, וכל הכלים שנעולים בחשבון חינמי.',
+			'upsell.headlineB' => 'מבשלים יותר, מחפשים פחות',
+			'upsell.headlineC' => 'המטבח שלך, ברמה הבאה',
+			'upsell.colFree' => 'חינם',
+			'upsell.colPremium' => 'פרימיום',
+			'upsell.rowAi' => 'ניתוחי AI של מתכונים',
+			'upsell.perDayWithVideo' => ({required Object n}) => '${n} ביום, עם סרטון',
+			'upsell.perDay' => ({required Object n}) => 'עד ${n} ביום',
+			'upsell.none' => '—',
+			'upsell.rowAds' => 'פרסומות',
+			'upsell.adsYes' => 'יש',
+			'upsell.adsNo' => 'אין',
+			'upsell.rowShared' => 'מתכונים מהקהילה',
+			'upsell.sharedFree' => ({required Object n, required Object m}) => '${n} ביום + ${m} עם סרטון',
+			'upsell.noDailyLimit' => 'בלי הגבלה יומית',
+			'upsell.cancelAnytime' => 'בלי התחייבות. ביטול בכל רגע בהגדרות החנות.',
+			'upsell.continueFree' => 'המשך בחינם',
 			'walkthrough.title' => 'הדרכה',
 			'walkthrough.start' => 'הפעל הדרכה',
 			'walkthrough.startHint' => 'סיור מודרך בכל הפעולות באפליקציה, צעד אחר צעד',
@@ -8853,6 +9033,8 @@ extension on Translations {
 			'adminDashboard.permissionDone' => 'ההרשאה עודכנה',
 			'adminDashboard.cappedAccounts' => ({required Object count}) => 'מוצגים רק ${count} החשבונות הראשונים',
 			'adminDashboard.cappedEvents' => ({required Object count}) => 'מוצגים רק ${count} אירועי הרכישה הראשונים',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.chartActions' => 'מה עשו עם ה-AI',
 			'adminDashboard.whatTheyDid' => 'מה עשו',
 			'adminDashboard.actions.recipe_text' => 'קריאת מתכון מטקסט',
@@ -8888,8 +9070,6 @@ extension on Translations {
 			'adminDashboard.subHistory.steps.trial' => 'התחיל תקופת ניסיון',
 			'adminDashboard.subHistory.steps.renewed' => 'חידוש',
 			'adminDashboard.subHistory.steps.cancelled' => ({required Object date}) => 'ביטל · פרימיום עד ${date}',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.subHistory.steps.cancelledNoDate' => 'ביטל',
 			'adminDashboard.subHistory.steps.uncancelled' => 'חזר בו מהביטול',
 			'adminDashboard.subHistory.steps.ended' => 'המנוי הסתיים',
@@ -9287,6 +9467,10 @@ extension on Translations {
 			'featureName.whatsappBot' => 'בוט וואטסאפ לרשימת קניות',
 			'featureName.profanityFilter' => 'סינון קללות בקהילה',
 			'featureName.rateApp' => 'כפתור דירוג בחנות',
+			'featureName.paywallFirstRun' => 'מסך פרימיום אחרי ההרשמה',
+			'featureName.paywallMoments' => 'הצעת פרימיום ברגעים טובים',
+			'featureName.paywallOnQuota' => 'הצעת פרימיום כשהמכסה נגמרת',
+			'featureName.trialNudges' => 'תזכורות לניסיון פרימיום',
 			'adminConfig.intro' => 'כל ערך כאן הוא ה-Remote Config של Firebase. שינוי מתפרסם מיד לכל המשתמשים (ערכי ברירת המחדל; תנאים בקונסול נשארים כפי שהם).',
 			'adminConfig.loadFailed' => 'לא הצלחנו לטעון את התצורה',
 			'adminConfig.saveFailed' => 'הפרסום נכשל. בדקו את הערך ונסו שוב',
@@ -9348,6 +9532,11 @@ extension on Translations {
 			'adminConfig.labels.admin_all_features' => 'להציג למנהל את כל הפיצ\'רים',
 			'adminConfig.labels.quota_whatsapp_free_monthly' => 'מכסת וואטסאפ חודשית (חינמי)',
 			'adminConfig.labels.quota_whatsapp_premium_monthly' => 'מכסת וואטסאפ חודשית (פרימיום)',
+			'adminConfig.labels.paywall_headline_variant' => 'כותרת מסך הפרימיום (ניסוי 0/1/2)',
+			'adminConfig.labels.paywall_first_run_timing' => 'מתי מסך הפרימיום הראשון (0 מיד, 1 אחרי מתכון)',
+			'adminConfig.labels.upsell_recipe_moment' => 'הצעת פרימיום אחרי מתכון מספר',
+			'adminConfig.labels.upsell_cooldown_days' => 'ימים בין הצעות פרימיום',
+			'adminConfig.labels.paywall_social_proof' => 'שורת אמון במסך הפרימיום',
 			'wakeWord.title' => 'היי שפי',
 			'wakeWord.hint' => 'פותחים שיחה עם שפי בקול, בלי לגעת בטלפון',
 			'wakeWord.intro' => 'אומרים "היי שפי" ושפי נפתח ומקשיב. אפשר גם להמשיך באותו משפט, ושפי יענה ישר.',
@@ -9358,6 +9547,8 @@ extension on Translations {
 			'wakeWord.enable' => 'להקשיב ל"היי שפי"',
 			'wakeWord.enableHint' => 'המיקרופון פתוח לזיהוי מילות ההפעלה בלבד. שום הקלטה לא נשמרת.',
 			'wakeWord.closedTitle' => 'כשהאפליקציה סגורה',
+			_ => null,
+		} ?? switch (path) {
 			'wakeWord.background' => 'גם כשהאפליקציה סגורה',
 			'wakeWord.backgroundHint' => 'ממשיכים להקשיב ברקע עם התראה קבועה, והמיקרופון מסומן כפעיל. הזיהוי נעשה בטלפון וצורך מעט סוללה. ההאזנה נעצרת כשהמסך כבוי, ואחרי הפעלה מחדש של הטלפון צריך לפתוח את האפליקציה פעם אחת.',
 			'wakeWord.openDirectly' => 'פתיחה ישירה מהרקע',
@@ -9402,8 +9593,6 @@ extension on Translations {
 			'voiceAssistants.geminiOpensShefi' => 'פתיחה דרך Gemini נכנסת לשפי',
 			'voiceAssistants.geminiOpensShefiHint' => 'אומרים ל-Gemini "פתח את Easy Plate", והאפליקציה נפתחת ישר בשיחה עם שפי, מוכן להקשיב. המיקרופון של EasyPlate לא פתוח לפני כן. פתיחה רגילה מהאייקון נשארת למסך הבית.',
 			'voiceAssistants.geminiPanel' => 'כחלון צף',
-			_ => null,
-		} ?? switch (path) {
 			'voiceAssistants.geminiPanelHint' => 'שפי נפתח כחלון צף בתחתית המסך, מעל מה שהיה פתוח, ולא כאפליקציה. לחיצה מחוץ לחלון מחזירה אותך למה שהיית בו.',
 			'adminUser.open' => 'פרטים מלאים',
 			'adminUser.tabOverview' => 'סקירה',

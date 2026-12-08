@@ -265,7 +265,31 @@ enum FeaturesFlags {
   /// row in settings and its screen (link code, usage, target list,
   /// unlink). The server reads the same flag (whatsappBot.js); it ships
   /// hidden, which leaves it to the superuser and the administrator.
-  whatsappBot('ff_whatsapp_bot')
+  whatsappBot('ff_whatsapp_bot'),
+
+  // Selling Premium. None of these is a screen of its own; each is one
+  // more place the paywall is offered to a free account.
+
+  /// The paywall once per free account: a new account sees it right after
+  /// sign-up (before the tour), an existing one on its next launch, with a
+  /// "continue for free" way out. `paywall_first_run_timing` = 1 moves it
+  /// to the first saved recipe instead.
+  paywallFirstRun('ff_paywall_first_run'),
+
+  /// A small "try Premium" sheet at good moments: the Nth saved recipe
+  /// (`upsell_recipe_moment`) and the first recipe saved through the AI,
+  /// no more often than `upsell_cooldown_days`.
+  paywallMoments('ff_paywall_moments'),
+
+  /// A spent daily quota offers Premium: a "try Premium" button beside the
+  /// rewarded video, and the paywall instead of a bare warning once the
+  /// videos are spent too.
+  paywallOnQuota('ff_paywall_on_quota'),
+
+  /// Local reminders to a free account: 1, 3 and 5 days after it passed
+  /// on the first-run paywall, and one a day after a purchase left
+  /// unfinished. Cancelled the moment the account subscribes.
+  trialNudges('ff_trial_nudges')
   ;
 
   /// The Remote Config parameter name.

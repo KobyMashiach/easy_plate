@@ -8,7 +8,7 @@ import '../utils/i18n/strings.g.dart';
 import 'daily_quota_policy.dart';
 import 'daily_usage_service.dart';
 import 'monetization_config.dart';
-import '../widgets/app_dialog.dart';
+import 'upsell_offers.dart';
 
 /// The two places the daily quotas are enforced, as one call each.
 ///
@@ -120,7 +120,8 @@ abstract class QuotaGates {
   }
 
   /// A spent quota is a stop, not a passing word: it stays up until read.
+  /// Offers Premium as the way on when the console says so.
   static void _notify(BuildContext context, String message) {
-    unawaited(AppDialog.warning(message: message).show(context));
+    unawaited(UpsellOffers.quotaSpent(context, message));
   }
 }

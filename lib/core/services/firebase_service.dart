@@ -86,6 +86,14 @@ class FirebaseService {
     // The administrator sees every feature on, whatever the flags say; off,
     // the administrator is an ordinary (free or Premium) account.
     adminAllFeaturesKey: false,
+    // Selling Premium (UpsellService, PaywallPage). The headline variant and
+    // the first-run timing are there for Firebase A/B Testing experiments.
+    paywallHeadlineVariantKey: 0,
+    paywallFirstRunTimingKey: 0,
+    upsellRecipeMomentKey: 3,
+    upsellCooldownDaysKey: 3,
+    // One line of real social proof over the plans; blank hides it.
+    paywallSocialProofKey: '',
     // Feature switches (`ff_*`: 0 hidden / 1 coming soon / 2 on / 3 Premium
     // only), read by FeaturesFlags. All on, as asked, so a failed fetch
     // never hides a feature.
@@ -108,6 +116,11 @@ class FirebaseService {
 
   /// The support page's WhatsApp number (digits, with the country code) and
   /// address, editable from the console without a release.
+  static const paywallHeadlineVariantKey = 'paywall_headline_variant';
+  static const paywallFirstRunTimingKey = 'paywall_first_run_timing';
+  static const upsellRecipeMomentKey = 'upsell_recipe_moment';
+  static const upsellCooldownDaysKey = 'upsell_cooldown_days';
+  static const paywallSocialProofKey = 'paywall_social_proof';
   static const supportPhoneKey = 'support_phone';
   static const supportEmailKey = 'support_email';
 

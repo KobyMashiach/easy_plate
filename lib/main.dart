@@ -45,6 +45,8 @@ import 'core/utils/i18n/app_language_mapper.dart';
 import 'core/utils/i18n/strings.g.dart';
 import 'core/utils/rebuild_everything.dart';
 import 'core/utils/routing/app_router.dart';
+import 'core/monetization/upsell_reminders.dart';
+import 'features/premium/domain/paywall_source.dart';
 import 'core/utils/routing/routing.dart';
 import 'core/widgets/app_dialog.dart';
 import 'core/widgets/update_gate.dart';
@@ -253,6 +255,10 @@ class _EasyPlateAppState extends State<EasyPlateApp>
     // a new subscriber gets them at once, a lapsed one loses them.
     EntitlementService().addListener(_reapplyReminders);
     FirebaseService().configRevision.addListener(_reapplyReminders);
+    // The Premium reminders: a tap opens the paywall; a subscriber, a
+    // hidden flag or announcements switched off clears what is pending.
+    UpsellReminders.pendingTap.addListener(_openPaywallFromReminder);
+    AuthSessionService().preferencesListenable.addListener(_reconcileUpsell);
     // Another device asked this one to sign out.
     AuthSessionService().releaseRequest.addListener(_onReleaseRequest);
     // A cooking left mid-way by the previous run (back out of the app, a
@@ -315,7 +321,26 @@ class _EasyPlateAppState extends State<EasyPlateApp>
   }
 
   /// The service itself skips a reschedule that would change nothing.
+  void _reconcileUpsell() => unawaited(UpsellReminders().reconcile());
+
+  /// A tapped Premium reminder, once there is a signed-in home under it.
+  void _openPaywallFromReminder() {
+    if (!UpsellReminders.pendingTap.value) return;
+    if (AuthSessionService().stage != AuthStage.ready) return;
+    UpsellReminders.pendingTap.value = false;
+    if (!FeaturesFlags.premium.isEnabled || EntitlementService().isPremium) {
+      return;
+    }
+    unawaited(
+      _router.pushNamed(
+        Routing.premium,
+        queryParameters: {'from': PaywallSource.nudge.name},
+      ),
+    );
+  }
+
   void _reapplyReminders() {
+    _reconcileUpsell();
     final preferences = AuthSessionService().preferencesListenable.value;
     if (preferences == null || !preferences.onboardingComplete) return;
     unawaited(
@@ -334,6 +359,10 @@ class _EasyPlateAppState extends State<EasyPlateApp>
   @override
   void dispose() {
     EntitlementService().removeListener(_reapplyReminders);
+    UpsellReminders.pendingTap.removeListener(_openPaywallFromReminder);
+    AuthSessionService().preferencesListenable.removeListener(
+      _reconcileUpsell,
+    );
     FirebaseService().configRevision.removeListener(_reapplyReminders);
     AuthSessionService().releaseRequest.removeListener(_onReleaseRequest);
     AuthSessionService().removeListener(_restoreCookSession);
@@ -375,6 +404,7 @@ class _EasyPlateAppState extends State<EasyPlateApp>
     }
     _wasReady = ready;
     if (!ready) return;
+    _openPaywallFromReminder();
     final pending = _pendingPush;
     if (pending != null) {
       _pendingPush = null;

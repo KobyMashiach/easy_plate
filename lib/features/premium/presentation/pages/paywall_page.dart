@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,6 +16,10 @@ import '../../../household/domain/household_entity.dart';
 import '../../../../core/monetization/monetization_config.dart';
 import '../../../../core/monetization/purchases_service.dart';
 import '../../../../core/monetization/web_billing_links.dart';
+import '../../../../core/monetization/upsell_reminders.dart';
+import '../../../../core/features/features_flags.dart';
+import '../../../../core/services/firebase_service.dart';
+import '../../domain/paywall_source.dart';
 import '../../../../core/utils/i18n/strings.g.dart';
 import '../../../../core/widgets/clay/clay.dart';
 import '../../domain/paywall_offer.dart';
@@ -28,7 +34,12 @@ import '../../../../core/widgets/app_dialog.dart';
 /// button (App Store 3.1.1), the auto-renewal disclosure and the two legal
 /// links (both stores). Keep those when redesigning.
 class PaywallPage extends StatefulWidget {
-  const PaywallPage({super.key});
+  /// The door it was opened through: drives the funnel events, and an
+  /// offered paywall (first run, a moment, a quota, a reminder) gets a
+  /// close button and "continue for free".
+  final PaywallSource source;
+
+  const PaywallPage({super.key, this.source = PaywallSource.menu});
 
   @override
   State<PaywallPage> createState() => _PaywallPageState();
@@ -56,6 +67,12 @@ class _PaywallPageState extends State<PaywallPage> with WidgetsBindingObserver {
   /// happens outside the app, so the receipts are re-read on the way back.
   bool _awaitingRedeem = false;
 
+  /// Funnel bookkeeping: a purchase went through on this visit, or the
+  /// way out was already logged.
+  bool _bought = false;
+  bool _left = false;
+  bool _viewLogged = false;
+
   @override
   void initState() {
     super.initState();
@@ -68,6 +85,9 @@ class _PaywallPageState extends State<PaywallPage> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _entitlement.removeListener(_onEntitlement);
+    if (_viewLogged && !_bought && !_left && !_entitlement.isPremium) {
+      PaywallAnalytics.dismissed(widget.source, continuedFree: false);
+    }
     super.dispose();
   }
 
@@ -128,6 +148,71 @@ class _PaywallPageState extends State<PaywallPage> with WidgetsBindingObserver {
       _selectedId = PaywallOffer.defaultSelection(_visible(_offers, null));
       _loading = false;
     });
+    if (!_entitlement.isPremium && !_viewLogged) {
+      _viewLogged = true;
+      PaywallAnalytics.viewed(
+        widget.source,
+        trial: offers.any((o) => o.intro?.isFree ?? false),
+      );
+    }
+  }
+
+  /// "Continue for free" on an offered paywall.
+  void _continueFree() {
+    _left = true;
+    PaywallAnalytics.dismissed(widget.source, continuedFree: true);
+    Navigator.of(context).maybePop();
+  }
+
+  /// The headline under test (`paywall_headline_variant`); 0 is the
+  /// original.
+  String? get _headline => switch (FirebaseService().remoteInt(
+    FirebaseService.paywallHeadlineVariantKey,
+  )) {
+    1 => t.upsell.headlineB,
+    2 => t.upsell.headlineC,
+    _ => null,
+  };
+
+  /// Free next to Premium, from the console's live numbers: the AI
+  /// allowance, ads, community recipes, and every feature the console
+  /// made Premium-only right now.
+  List<PaywallCompareRow> _comparison() {
+    final limits = MonetizationConfig.limits;
+    final ads = MonetizationConfig.adsEnabled;
+    final locked = [
+      for (final feature in FeaturesFlags.values)
+        if (feature.value == FeatureFlagValue.premiumOnly &&
+            !feature.name.startsWith('push'))
+          feature,
+    ];
+    return [
+      if (MonetizationConfig.aiGated)
+        PaywallCompareRow(
+          label: t.upsell.rowAi,
+          free: limits.rewardedAiExtractions > 0
+              ? t.upsell.perDayWithVideo(n: limits.rewardedAiExtractions)
+              : t.upsell.none,
+          premium: t.upsell.perDay(n: limits.premiumAiExtractions),
+        ),
+      if (ads)
+        PaywallCompareRow(
+          label: t.upsell.rowAds,
+          free: t.upsell.adsYes,
+          premium: t.upsell.adsNo,
+        ),
+      if (ads)
+        PaywallCompareRow(
+          label: t.upsell.rowShared,
+          free: t.upsell.sharedFree(
+            n: limits.freeSharedViews,
+            m: limits.rewardedSharedViews,
+          ),
+          premium: t.upsell.noDailyLimit,
+        ),
+      for (final feature in locked.take(8))
+        PaywallCompareRow(label: feature.label),
+    ];
   }
 
   static List<PaywallOffer> _visible(
@@ -155,6 +240,16 @@ class _PaywallPageState extends State<PaywallPage> with WidgetsBindingObserver {
     // A lifetime purchase is not a plan change: it never ends the running
     // subscription, and Play refuses a change onto a one-time product.
     setState(() => _busy = true);
+    final productId =
+        _offers
+            .where((o) => o.id == _selectedId)
+            .map((o) => o.productId)
+            .firstOrNull ??
+        '';
+    final trial = _offers
+        .where((o) => o.id == _selectedId)
+        .any((o) => o.intro?.isFree ?? false);
+    PaywallAnalytics.started(widget.source, productId);
     try {
       // The plan as it is now, not as it was when the page opened: a
       // restore, a redeemed code or a purchase elsewhere since then would
@@ -177,14 +272,24 @@ class _PaywallPageState extends State<PaywallPage> with WidgetsBindingObserver {
       );
       if (!mounted) return;
       if (premium) {
+        _bought = true;
+        PaywallAnalytics.purchased(widget.source, productId, trial: trial);
+        // Nothing left to remind them of.
+        unawaited(UpsellReminders().cancel());
         _notify(switching ? t.premium.switched : t.premium.purchased);
         // Outside the purchase's own catch: a failed read of the plan after
         // a payment that went through must not read as a failed payment.
         final active = await PurchasesService().activePlan();
         if (mounted) setState(() => _active = active);
+      } else if (!switching) {
+        // The store's sheet closed without a purchase: one gentle
+        // reminder tomorrow, no discount.
+        PaywallAnalytics.cancelled(widget.source, productId);
+        unawaited(UpsellReminders().scheduleAbandoned());
       }
     } on PlatformException catch (e) {
       debugPrint('Purchase failed: $e');
+      PaywallAnalytics.failed(widget.source, productId);
       if (!mounted) return;
       // Not a failure: the charge (a slow card, carrier billing) clears
       // later and premium turns on then. Saying "failed" sent people to buy
@@ -195,6 +300,7 @@ class _PaywallPageState extends State<PaywallPage> with WidgetsBindingObserver {
           : _fail(t.premium.purchaseFailed);
     } catch (e) {
       debugPrint('Purchase failed: $e');
+      PaywallAnalytics.failed(widget.source, productId);
       if (mounted) _fail(t.premium.purchaseFailed);
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -264,7 +370,17 @@ class _PaywallPageState extends State<PaywallPage> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    final isPremium = _entitlement.isPremium;
     return PaywallView(
+      headline: _headline,
+      comparison: isPremium ? null : _comparison(),
+      socialProof: FirebaseService().remoteStringOrBlank(
+        FirebaseService.paywallSocialProofKey,
+      ),
+      offered: widget.source.offered,
+      onContinueFree: widget.source.offered && !isPremium
+          ? _continueFree
+          : null,
       offers: _visible(_offers, _tier),
       tiers: PaywallOffer.tiersIn(_offers),
       tier: _tier,
@@ -338,8 +454,30 @@ class PaywallView extends StatelessWidget {
   final VoidCallback? onRedeem;
   final VoidCallback onBack;
 
+  /// The headline under test; null is the original.
+  final String? headline;
+
+  /// Free next to Premium; null draws the plain benefits list (Premium
+  /// accounts, and the store screenshot).
+  final List<PaywallCompareRow>? comparison;
+
+  /// One line of social proof from the console; blank hides it.
+  final String socialProof;
+
+  /// Opened by the app rather than asked for: a close button instead of
+  /// back.
+  final bool offered;
+
+  /// "Continue for free" under the button; null hides it.
+  final VoidCallback? onContinueFree;
+
   const PaywallView({
     super.key,
+    this.headline,
+    this.comparison,
+    this.socialProof = '',
+    this.offered = false,
+    this.onContinueFree,
     required this.offers,
     required this.selectedId,
     this.tiers = const [null],
@@ -435,7 +573,7 @@ class PaywallView extends StatelessWidget {
     return ClayScaffold(
       appBar: ClayTopAppBar(
         title: t.premium.title,
-        leadingIcon: Icons.arrow_back_rounded,
+        leadingIcon: offered ? Icons.close_rounded : Icons.arrow_back_rounded,
         onLeadingTap: onBack,
       ),
       body: SafeArea(
@@ -460,7 +598,7 @@ class PaywallView extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.gutter),
             Text(
-              t.premium.headline,
+              headline ?? t.premium.headline,
               textAlign: TextAlign.center,
               style: AppTextStyles.headlineMd,
             ),
@@ -473,35 +611,38 @@ class PaywallView extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.md),
-            ClayCard(
-              radius: AppRadius.md,
-              padding: const EdgeInsets.all(AppSpacing.gutter),
-              child: Column(
-                children: [
-                  _Benefit(
-                    icon: Icons.block_rounded,
-                    label: t.premium.benefitNoAds,
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                  _Benefit(
-                    icon: Icons.menu_book_rounded,
-                    label: t.premium.benefitShared,
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                  _Benefit(
-                    icon: Icons.auto_awesome_rounded,
-                    label: t.premium.benefitAi(count: aiPerDay),
-                  ),
-                  if (tier case final tier?) ...[
+            if (comparison case final rows? when rows.isNotEmpty)
+              _CompareTable(rows: rows)
+            else
+              ClayCard(
+                radius: AppRadius.md,
+                padding: const EdgeInsets.all(AppSpacing.gutter),
+                child: Column(
+                  children: [
+                    _Benefit(
+                      icon: Icons.block_rounded,
+                      label: t.premium.benefitNoAds,
+                    ),
                     const SizedBox(height: AppSpacing.sm),
                     _Benefit(
-                      icon: Icons.family_restroom_rounded,
-                      label: t.premium.benefitHousehold(n: tier.seats),
+                      icon: Icons.menu_book_rounded,
+                      label: t.premium.benefitShared,
                     ),
+                    const SizedBox(height: AppSpacing.sm),
+                    _Benefit(
+                      icon: Icons.auto_awesome_rounded,
+                      label: t.premium.benefitAi(count: aiPerDay),
+                    ),
+                    if (tier case final tier?) ...[
+                      const SizedBox(height: AppSpacing.sm),
+                      _Benefit(
+                        icon: Icons.family_restroom_rounded,
+                        label: t.premium.benefitHousehold(n: tier.seats),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
-            ),
             const SizedBox(height: AppSpacing.md),
             if (isPremium) ...[
               _ActiveCard(onCancel: busy ? null : onManage),
@@ -565,6 +706,30 @@ class PaywallView extends StatelessWidget {
                 ),
               )
             else ...[
+              if (!isPremium && socialProof.trim().isNotEmpty) ...[
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.star_rounded,
+                      size: 18,
+                      color: AppColors.secondary,
+                    ),
+                    const SizedBox(width: AppSpacing.xs),
+                    Flexible(
+                      child: Text(
+                        socialProof.trim(),
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.labelMd.copyWith(
+                          color: AppColors.secondary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.sm),
+              ],
               for (final offer in offers) ...[
                 _OfferCard(
                   offer: offer,
@@ -614,6 +779,42 @@ class PaywallView extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: AppTextStyles.labelMd.copyWith(
                     color: AppColors.onSurface,
+                  ),
+                ),
+              ],
+              if (!isPremium) ...[
+                const SizedBox(height: AppSpacing.sm),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.verified_user_rounded,
+                      size: 18,
+                      color: AppColors.primary,
+                    ),
+                    const SizedBox(width: AppSpacing.xs),
+                    Flexible(
+                      child: Text(
+                        t.upsell.cancelAnytime,
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.labelMd.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+              if (onContinueFree != null) ...[
+                const SizedBox(height: AppSpacing.xs),
+                TextButton(
+                  onPressed: busy ? null : onContinueFree,
+                  child: Text(
+                    t.upsell.continueFree,
+                    style: AppTextStyles.labelMd.copyWith(
+                      color: AppColors.onSurfaceVariant,
+                      decoration: TextDecoration.underline,
+                    ),
                   ),
                 ),
               ],
@@ -667,6 +868,93 @@ class PaywallView extends StatelessWidget {
       // A device without a browser: nothing to show, nothing to crash on.
       debugPrint('Legal link failed: $e');
     }
+  }
+}
+
+/// One line of the free-vs-Premium table. A null [free] is a lock (not in
+/// the free plan); a null [premium] is a tick.
+class PaywallCompareRow {
+  final String label;
+  final String? free;
+  final String? premium;
+
+  const PaywallCompareRow({required this.label, this.free, this.premium});
+}
+
+class _CompareTable extends StatelessWidget {
+  final List<PaywallCompareRow> rows;
+
+  const _CompareTable({required this.rows});
+
+  @override
+  Widget build(BuildContext context) {
+    final head = AppTextStyles.labelMd.copyWith(fontWeight: FontWeight.w700);
+    final cell = AppTextStyles.labelMd.copyWith(
+      color: AppColors.onSurfaceVariant,
+    );
+    final premiumCell = AppTextStyles.labelMd.copyWith(
+      color: AppColors.primary,
+      fontWeight: FontWeight.w700,
+    );
+    Widget value(String? text, {required bool premium}) => text == null
+        ? Icon(
+            premium ? Icons.check_circle_rounded : Icons.lock_rounded,
+            size: 20,
+            color: premium ? AppColors.primary : AppColors.outline,
+          )
+        : Text(
+            text,
+            textAlign: TextAlign.center,
+            style: premium ? premiumCell : cell,
+          );
+    return ClayCard(
+      radius: AppRadius.md,
+      padding: const EdgeInsets.all(AppSpacing.gutter),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              const Expanded(flex: 5, child: SizedBox.shrink()),
+              Expanded(
+                flex: 3,
+                child: Text(
+                  t.upsell.colFree,
+                  textAlign: TextAlign.center,
+                  style: head,
+                ),
+              ),
+              Expanded(
+                flex: 3,
+                child: Text(
+                  t.upsell.colPremium,
+                  textAlign: TextAlign.center,
+                  style: head.copyWith(color: AppColors.primary),
+                ),
+              ),
+            ],
+          ),
+          for (final row in rows) ...[
+            Divider(height: AppSpacing.md, color: AppColors.outlineVariant),
+            Row(
+              children: [
+                Expanded(
+                  flex: 5,
+                  child: Text(row.label, style: AppTextStyles.bodyMd),
+                ),
+                Expanded(
+                  flex: 3,
+                  child: Center(child: value(row.free, premium: false)),
+                ),
+                Expanded(
+                  flex: 3,
+                  child: Center(child: value(row.premium, premium: true)),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
   }
 }
 

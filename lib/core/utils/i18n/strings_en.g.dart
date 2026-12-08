@@ -73,6 +73,7 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$update$en update = _Translations$update$en._(_root);
 	@override late final _Translations$ads$en ads = _Translations$ads$en._(_root);
 	@override late final _Translations$premium$en premium = _Translations$premium$en._(_root);
+	@override late final _Translations$upsell$en upsell = _Translations$upsell$en._(_root);
 	@override late final _Translations$walkthrough$en walkthrough = _Translations$walkthrough$en._(_root);
 	@override late final _Translations$whatsNew$en whatsNew = _Translations$whatsNew$en._(_root);
 	@override late final _Translations$feedback$en feedback = _Translations$feedback$en._(_root);
@@ -1568,6 +1569,53 @@ class _Translations$premium$en extends Translations$premium$he {
 	@override String get webLinkFailed => 'Could not open the website. Try again.';
 }
 
+// Path: upsell
+class _Translations$upsell$en extends Translations$upsell$he {
+	_Translations$upsell$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get channelName => 'Premium offers';
+	@override String get nudge1Title => 'Your free Premium trial is waiting';
+	@override String get nudge1Body => 'No ads, more AI every day and every locked tool. Cancel anytime.';
+	@override String get nudge3Title => 'What\'s cooking this week?';
+	@override String get nudge3Body => 'With Premium, add a recipe from any link, video or file without waiting for an ad. Try it free.';
+	@override String get nudge5Title => 'Your free trial is still open';
+	@override String get nudge5Body => 'Try Premium for free, no commitment. Cancel with one tap in your store settings.';
+	@override String get abandonedTitle => 'Still deciding?';
+	@override String get abandonedBody => 'Premium is still waiting: no ads and more AI every day. Cancel anytime in your store settings.';
+	@override String get quotaPremium => 'Premium: no videos, no waiting';
+	@override String get quotaSpentTitle => 'Today\'s allowance is used up';
+	@override String get quotaSpentPitch => 'Premium gives you more every day, with no videos and no ads.';
+	@override String get quotaSpentConfirm => 'Try Premium';
+	@override String get notNow => 'Not now';
+	@override String get seePlans => 'See Premium';
+	@override String get tryFree => 'Try it free';
+	@override String tryFreeDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Try 1 day free',
+		other: 'Try ${n} days free',
+	);
+	@override String momentTitle({required Object n}) => '${n} recipes saved already!';
+	@override String momentBody({required Object count}) => 'With Premium: up to ${count} AI analyses a day with no videos, no ads, and every tool that is locked on a free account.';
+	@override String get headlineB => 'Cook more, search less';
+	@override String get headlineC => 'Your kitchen, next level';
+	@override String get colFree => 'Free';
+	@override String get colPremium => 'Premium';
+	@override String get rowAi => 'AI recipe analyses';
+	@override String perDayWithVideo({required Object n}) => '${n} a day, with a video';
+	@override String perDay({required Object n}) => 'Up to ${n} a day';
+	@override String get none => '—';
+	@override String get rowAds => 'Ads';
+	@override String get adsYes => 'Yes';
+	@override String get adsNo => 'None';
+	@override String get rowShared => 'Community recipes';
+	@override String sharedFree({required Object n, required Object m}) => '${n} a day + ${m} with a video';
+	@override String get noDailyLimit => 'No daily limit';
+	@override String get cancelAnytime => 'No commitment. Cancel anytime in your store settings.';
+	@override String get continueFree => 'Continue for free';
+}
+
 // Path: walkthrough
 class _Translations$walkthrough$en extends Translations$walkthrough$he {
 	_Translations$walkthrough$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -2209,6 +2257,10 @@ class _Translations$featureName$en extends Translations$featureName$he {
 	@override String get whatsappBot => 'WhatsApp grocery bot';
 	@override String get profanityFilter => 'Community swear filter';
 	@override String get rateApp => 'Rate-us button';
+	@override String get paywallFirstRun => 'Premium screen after sign-up';
+	@override String get paywallMoments => 'Premium offer at good moments';
+	@override String get paywallOnQuota => 'Premium offer when the quota runs out';
+	@override String get trialNudges => 'Premium trial reminders';
 }
 
 // Path: adminConfig
@@ -2828,6 +2880,11 @@ class _Translations$adminConfig$labels$en extends Translations$adminConfig$label
 	@override String get admin_all_features => 'Show the admin every feature';
 	@override String get quota_whatsapp_free_monthly => 'WhatsApp monthly allowance (free)';
 	@override String get quota_whatsapp_premium_monthly => 'WhatsApp monthly allowance (Premium)';
+	@override String get paywall_headline_variant => 'Premium screen headline (test 0/1/2)';
+	@override String get paywall_first_run_timing => 'First Premium screen timing (0 now, 1 after a recipe)';
+	@override String get upsell_recipe_moment => 'Premium offer after recipe number';
+	@override String get upsell_cooldown_days => 'Days between Premium offers';
+	@override String get paywall_social_proof => 'Social proof line on the Premium screen';
 }
 
 // Path: adminUser.groups
@@ -4262,6 +4319,41 @@ extension on TranslationsEn {
 			'premium.paymentPending' => 'Your payment is pending. Premium turns on by itself once it clears, so there is no need to buy again.',
 			'premium.webOpen' => 'Open the website',
 			'premium.webLinkFailed' => 'Could not open the website. Try again.',
+			'upsell.channelName' => 'Premium offers',
+			'upsell.nudge1Title' => 'Your free Premium trial is waiting',
+			'upsell.nudge1Body' => 'No ads, more AI every day and every locked tool. Cancel anytime.',
+			'upsell.nudge3Title' => 'What\'s cooking this week?',
+			'upsell.nudge3Body' => 'With Premium, add a recipe from any link, video or file without waiting for an ad. Try it free.',
+			'upsell.nudge5Title' => 'Your free trial is still open',
+			'upsell.nudge5Body' => 'Try Premium for free, no commitment. Cancel with one tap in your store settings.',
+			'upsell.abandonedTitle' => 'Still deciding?',
+			'upsell.abandonedBody' => 'Premium is still waiting: no ads and more AI every day. Cancel anytime in your store settings.',
+			'upsell.quotaPremium' => 'Premium: no videos, no waiting',
+			'upsell.quotaSpentTitle' => 'Today\'s allowance is used up',
+			'upsell.quotaSpentPitch' => 'Premium gives you more every day, with no videos and no ads.',
+			'upsell.quotaSpentConfirm' => 'Try Premium',
+			'upsell.notNow' => 'Not now',
+			'upsell.seePlans' => 'See Premium',
+			'upsell.tryFree' => 'Try it free',
+			'upsell.tryFreeDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Try 1 day free', other: 'Try ${n} days free', ), 
+			'upsell.momentTitle' => ({required Object n}) => '${n} recipes saved already!',
+			'upsell.momentBody' => ({required Object count}) => 'With Premium: up to ${count} AI analyses a day with no videos, no ads, and every tool that is locked on a free account.',
+			'upsell.headlineB' => 'Cook more, search less',
+			'upsell.headlineC' => 'Your kitchen, next level',
+			'upsell.colFree' => 'Free',
+			'upsell.colPremium' => 'Premium',
+			'upsell.rowAi' => 'AI recipe analyses',
+			'upsell.perDayWithVideo' => ({required Object n}) => '${n} a day, with a video',
+			'upsell.perDay' => ({required Object n}) => 'Up to ${n} a day',
+			'upsell.none' => '—',
+			'upsell.rowAds' => 'Ads',
+			'upsell.adsYes' => 'Yes',
+			'upsell.adsNo' => 'None',
+			'upsell.rowShared' => 'Community recipes',
+			'upsell.sharedFree' => ({required Object n, required Object m}) => '${n} a day + ${m} with a video',
+			'upsell.noDailyLimit' => 'No daily limit',
+			'upsell.cancelAnytime' => 'No commitment. Cancel anytime in your store settings.',
+			'upsell.continueFree' => 'Continue for free',
 			'walkthrough.title' => 'Guide',
 			'walkthrough.start' => 'Start the guide',
 			'walkthrough.startHint' => 'A guided tour of everything in the app, step by step',
@@ -4608,6 +4700,8 @@ extension on TranslationsEn {
 			'adminDashboard.permissionDone' => 'Permission updated',
 			'adminDashboard.cappedAccounts' => ({required Object count}) => 'Showing the first ${count} accounts only',
 			'adminDashboard.cappedEvents' => ({required Object count}) => 'Showing the first ${count} purchase events only',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.chartActions' => 'What they did with AI',
 			'adminDashboard.whatTheyDid' => 'What they did',
 			'adminDashboard.actions.recipe_text' => 'Recipe from text',
@@ -4643,8 +4737,6 @@ extension on TranslationsEn {
 			'adminDashboard.subHistory.steps.trial' => 'Started a trial',
 			'adminDashboard.subHistory.steps.renewed' => 'Renewed',
 			'adminDashboard.subHistory.steps.cancelled' => ({required Object date}) => 'Cancelled · Premium until ${date}',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.subHistory.steps.cancelledNoDate' => 'Cancelled',
 			'adminDashboard.subHistory.steps.uncancelled' => 'Took the cancellation back',
 			'adminDashboard.subHistory.steps.ended' => 'Subscription ended',
@@ -5042,6 +5134,10 @@ extension on TranslationsEn {
 			'featureName.whatsappBot' => 'WhatsApp grocery bot',
 			'featureName.profanityFilter' => 'Community swear filter',
 			'featureName.rateApp' => 'Rate-us button',
+			'featureName.paywallFirstRun' => 'Premium screen after sign-up',
+			'featureName.paywallMoments' => 'Premium offer at good moments',
+			'featureName.paywallOnQuota' => 'Premium offer when the quota runs out',
+			'featureName.trialNudges' => 'Premium trial reminders',
 			'adminConfig.intro' => 'Every value here is Firebase Remote Config. A change is published to all users at once (default values; console conditions are left as they are).',
 			'adminConfig.loadFailed' => 'Could not load the configuration',
 			'adminConfig.saveFailed' => 'Publishing failed. Check the value and try again',
@@ -5103,6 +5199,11 @@ extension on TranslationsEn {
 			'adminConfig.labels.admin_all_features' => 'Show the admin every feature',
 			'adminConfig.labels.quota_whatsapp_free_monthly' => 'WhatsApp monthly allowance (free)',
 			'adminConfig.labels.quota_whatsapp_premium_monthly' => 'WhatsApp monthly allowance (Premium)',
+			'adminConfig.labels.paywall_headline_variant' => 'Premium screen headline (test 0/1/2)',
+			'adminConfig.labels.paywall_first_run_timing' => 'First Premium screen timing (0 now, 1 after a recipe)',
+			'adminConfig.labels.upsell_recipe_moment' => 'Premium offer after recipe number',
+			'adminConfig.labels.upsell_cooldown_days' => 'Days between Premium offers',
+			'adminConfig.labels.paywall_social_proof' => 'Social proof line on the Premium screen',
 			'wakeWord.title' => 'Hey Shefi',
 			'wakeWord.hint' => 'Start talking to Shefi by voice, hands-free',
 			'wakeWord.intro' => 'Say "Hey Shefi" and Shefi opens and listens. You can keep going in the same sentence and Shefi answers right away.',
@@ -5113,6 +5214,8 @@ extension on TranslationsEn {
 			'wakeWord.enable' => 'Listen for "Hey Shefi"',
 			'wakeWord.enableHint' => 'The microphone is open only to catch the wake words. Nothing is recorded or kept.',
 			'wakeWord.closedTitle' => 'When the app is closed',
+			_ => null,
+		} ?? switch (path) {
 			'wakeWord.background' => 'Also when the app is closed',
 			'wakeWord.backgroundHint' => 'Keeps listening in the background with a permanent notification, and the microphone shows as in use. Spotting runs on the phone and uses little battery. Listening pauses while the screen is off, and after a phone restart the app has to be opened once.',
 			'wakeWord.openDirectly' => 'Open straight from the background',
@@ -5157,8 +5260,6 @@ extension on TranslationsEn {
 			'voiceAssistants.geminiOpensShefi' => 'Opening through Gemini goes to Shefi',
 			'voiceAssistants.geminiOpensShefiHint' => 'Tell Gemini "open Easy Plate" and the app opens straight on a conversation with Shefi, ready to listen. EasyPlate\'s microphone stays closed until then. Opening from the app\'s icon still goes to the home screen.',
 			'voiceAssistants.geminiPanel' => 'As a floating panel',
-			_ => null,
-		} ?? switch (path) {
 			'voiceAssistants.geminiPanelHint' => 'Shefi opens as a floating panel at the bottom of the screen, over whatever was open, instead of opening the app. Tap outside it to go back.',
 			'adminUser.open' => 'Full details',
 			'adminUser.tabOverview' => 'Overview',

@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_spacing.dart';
 import '../constants/app_text_styles.dart';
+import '../features/feature_gate.dart';
 import '../monetization/monetization_config.dart';
+import '../monetization/upsell_offers.dart';
+import '../../features/premium/domain/paywall_source.dart';
 import '../utils/i18n/strings.g.dart';
 import '../widgets/clay/clay.dart';
 import 'rewarded_ad_service.dart';
@@ -21,17 +24,31 @@ Future<bool> showRewardGateSheet(
   required String title,
   required String message,
 }) async {
-  final outcome = await showModalBottomSheet<RewardOutcome>(
+  final offerPremium = UpsellOffers.onQuota;
+  if (offerPremium) PaywallAnalytics.offerShown(PaywallSource.quota);
+  final result = await showModalBottomSheet<Object>(
     context: context,
     isDismissible: true,
     backgroundColor: AppColors.surfaceContainerLowest,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.md)),
     ),
-    builder: (_) => _RewardGateSheet(title: title, message: message),
+    builder: (_) => _RewardGateSheet(
+      title: title,
+      message: message,
+      offerPremium: offerPremium,
+    ),
   );
 
   if (!context.mounted) return false;
+  // "Premium instead": the paywall, and this go is not granted — a
+  // purchase there lifts the gate for the next tap.
+  if (identical(result, _upgrade)) {
+    PaywallAnalytics.offerTaken(PaywallSource.quota);
+    await openPaywall(context, from: 'quota');
+    return false;
+  }
+  final outcome = result is RewardOutcome ? result : null;
   switch (outcome) {
     case RewardOutcome.earned:
       return true;
@@ -47,6 +64,9 @@ Future<bool> showRewardGateSheet(
   }
 }
 
+/// What the sheet pops with when the user picks Premium over the video.
+const _upgrade = Object();
+
 void _notify(BuildContext context, String message) {
   AppDialog.warning(message: message).notify(context);
 }
@@ -55,7 +75,14 @@ class _RewardGateSheet extends StatefulWidget {
   final String title;
   final String message;
 
-  const _RewardGateSheet({required this.title, required this.message});
+  /// Draws "Premium instead, no videos" under the video button.
+  final bool offerPremium;
+
+  const _RewardGateSheet({
+    required this.title,
+    required this.message,
+    this.offerPremium = false,
+  });
 
   @override
   State<_RewardGateSheet> createState() => _RewardGateSheetState();
@@ -137,6 +164,22 @@ class _RewardGateSheetState extends State<_RewardGateSheet> {
                   expanded: true,
                   onPressed: _watch,
                 ),
+                if (widget.offerPremium) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  TextButton.icon(
+                    onPressed: () => Navigator.of(context).pop(_upgrade),
+                    icon: Icon(
+                      Icons.workspace_premium_rounded,
+                      color: AppColors.primary,
+                    ),
+                    label: Text(
+                      t.upsell.quotaPremium,
+                      style: AppTextStyles.labelMd.copyWith(
+                        color: AppColors.primary,
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.xs),
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),

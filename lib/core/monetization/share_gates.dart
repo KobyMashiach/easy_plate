@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -78,6 +80,10 @@ abstract class ShareGates {
       confirmLabel: t.shareCode.upgrade,
       cancelLabel: t.common.cancel,
     ).show(context);
-    if (upgrade == true && context.mounted) context.pushNamed(Routing.premium);
+    if (upgrade == true && context.mounted) {
+      unawaited(
+        context.pushNamed(Routing.premium, queryParameters: {'from': 'quota'}),
+      );
+    }
   }
 }

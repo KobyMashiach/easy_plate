@@ -1244,6 +1244,46 @@
     "webOpen": "Open the website",
     "webLinkFailed": "Could not open the website. Try again."
   },
+  "upsell": {
+    "channelName": "Premium offers",
+    "nudge1Title": "Your free Premium trial is waiting",
+    "nudge1Body": "No ads, more AI every day and every locked tool. Cancel anytime.",
+    "nudge3Title": "What's cooking this week?",
+    "nudge3Body": "With Premium, add a recipe from any link, video or file without waiting for an ad. Try it free.",
+    "nudge5Title": "Your free trial is still open",
+    "nudge5Body": "Try Premium for free, no commitment. Cancel with one tap in your store settings.",
+    "abandonedTitle": "Still deciding?",
+    "abandonedBody": "Premium is still waiting: no ads and more AI every day. Cancel anytime in your store settings.",
+    "quotaPremium": "Premium: no videos, no waiting",
+    "quotaSpentTitle": "Today's allowance is used up",
+    "quotaSpentPitch": "Premium gives you more every day, with no videos and no ads.",
+    "quotaSpentConfirm": "Try Premium",
+    "notNow": "Not now",
+    "seePlans": "See Premium",
+    "tryFree": "Try it free",
+    "tryFreeDays": {
+      "one": "Try 1 day free",
+      "other": "Try $n days free"
+    },
+    "momentTitle": "$n recipes saved already!",
+    "momentBody": "With Premium: up to $count AI analyses a day with no videos, no ads, and every tool that is locked on a free account.",
+    "headlineB": "Cook more, search less",
+    "headlineC": "Your kitchen, next level",
+    "colFree": "Free",
+    "colPremium": "Premium",
+    "rowAi": "AI recipe analyses",
+    "perDayWithVideo": "$n a day, with a video",
+    "perDay": "Up to $n a day",
+    "none": "—",
+    "rowAds": "Ads",
+    "adsYes": "Yes",
+    "adsNo": "None",
+    "rowShared": "Community recipes",
+    "sharedFree": "$n a day + $m with a video",
+    "noDailyLimit": "No daily limit",
+    "cancelAnytime": "No commitment. Cancel anytime in your store settings.",
+    "continueFree": "Continue for free"
+  },
   "walkthrough": {
     "title": "Guide",
     "start": "Start the guide",
@@ -2105,7 +2145,11 @@
     "webCheckoutIntl": "Buy on the web (abroad)",
     "whatsappBot": "WhatsApp grocery bot",
     "profanityFilter": "Community swear filter",
-    "rateApp": "Rate-us button"
+    "rateApp": "Rate-us button",
+    "paywallFirstRun": "Premium screen after sign-up",
+    "paywallMoments": "Premium offer at good moments",
+    "paywallOnQuota": "Premium offer when the quota runs out",
+    "trialNudges": "Premium trial reminders"
   },
   "adminConfig": {
     "intro": "Every value here is Firebase Remote Config. A change is published to all users at once (default values; console conditions are left as they are).",
@@ -2173,7 +2217,12 @@
       "support_email": "Support email",
       "admin_all_features": "Show the admin every feature",
       "quota_whatsapp_free_monthly": "WhatsApp monthly allowance (free)",
-      "quota_whatsapp_premium_monthly": "WhatsApp monthly allowance (Premium)"
+      "quota_whatsapp_premium_monthly": "WhatsApp monthly allowance (Premium)",
+      "paywall_headline_variant": "Premium screen headline (test 0/1/2)",
+      "paywall_first_run_timing": "First Premium screen timing (0 now, 1 after a recipe)",
+      "upsell_recipe_moment": "Premium offer after recipe number",
+      "upsell_cooldown_days": "Days between Premium offers",
+      "paywall_social_proof": "Social proof line on the Premium screen"
     }
   },
   "wakeWord": {

@@ -393,6 +393,41 @@
       },
       "description": "כמה הודעות בחודש לבוט הוואטסאפ למנוי פרימיום (כל הודעה = קריאת AI, לכן לא בלי הגבלה). ברירת מחדל בקוד 300.",
       "valueType": "NUMBER"
+    },
+    "paywall_headline_variant": {
+      "defaultValue": {
+        "value": "0"
+      },
+      "description": "כותרת מסך הפרימיום לניסוי A/B: 0 = \"בלי מודעות, יותר AI\", 1 = \"מבשלים יותר, מחפשים פחות\", 2 = \"המטבח שלך, ברמה הבאה\". נשלח בכל אירוע paywall_* כ-variant.",
+      "valueType": "NUMBER"
+    },
+    "paywall_first_run_timing": {
+      "defaultValue": {
+        "value": "0"
+      },
+      "description": "מתי מסך הפרימיום הראשון (ff_paywall_first_run): 0 = מיד אחרי ההרשמה / בפתיחה הבאה, 1 = אחרי המתכון השמור הראשון. מתאים לניסוי A/B.",
+      "valueType": "NUMBER"
+    },
+    "upsell_recipe_moment": {
+      "defaultValue": {
+        "value": "3"
+      },
+      "description": "אחרי כמה מתכונים שמורים מוצע \"לנסות פרימיום\" (ושוב בפי 3). 0 = אף פעם. דורש ff_paywall_moments.",
+      "valueType": "NUMBER"
+    },
+    "upsell_cooldown_days": {
+      "defaultValue": {
+        "value": "3"
+      },
+      "description": "מינימום ימים בין שתי הצעות פרימיום לאותו חשבון (כולל מסך הפרימיום הראשון).",
+      "valueType": "NUMBER"
+    },
+    "paywall_social_proof": {
+      "defaultValue": {
+        "value": ""
+      },
+      "description": "שורת אמון מעל החבילות במסך הפרימיום, מוצגת כמו שהיא בכל השפות (למשל דירוג אמיתי מהחנות). ריק = מוסתר. רק נתון אמיתי.",
+      "valueType": "STRING"
     }
   },
   "parameterGroups": {
@@ -1020,6 +1055,34 @@
             "value": "2"
           },
           "description": "במצב בישול: אומרים \"הבא\"/\"הקודם\" בלי לגעת במסך ובלי מילת הפעלה, כל עוד המסך פתוח.",
+          "valueType": "NUMBER"
+        },
+        "ff_paywall_first_run": {
+          "defaultValue": {
+            "value": "2"
+          },
+          "description": "מסך הפרימיום פעם אחת לכל חשבון חינמי: מיד אחרי ההרשמה (לפני הסיור), ולחשבון קיים בפתיחה הבאה, עם \"המשך בחינם\". המועד לפי paywall_first_run_timing. 0 = לא מוצג.",
+          "valueType": "NUMBER"
+        },
+        "ff_paywall_moments": {
+          "defaultValue": {
+            "value": "2"
+          },
+          "description": "חלון \"לנסות פרימיום\" ברגעים טובים: במתכון השמור מספר upsell_recipe_moment ובפי 3 ממנו, לא יותר מפעם ב-upsell_cooldown_days ימים ועד פעמיים לחשבון. 0 = כבוי.",
+          "valueType": "NUMBER"
+        },
+        "ff_paywall_on_quota": {
+          "defaultValue": {
+            "value": "2"
+          },
+          "description": "כשמכסה יומית נגמרת: כפתור \"פרימיום: בלי סרטונים\" ליד הסרטון המתגמל, ובמקום אזהרה כשגם הסרטונים נגמרו, חלון עם מעבר למסך הפרימיום. 0 = כמו קודם.",
+          "valueType": "NUMBER"
+        },
+        "ff_trial_nudges": {
+          "defaultValue": {
+            "value": "2"
+          },
+          "description": "תזכורות מקומיות לחשבון חינמי: 1, 3 ו-5 ימים אחרי שוויתר על מסך הפרימיום הראשון, ואחת למחרת רכישה שלא הושלמה. בלי הנחות. מתבטלות כשנרשמים למנוי או כשההודעות היזומות כבויות. 0 = כבוי.",
           "valueType": "NUMBER"
         }
       }

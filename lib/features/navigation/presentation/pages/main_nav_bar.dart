@@ -15,6 +15,7 @@ import '../../../../core/utils/i18n/strings.g.dart';
 import '../../../../core/utils/routing/routing.dart';
 import '../../../../core/walkthrough/app_walkthroughs.dart';
 import '../../../../core/walkthrough/walkthrough.dart';
+import '../../../premium/presentation/upsell_service.dart';
 import '../../../../core/widgets/clay/clay.dart';
 import '../../../community/presentation/pages/community_page.dart';
 import '../../../grocery_list/presentation/pages/grocery_list_page.dart';
@@ -165,18 +166,24 @@ class _MainNavBarState extends State<MainNavBar> {
     if (!mounted) return;
     // A returning account gets the release highlights instead of the tour
     // (which stamps nothing: the onboarding stamped the build it joined on).
+    // The first-run paywall (once per free account) comes after the
+    // release highlights, and before the tour.
     if (current.walkthroughSeen) {
-      unawaited(WhatsNewService().offer(context, preferences));
+      await WhatsNewService().offer(context, preferences);
+      if (mounted) await UpsellService().maybeFirstRun(context);
       return;
     }
     // Switched off in the console: the tour waits, unmarked, for the day it
     // is switched back on.
     if (!FeaturesFlags.walkthrough.isEnabled) {
       _tourOfferedTo = null;
-      unawaited(WhatsNewService().offer(context, preferences));
+      await WhatsNewService().offer(context, preferences);
+      if (mounted) await UpsellService().maybeFirstRun(context);
       return;
     }
 
+    await UpsellService().maybeFirstRun(context);
+    if (!mounted) return;
     Walkthrough.start(
       context,
       firstRunWalkthrough(),

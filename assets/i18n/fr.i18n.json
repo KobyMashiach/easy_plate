@@ -1244,6 +1244,46 @@
     "webOpen": "Ouvrir le site",
     "webLinkFailed": "Impossible d’ouvrir le site. Réessayez."
   },
+  "upsell": {
+    "channelName": "Offres Premium",
+    "nudge1Title": "Votre essai gratuit de Premium vous attend",
+    "nudge1Body": "Sans pub, plus d’IA chaque jour et tous les outils verrouillés. Résiliable à tout moment.",
+    "nudge3Title": "On cuisine quoi cette semaine ?",
+    "nudge3Body": "Avec Premium, ajoutez une recette depuis un lien, une vidéo ou un fichier sans attendre de pub. Essayez gratuitement.",
+    "nudge5Title": "Votre essai gratuit est toujours ouvert",
+    "nudge5Body": "Essayez Premium gratuitement, sans engagement. Résiliation en un geste dans les réglages du store.",
+    "abandonedTitle": "Encore en réflexion ?",
+    "abandonedBody": "Premium vous attend toujours : sans pub et plus d’IA chaque jour. Résiliable à tout moment dans les réglages du store.",
+    "quotaPremium": "Premium : sans vidéos, sans attente",
+    "quotaSpentTitle": "Le quota du jour est épuisé",
+    "quotaSpentPitch": "Premium vous donne plus chaque jour, sans vidéos ni pubs.",
+    "quotaSpentConfirm": "Essayer Premium",
+    "notNow": "Pas maintenant",
+    "seePlans": "Voir Premium",
+    "tryFree": "Essayer gratuitement",
+    "tryFreeDays": {
+      "one": "Essayer 1 jour gratuit",
+      "other": "Essayer $n jours gratuits"
+    },
+    "momentTitle": "Déjà $n recettes enregistrées !",
+    "momentBody": "Avec Premium : jusqu’à $count analyses IA par jour sans vidéos, sans pub, et tous les outils verrouillés en compte gratuit.",
+    "headlineB": "Cuisinez plus, cherchez moins",
+    "headlineC": "Votre cuisine, niveau supérieur",
+    "colFree": "Gratuit",
+    "colPremium": "Premium",
+    "rowAi": "Analyses IA de recettes",
+    "perDayWithVideo": "$n par jour, avec une vidéo",
+    "perDay": "Jusqu’à $n par jour",
+    "none": "—",
+    "rowAds": "Publicités",
+    "adsYes": "Oui",
+    "adsNo": "Aucune",
+    "rowShared": "Recettes de la communauté",
+    "sharedFree": "$n par jour + $m avec une vidéo",
+    "noDailyLimit": "Sans limite quotidienne",
+    "cancelAnytime": "Sans engagement. Résiliable à tout moment dans les réglages du store.",
+    "continueFree": "Continuer gratuitement"
+  },
   "walkthrough": {
     "title": "Guide",
     "start": "Lancer le guide",
@@ -2087,7 +2127,11 @@
     "webCheckoutIntl": "Achat sur le site (étranger)",
     "whatsappBot": "Bot WhatsApp de liste de courses",
     "profanityFilter": "Filtre de grossièretés",
-    "rateApp": "Bouton « Notez-nous »"
+    "rateApp": "Bouton « Notez-nous »",
+    "paywallFirstRun": "Écran Premium après l’inscription",
+    "paywallMoments": "Offre Premium aux bons moments",
+    "paywallOnQuota": "Offre Premium quand le quota est épuisé",
+    "trialNudges": "Rappels d’essai Premium"
   },
   "wakeWord": {
     "title": "Hé Shefi",
@@ -2158,7 +2202,12 @@
     "labels": {
       "admin_all_features": "Montrer toutes les fonctionnalités à l'admin",
       "quota_whatsapp_free_monthly": "Allocation WhatsApp mensuelle (gratuit)",
-      "quota_whatsapp_premium_monthly": "Allocation WhatsApp mensuelle (Premium)"
+      "quota_whatsapp_premium_monthly": "Allocation WhatsApp mensuelle (Premium)",
+      "paywall_headline_variant": "Titre de l’écran Premium (test 0/1/2)",
+      "paywall_first_run_timing": "Moment du premier écran Premium (0 tout de suite, 1 après une recette)",
+      "upsell_recipe_moment": "Offre Premium après la recette n°",
+      "upsell_cooldown_days": "Jours entre deux offres Premium",
+      "paywall_social_proof": "Ligne de preuve sociale sur l’écran Premium"
     }
   },
   "quickActions": {

@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+
+import '../../../premium/presentation/upsell_service.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -212,7 +214,12 @@ class IngestionPage extends StatelessWidget {
             ).notify(context);
             unawaited(() async {
               if (savedId != null) await offerAddToBook(context, savedId);
-              unawaited(StoreReviewService().onSuccessMoment());
+              // The store's rating sheet, or else (never both at once) a
+              // Premium offer when this save is one of its moments.
+              final asked = await StoreReviewService().onSuccessMoment();
+              if (!asked && context.mounted) {
+                await UpsellService().onRecipeSaved(context);
+              }
             }());
           }
           if (state is IngestionSaved) {
@@ -221,9 +228,14 @@ class IngestionPage extends StatelessWidget {
               // screen's providers, and the spinner stays up behind it.
               if (savedId != null) await offerAddToBook(context, savedId);
               if (!context.mounted) return;
+              // The screen below takes the offers: this one is closing.
+              final below = Navigator.of(context).context;
               Navigator.of(context).pop();
               // After the pop so the store's sheet lands on the recipes list.
-              unawaited(StoreReviewService().onSuccessMoment());
+              final asked = await StoreReviewService().onSuccessMoment();
+              if (!asked && below.mounted) {
+                await UpsellService().onRecipeSaved(below);
+              }
             }());
           }
         },
