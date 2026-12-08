@@ -1,4 +1,5 @@
 import '../../../../core/constants/app_enums.dart';
+import '../notification_action.dart';
 
 /// An in-app notification. The push a device receives is a mirror of one of
 /// these, sent by the Cloud Function when the document is created.
@@ -44,6 +45,10 @@ class AppNotificationEntity {
   /// [title], their words in [message], the conversation in [feedbackId].
   final bool followUp;
 
+  /// What a tap does on an [AppNotificationType.adminMessage]: the
+  /// paywall, a screen or a link. Null opens nothing more than the item.
+  final NotificationAction? action;
+
   final bool read;
   final DateTime createdAt;
 
@@ -70,6 +75,7 @@ class AppNotificationEntity {
     this.excerpt,
     this.onMyPost = false,
     this.followUp = false,
+    this.action,
   });
 
   AppNotificationEntity withFromName(String name) => AppNotificationEntity(
@@ -93,6 +99,7 @@ class AppNotificationEntity {
     excerpt: excerpt,
     onMyPost: onMyPost,
     followUp: followUp,
+    action: action,
     read: read,
     createdAt: createdAt,
   );

@@ -8,6 +8,7 @@ import { t, fmtNumber, fmtDate } from "../i18n.js";
 import { h, clear, badge, when, button, busy, chips, multiChips, input, textarea, select, toggle, field, modal, confirmDialog, toast, toastError, empty, debounce, withEmoji } from "../ui.js";
 import { call } from "../api.js";
 import { presetPicker } from "../presets.js";
+import { actionControl, storedAction } from "../notifyAction.js";
 
 const KINDS = ["manual", "once", "daily", "weekly", "monthly"];
 const SOURCE_COLORS = { console: "brand", app: "mint", template: "amber", schedule: "green" };
@@ -176,20 +177,21 @@ export async function mount({ view, actions }) {
     const version = versionControl();
     const titleCtl = input({ maxLength: 80 });
     const text = textarea({ rows: 4, maxLength: 1000 });
+    const onTap = actionControl();
     modal({
       title: t("notif.sendNow"),
-      body: h("div.stack", audience.el, devices.el, version.el, presetPicker(titleCtl, text), field(t("common.title"), withEmoji(titleCtl)), field(t("common.body"), withEmoji(text))),
+      body: h("div.stack", audience.el, devices.el, version.el, presetPicker(titleCtl, text), field(t("common.title"), withEmoji(titleCtl)), field(t("common.body"), withEmoji(text)), onTap.el),
       actions: [(c) => button(t("common.cancel"), { onclick: c }), (c) => {
         const b = button(t("common.send"), { kind: "primary" });
         b.addEventListener("click", busy(b, async () => {
           const message = text.value.trim();
           if (!message) return toast(t("notif.needBody"), "error");
-          const problem = audience.check() || version.check();
+          const problem = audience.check() || version.check() || onTap.check();
           if (problem) return toast(problem, "error");
           const { target, uids } = audience.value();
           if (!(await confirmDialog({ title: t("notif.sendNow"), text: audienceText({ target, uids }) + platformSuffix(devices.value()) + versionSuffix(version.value()), danger: false }))) return;
           try {
-            const r = await call("user.notifyAudience", { audience: target, platform: devices.value(), ...version.value(), ...(uids ? { uids } : {}), title: titleCtl.value.trim(), body: message });
+            const r = await call("user.notifyAudience", { audience: target, platform: devices.value(), ...version.value(), ...(uids ? { uids } : {}), title: titleCtl.value.trim(), body: message, ...onTap.value() });
             toast(t("users.broadcastSent", { items: r.items, sent: r.sent, failed: r.failed }), "ok");
             c();
           } catch (e) { toastError(e); }
@@ -207,6 +209,7 @@ export async function mount({ view, actions }) {
     const audience = audienceControl(await ensureUsers(), { target: tpl?.target || "all", uid: tpl?.uid, uids: tpl?.uids });
     const devices = platformControl(tpl?.platform || "all");
     const version = versionControl({ versionOp: tpl?.versionOp, versions: tpl?.versions });
+    const onTap = actionControl(tpl || {});
     const kindCtl = select(KINDS.map((k) => [k, t(`notif.kinds.${k}`)]), { value: s.kind });
     const atCtl = input({ type: "datetime-local", dir: "ltr", value: s.at ? localInputValue(s.at) : localInputValue(Date.now() + 3600000) });
     const timeCtl = input({ type: "time", dir: "ltr", value: s.time || "09:00" });
@@ -244,6 +247,7 @@ export async function mount({ view, actions }) {
         version.el,
         presetPicker(titleCtl, text),
         field(t("common.title"), withEmoji(titleCtl)), field(t("common.body"), withEmoji(text)),
+        onTap.el,
         // When, the time and the day side by side; they wrap on a narrow
         // screen, and the weekday boxes take a line of their own.
         h("div.row", { style: { alignItems: "flex-start", flexWrap: "wrap", gap: "12px" } },
@@ -261,7 +265,7 @@ export async function mount({ view, actions }) {
           if (kind === "weekly") schedule.weekdays = [...chosen];
           if (kind === "monthly") schedule.dayOfMonth = Number(dayCtl.value);
           if (!text.value.trim()) return toast(t("notif.needBody"), "error");
-          const problem = audience.check() || version.check();
+          const problem = audience.check() || version.check() || onTap.check();
           if (problem) return toast(problem, "error");
           const { target, uid, uids } = audience.value();
           try {
@@ -270,6 +274,7 @@ export async function mount({ view, actions }) {
               name: nameCtl.value.trim(), title: titleCtl.value.trim(), body: text.value.trim(),
               target, ...(uid ? { uid } : {}), ...(uids ? { uids } : {}),
               platform: devices.value(), ...version.value(),
+              ...onTap.value(),
               schedule, enabled,
             });
             toast(r.nextRunAt ? t("notif.savedNext", { date: fmtDate(new Date(r.nextRunAt)) }) : t("notif.saved"), "ok");
@@ -291,7 +296,7 @@ export async function mount({ view, actions }) {
 
   async function setEnabled(tpl, on) {
     try {
-      await call("notify.template.save", { id: tpl.id, name: tpl.name, title: tpl.title, body: tpl.body, target: tpl.target, uid: tpl.uid || undefined, uids: tpl.uids || undefined, platform: tpl.platform || "all", versionOp: tpl.versionOp || "any", versions: tpl.versions || [], schedule: tpl.schedule, enabled: on });
+      await call("notify.template.save", { id: tpl.id, name: tpl.name, title: tpl.title, body: tpl.body, target: tpl.target, uid: tpl.uid || undefined, uids: tpl.uids || undefined, platform: tpl.platform || "all", versionOp: tpl.versionOp || "any", versions: tpl.versions || [], ...storedAction(tpl), schedule: tpl.schedule, enabled: on });
     } catch (e) { toastError(e); }
   }
 

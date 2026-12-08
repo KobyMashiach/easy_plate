@@ -883,6 +883,9 @@ class _Translations$notifications$ar extends Translations$notifications$he {
 	@override String get threadGone => 'تم حذف هذا النقاش';
 	@override String get settings => 'الإعدادات';
 	@override String sharedList({required Object name, required Object recipe}) => '${name} شارك/ت معك قائمة التسوق "${recipe}"';
+	@override String get actionPaywall => 'تفاصيل بريميوم';
+	@override String get actionScreen => 'فتح';
+	@override String get actionUrl => 'فتح الرابط';
 }
 
 // Path: editor
@@ -2262,6 +2265,7 @@ class _Translations$featureName$ar extends Translations$featureName$he {
 	@override String get paywallMoments => 'عرض بريميوم في اللحظات المناسبة';
 	@override String get paywallOnQuota => 'عرض بريميوم عند نفاد الحصة';
 	@override String get trialNudges => 'تذكيرات تجربة بريميوم';
+	@override String get notificationActions => 'إجراء عند النقر على الرسالة';
 }
 
 // Path: wakeWord
@@ -3511,6 +3515,9 @@ extension on TranslationsAr {
 			'notifications.threadGone' => 'تم حذف هذا النقاش',
 			'notifications.settings' => 'الإعدادات',
 			'notifications.sharedList' => ({required Object name, required Object recipe}) => '${name} شارك/ت معك قائمة التسوق "${recipe}"',
+			'notifications.actionPaywall' => 'تفاصيل بريميوم',
+			'notifications.actionScreen' => 'فتح',
+			'notifications.actionUrl' => 'فتح الرابط',
 			'editor.title' => 'تعديل الوصفة',
 			'editor.recipeTitle' => 'اسم الوصفة',
 			'editor.titleHint' => 'مثال: شكشوكة القدس',
@@ -3933,11 +3940,11 @@ extension on TranslationsAr {
 			'unit.milliliter' => 'مل',
 			'unit.liter' => 'لتر',
 			'unit.teaspoon' => 'ملعقة صغيرة',
+			_ => null,
+		} ?? switch (path) {
 			'unit.tablespoon' => 'ملعقة كبيرة',
 			'unit.cup' => 'كوب',
 			'unit.unit' => 'وحدة',
-			_ => null,
-		} ?? switch (path) {
 			'unit.pinch' => 'رشّة',
 			'unit.unspecified' => '—',
 			'image.add' => 'إضافة صورة',
@@ -4447,11 +4454,11 @@ extension on TranslationsAr {
 			'adminDashboard.actions.recipe_suggest' => 'اقتراحات وصفات',
 			'adminDashboard.actions.nutrition' => 'تقدير القيم الغذائية',
 			'adminDashboard.actions.receipt_scan' => 'مسح فاتورة',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.actions.image_recipe' => 'صورة لوصفة',
 			'adminDashboard.actions.image_book_cover' => 'غلاف لكتاب',
 			'adminDashboard.actions.image_other' => 'صورة',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.actions.assistant_chat' => 'محادثة مع شيفي',
 			'adminDashboard.actions.translate' => 'ترجمة المحتوى',
 			'adminDashboard.actions.whatsapp' => 'بوت واتساب',
@@ -4870,6 +4877,7 @@ extension on TranslationsAr {
 			'featureName.paywallMoments' => 'عرض بريميوم في اللحظات المناسبة',
 			'featureName.paywallOnQuota' => 'عرض بريميوم عند نفاد الحصة',
 			'featureName.trialNudges' => 'تذكيرات تجربة بريميوم',
+			'featureName.notificationActions' => 'إجراء عند النقر على الرسالة',
 			'wakeWord.title' => 'هاي شيفي',
 			'wakeWord.hint' => 'ابدأ الحديث مع شيفي بصوتك دون لمس الهاتف',
 			'wakeWord.intro' => 'قل "هاي شيفي" فيفتح شيفي ويستمع. يمكنك متابعة الجملة نفسها وسيجيب شيفي فورًا.',
@@ -4960,12 +4968,12 @@ extension on TranslationsAr {
 			'countries.BR' => 'البرازيل',
 			'whatsappBot.title' => 'الربط مع واتساب',
 			'whatsappBot.hint' => 'أضف مشتريات إلى قائمتك برسالة واتساب',
+			_ => null,
+		} ?? switch (path) {
 			'whatsappBot.connected' => 'واتساب مربوط',
 			'whatsappBot.notConnected' => 'واتساب غير مربوط',
 			'whatsappBot.intro' => 'اكتب لبوت EasyPlate على واتساب ما تريد شراءه — "حليب، رغيفا خبز وزيت زيتون" — فتُضاف المشتريات إلى قائمتك.',
 			'whatsappBot.howTitle' => 'طريقة الربط',
-			_ => null,
-		} ?? switch (path) {
 			'whatsappBot.step1' => 'اضغط "الحصول على رمز ربط" لتحصل على رمز من 6 أرقام.',
 			'whatsappBot.step2' => 'اضغط "إرسال الرمز عبر واتساب" — تُفتح محادثة مع البوت والرسالة جاهزة.',
 			'whatsappBot.step3' => 'أرسلها. يُربط الرقم الذي أُرسلت منه بحسابك.',

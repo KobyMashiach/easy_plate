@@ -35,6 +35,8 @@ import '../../domain/usecases/mark_notification_read_usecase.dart';
 import '../../../../core/widgets/app_dialog.dart';
 import '../../../grocery_list/data/datasources/active_grocery_list_store.dart';
 import '../../../grocery_list/domain/entities/grocery_list_entity.dart';
+import '../../domain/notification_action.dart';
+import '../notification_action_runner.dart';
 
 /// The inbox. The list itself is live through [NotificationsService]; the
 /// pending invites are fetched here so a share can be answered in place.
@@ -685,6 +687,28 @@ extension on _NotificationsPageState {
           ],
           const SizedBox(height: AppSpacing.sm),
           SelectableText(item.message ?? '', style: AppTextStyles.bodyMd),
+          // Where the message leads: the paywall, a screen or a link.
+          if (!isReply &&
+              item.action != null &&
+              notificationActionsEnabled) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: ClayButton(
+                label: notificationActionLabel(item.action!),
+                icon: switch (item.action!.kind) {
+                  NotificationActionKind.paywall =>
+                    Icons.workspace_premium_rounded,
+                  NotificationActionKind.screen => Icons.arrow_forward_rounded,
+                  NotificationActionKind.url => Icons.open_in_new_rounded,
+                },
+                onPressed: () {
+                  _markRead(item);
+                  runNotificationAction(GoRouter.of(context), item.action!);
+                },
+              ),
+            ),
+          ],
         ],
       ),
     );

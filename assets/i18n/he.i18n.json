@@ -642,7 +642,10 @@
     "openThread": "פתיחת הדיון",
     "threadGone": "הדיון הזה נמחק",
     "settings": "הגדרות",
-    "sharedList": "$name שיתף/ה איתך את רשימת הקניות \"$recipe\""
+    "sharedList": "$name שיתף/ה איתך את רשימת הקניות \"$recipe\"",
+    "actionPaywall": "לפרטים על פרימיום",
+    "actionScreen": "לפתיחה",
+    "actionUrl": "לפתיחת הקישור"
   },
   "editor": {
     "title": "עריכת מתכון",
@@ -2149,7 +2152,8 @@
     "paywallFirstRun": "מסך פרימיום אחרי ההרשמה",
     "paywallMoments": "הצעת פרימיום ברגעים טובים",
     "paywallOnQuota": "הצעת פרימיום כשהמכסה נגמרת",
-    "trialNudges": "תזכורות לניסיון פרימיום"
+    "trialNudges": "תזכורות לניסיון פרימיום",
+    "notificationActions": "פעולה בלחיצה על הודעה"
   },
   "adminConfig": {
     "intro": "כל ערך כאן הוא ה-Remote Config של Firebase. שינוי מתפרסם מיד לכל המשתמשים (ערכי ברירת המחדל; תנאים בקונסול נשארים כפי שהם).",

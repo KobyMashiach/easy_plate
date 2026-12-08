@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import '../../../../core/constants/app_enums.dart';
 import '../../../community/data/doc_fields.dart';
 import '../../domain/entities/app_notification_entity.dart';
+import '../../domain/notification_action.dart';
 
 abstract class NotificationsRemoteDataSource {
   Stream<List<AppNotificationEntity>> watch(String uid);
@@ -76,6 +77,7 @@ class NotificationsFirestoreDataSource
       excerpt: docStringOrNull(data['excerpt']),
       onMyPost: docBool(data['onMyPost']),
       followUp: docBool(data['followUp']),
+      action: NotificationAction.fromMap(data),
       kind: CollabKind.fromName(docStringOrNull(data['kind'])),
       role: docEnum(CollabRole.values, data['role']),
       read: docBool(data['read']),

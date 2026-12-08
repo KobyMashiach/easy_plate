@@ -15,6 +15,7 @@ const { onRequest } = require("firebase-functions/v2/https");
 const { defineSecret } = require("firebase-functions/params");
 const { logger } = require("firebase-functions");
 const admin = require("firebase-admin");
+const notificationAction = require("./notificationAction");
 const notificationPrefs = require("./notificationPrefs");
 const remoteFlags = require("./remoteFlags");
 
@@ -249,12 +250,14 @@ async function remove(uid, { stripeSecret: secret, billingKeys = null, db = admi
   }
 }
 
-function inboxItem({ fromUid, title, message, silent }) {
+function inboxItem({ fromUid, title, message, silent, action = null }) {
   return {
     type: "adminMessage",
     fromUid,
     title,
     message,
+    // What a tap does (notificationAction.js); none = the inbox.
+    ...notificationAction.fields(action),
     read: false,
     silent: !!silent,
     createdAt: admin.firestore.Timestamp.now(),
@@ -262,13 +265,13 @@ function inboxItem({ fromUid, title, message, silent }) {
 }
 
 /// One inbox item; the pushOnNotification trigger sends the push.
-async function notifyOne({ fromUid, uid, title, message }) {
+async function notifyOne({ fromUid, uid, title, message, action = null }) {
   await admin
     .firestore()
     .collection("notifications")
     .doc(uid)
     .collection("items")
-    .add(inboxItem({ fromUid, title, message, silent: false }));
+    .add(inboxItem({ fromUid, title, message, silent: false, action }));
 }
 
 /// An inbox item for every account, written silent, and one multicast to
@@ -351,7 +354,7 @@ function broadcastItemId(runKey) {
 // `done: false` with the cursor; `onProgress` is told after every page. A
 // call without them (the console's "send now") runs to the end as before.
 async function notifyAll({
-  fromUid, title, message, audience = "all", uids = null, platform = "all",
+  fromUid, title, message, action = null, audience = "all", uids = null, platform = "all",
   versionOp = "any", versions = [],
   resume = null, deadline = null, onProgress = null, runKey = null,
   db = admin.firestore(), messaging = null, pushFlag = null,
@@ -400,7 +403,7 @@ async function notifyAll({
       const batch = db.batch();
       for (const doc of targets) {
         const items = db.collection("notifications").doc(doc.id).collection("items");
-        batch.set(runKey ? items.doc(broadcastItemId(runKey)) : items.doc(), inboxItem({ fromUid, title, message, silent: true }));
+        batch.set(runKey ? items.doc(broadcastItemId(runKey)) : items.doc(), inboxItem({ fromUid, title, message, silent: true, action }));
         const token = doc.get("pushToken");
         const prefs = prefsByUid.get(doc.id) || notificationPrefs.DEFAULTS;
         // The plan gate applies to a broadcast as to any push: the inbox item
@@ -421,7 +424,7 @@ async function notifyAll({
         const result = await (messaging || admin.messaging()).sendEachForMulticast({
           tokens: chunk,
           notification: { title: title || "EasyPlate", body: message },
-          data: { type: "adminMessage" },
+          data: { type: "adminMessage", ...notificationAction.pushData(action) },
           android: { priority: "high" },
           apns: { payload: { aps: { sound: "default" } } },
         });

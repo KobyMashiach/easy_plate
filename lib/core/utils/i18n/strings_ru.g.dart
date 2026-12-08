@@ -879,6 +879,9 @@ class _Translations$notifications$ru extends Translations$notifications$he {
 	@override String get threadGone => 'Это обсуждение удалено';
 	@override String get settings => 'Настройки';
 	@override String sharedList({required Object name, required Object recipe}) => '${name} поделился/лась с вами списком покупок «${recipe}»';
+	@override String get actionPaywall => 'Подробнее о Премиум';
+	@override String get actionScreen => 'Открыть';
+	@override String get actionUrl => 'Открыть ссылку';
 }
 
 // Path: editor
@@ -2248,6 +2251,7 @@ class _Translations$featureName$ru extends Translations$featureName$he {
 	@override String get paywallMoments => 'Предложение Премиум в удачный момент';
 	@override String get paywallOnQuota => 'Предложение Премиум при исчерпании лимита';
 	@override String get trialNudges => 'Напоминания о пробном Премиум';
+	@override String get notificationActions => 'Действие по нажатию на сообщение';
 }
 
 // Path: wakeWord
@@ -3497,6 +3501,9 @@ extension on TranslationsRu {
 			'notifications.threadGone' => 'Это обсуждение удалено',
 			'notifications.settings' => 'Настройки',
 			'notifications.sharedList' => ({required Object name, required Object recipe}) => '${name} поделился/лась с вами списком покупок «${recipe}»',
+			'notifications.actionPaywall' => 'Подробнее о Премиум',
+			'notifications.actionScreen' => 'Открыть',
+			'notifications.actionUrl' => 'Открыть ссылку',
 			'editor.title' => 'Редактирование рецепта',
 			'editor.recipeTitle' => 'Название рецепта',
 			'editor.titleHint' => 'Например: иерусалимская шакшука',
@@ -3919,11 +3926,11 @@ extension on TranslationsRu {
 			'unit.milliliter' => 'мл',
 			'unit.liter' => 'л',
 			'unit.teaspoon' => 'ч. л.',
+			_ => null,
+		} ?? switch (path) {
 			'unit.tablespoon' => 'ст. л.',
 			'unit.cup' => 'стакан',
 			'unit.unit' => 'шт.',
-			_ => null,
-		} ?? switch (path) {
 			'unit.pinch' => 'щепотка',
 			'unit.unspecified' => '—',
 			'image.add' => 'Добавить фото',
@@ -4433,11 +4440,11 @@ extension on TranslationsRu {
 			'adminDashboard.actions.recipe_suggest' => 'Подборка рецептов',
 			'adminDashboard.actions.nutrition' => 'Расчёт пищевой ценности',
 			'adminDashboard.actions.receipt_scan' => 'Скан чека',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.actions.image_recipe' => 'Картинка для рецепта',
 			'adminDashboard.actions.image_book_cover' => 'Обложка для книги',
 			'adminDashboard.actions.image_other' => 'Картинка',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.actions.assistant_chat' => 'Чат с Шефи',
 			'adminDashboard.actions.translate' => 'Перевод контента',
 			'adminDashboard.actions.whatsapp' => 'Бот WhatsApp',
@@ -4856,6 +4863,7 @@ extension on TranslationsRu {
 			'featureName.paywallMoments' => 'Предложение Премиум в удачный момент',
 			'featureName.paywallOnQuota' => 'Предложение Премиум при исчерпании лимита',
 			'featureName.trialNudges' => 'Напоминания о пробном Премиум',
+			'featureName.notificationActions' => 'Действие по нажатию на сообщение',
 			'wakeWord.title' => 'Эй, Шефи',
 			'wakeWord.hint' => 'Начните разговор с Шефи голосом, не касаясь телефона',
 			'wakeWord.intro' => 'Скажите «Эй, Шефи», и Шефи откроется и будет слушать. Можно продолжить той же фразой, и Шефи сразу ответит.',
@@ -4946,12 +4954,12 @@ extension on TranslationsRu {
 			'countries.BR' => 'Бразилия',
 			'whatsappBot.title' => 'Подключить WhatsApp',
 			'whatsappBot.hint' => 'Добавляйте покупки в список сообщением в WhatsApp',
+			_ => null,
+		} ?? switch (path) {
 			'whatsappBot.connected' => 'WhatsApp подключён',
 			'whatsappBot.notConnected' => 'WhatsApp не подключён',
 			'whatsappBot.intro' => 'Напишите боту EasyPlate в WhatsApp, что купить — «молоко, 2 батона и оливковое масло» — и покупки появятся в вашем списке.',
 			'whatsappBot.howTitle' => 'Как подключить',
-			_ => null,
-		} ?? switch (path) {
 			'whatsappBot.step1' => 'Нажмите «Получить код», чтобы получить 6-значный код.',
 			'whatsappBot.step2' => 'Нажмите «Отправить код в WhatsApp» — откроется чат с ботом с готовым сообщением.',
 			'whatsappBot.step3' => 'Отправьте его. Номер, с которого оно пришло, привяжется к аккаунту.',

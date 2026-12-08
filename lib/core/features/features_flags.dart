@@ -289,7 +289,13 @@ enum FeaturesFlags {
   /// Local reminders to a free account: 1, 3 and 5 days after it passed
   /// on the first-run paywall, and one a day after a purchase left
   /// unfinished. Cancelled the moment the account subscribes.
-  trialNudges('ff_trial_nudges')
+  trialNudges('ff_trial_nudges'),
+
+  /// A message from the console may carry what its tap does: open the
+  /// paywall, one of the app's screens, or a link — on the push, in the
+  /// popup while the app is open, and as a button on the inbox item.
+  /// Hidden, such a message opens the inbox like any other.
+  notificationActions('ff_notification_actions')
   ;
 
   /// The Remote Config parameter name.

@@ -3,6 +3,7 @@
 // has to run server-side.
 const { onDocumentCreated, onDocumentUpdated, onDocumentDeleted } = require("firebase-functions/v2/firestore");
 const admin = require("firebase-admin");
+const notificationAction = require("./notificationAction");
 const { logger } = require("firebase-functions");
 const notificationPrefs = require("./notificationPrefs");
 const remoteFlags = require("./remoteFlags");
@@ -285,6 +286,8 @@ exports.pushOnNotification = onDocumentCreated(
         onMyPost: String(data.onMyPost === true),
         notificationId: String(event.params.itemId || ""),
         feedbackId: String(data.feedbackId || "").slice(0, 300),
+        // An administrator's message may open the paywall, a screen or a link.
+        ...notificationAction.pushData(data),
       },
       android: { priority: "high" },
       apns: { payload: { aps: { sound: "default" } } },

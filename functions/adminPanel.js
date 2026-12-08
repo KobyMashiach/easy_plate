@@ -39,6 +39,7 @@ const { onRequest } = require("firebase-functions/v2/https");
 const { defineSecret } = require("firebase-functions/params");
 const { logger } = require("firebase-functions");
 const admin = require("firebase-admin");
+const notificationAction = require("./notificationAction");
 const crypto = require("node:crypto");
 
 const proxy = require("./aiProxy").internals;
@@ -116,10 +117,10 @@ const ACTIONS = {
   "user.enable": { uid: str(128, true) },
   "user.delete": { uid: str(128, true) },
   "user.kick": { uid: str(128, true) },
-  "user.notify": { uid: str(128, true), title: str(80), body: str(1000, true) },
-  "user.notifyAll": { title: str(80), body: str(1000, true), platform: anyOf(["all", "android", "ios"]), versionOp: anyOf(["any", "gt", "lt", "eq", "in"]), versions: strList(50, 32) },
-  "user.notifyAudience": { audience: anyOf(["all", "premium", "free", "users"], true), platform: anyOf(["all", "android", "ios"]), versionOp: anyOf(["any", "gt", "lt", "eq", "in"]), versions: strList(50, 32), uids: strList(500, 128), title: str(80), body: str(1000, true) },
-  "notify.template.save": { id: str(128), name: str(80, false, { clear: true }), title: str(80), body: str(1000, true), target: anyOf(["all", "user", "users", "premium", "free"], true), uid: str(128), uids: strList(500, 128), platform: anyOf(["all", "android", "ios"]), versionOp: anyOf(["any", "gt", "lt", "eq", "in"]), versions: strList(50, 32), schedule: obj(true), enabled: bool() },
+  "user.notify": { uid: str(128, true), title: str(80), body: str(1000, true), actionKind: str(20), actionTarget: str(500), actionLabel: str(40) },
+  "user.notifyAll": { title: str(80), body: str(1000, true), actionKind: str(20), actionTarget: str(500), actionLabel: str(40), platform: anyOf(["all", "android", "ios"]), versionOp: anyOf(["any", "gt", "lt", "eq", "in"]), versions: strList(50, 32) },
+  "user.notifyAudience": { audience: anyOf(["all", "premium", "free", "users"], true), platform: anyOf(["all", "android", "ios"]), versionOp: anyOf(["any", "gt", "lt", "eq", "in"]), versions: strList(50, 32), uids: strList(500, 128), title: str(80), body: str(1000, true), actionKind: str(20), actionTarget: str(500), actionLabel: str(40) },
+  "notify.template.save": { id: str(128), name: str(80, false, { clear: true }), title: str(80), body: str(1000, true), actionKind: str(20), actionTarget: str(500), actionLabel: str(40), target: anyOf(["all", "user", "users", "premium", "free"], true), uid: str(128), uids: strList(500, 128), platform: anyOf(["all", "android", "ios"]), versionOp: anyOf(["any", "gt", "lt", "eq", "in"]), versions: strList(50, 32), schedule: obj(true), enabled: bool() },
   "notify.template.delete": { id: str(128, true) },
   "notify.template.send": { id: str(128, true) },
   "user.auth": { uid: str(128, true) },
@@ -847,29 +848,32 @@ async function run(request, { caller, db, bucket, keys, fetchImpl = fetch }) {
       await accounts.releaseSession(request.uid);
       return {};
     case "user.notify":
-      await accounts.notifyOne({ fromUid: caller.uid, uid: request.uid, title: request.title || "", message: request.body });
-      await notifications.log(db, { by: caller.uid, target: "user", uid: request.uid, title: request.title, body: request.body, source: "console" });
+      const action = notificationAction.sanitize(request);
+      await accounts.notifyOne({ fromUid: caller.uid, uid: request.uid, title: request.title || "", message: request.body, action });
+      await notifications.log(db, { by: caller.uid, target: "user", uid: request.uid, title: request.title, body: request.body, action, source: "console" });
       return {};
     case "user.notifyAll": {
+      const action = notificationAction.sanitize(request);
       const tooMany = await accounts.directSendRefusal(db);
       if (tooMany) throw refused(tooMany.message, tooMany.error, 409);
       const platform = request.platform || "all";
       const versionOp = request.versionOp || "any";
       const versions = request.versions || [];
-      const result = await accounts.notifyAll({ fromUid: caller.uid, title: request.title || "", message: request.body, platform, versionOp, versions });
-      await notifications.log(db, { by: caller.uid, target: "all", platform, versionOp, versions, title: request.title, body: request.body, source: "console", result });
+      const result = await accounts.notifyAll({ fromUid: caller.uid, title: request.title || "", message: request.body, action, platform, versionOp, versions });
+      await notifications.log(db, { by: caller.uid, target: "all", platform, versionOp, versions, title: request.title, body: request.body, action, source: "console", result });
       return result;
     }
 
     case "user.notifyAudience": {
       if (request.audience === "users" && !(request.uids || []).length) throw Object.assign(new Error("pick at least one user"), { status: 400 });
+      const action = notificationAction.sanitize(request);
       const tooMany = await accounts.directSendRefusal(db);
       if (tooMany) throw refused(tooMany.message, tooMany.error, 409);
       const platform = request.platform || "all";
       const versionOp = request.versionOp || "any";
       const versions = request.versions || [];
-      const result = await accounts.notifyAll({ fromUid: caller.uid, title: request.title || "", message: request.body, audience: request.audience, uids: request.uids, platform, versionOp, versions });
-      await notifications.log(db, { by: caller.uid, target: request.audience, platform, versionOp, versions, uids: request.uids, title: request.title, body: request.body, source: "console", result });
+      const result = await accounts.notifyAll({ fromUid: caller.uid, title: request.title || "", message: request.body, action, audience: request.audience, uids: request.uids, platform, versionOp, versions });
+      await notifications.log(db, { by: caller.uid, target: request.audience, platform, versionOp, versions, uids: request.uids, title: request.title, body: request.body, action, source: "console", result });
       return result;
     }
 

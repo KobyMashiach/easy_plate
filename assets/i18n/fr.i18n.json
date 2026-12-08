@@ -642,7 +642,10 @@
     "openThread": "Ouvrir la discussion",
     "threadGone": "Cette discussion a été supprimée",
     "settings": "Paramètres",
-    "sharedList": "$name a partagé la liste de courses « $recipe » avec vous"
+    "sharedList": "$name a partagé la liste de courses « $recipe » avec vous",
+    "actionPaywall": "Voir Premium",
+    "actionScreen": "Ouvrir",
+    "actionUrl": "Ouvrir le lien"
   },
   "editor": {
     "title": "Modifier la recette",
@@ -2131,7 +2134,8 @@
     "paywallFirstRun": "Écran Premium après l’inscription",
     "paywallMoments": "Offre Premium aux bons moments",
     "paywallOnQuota": "Offre Premium quand le quota est épuisé",
-    "trialNudges": "Rappels d’essai Premium"
+    "trialNudges": "Rappels d’essai Premium",
+    "notificationActions": "Action au toucher d’un message"
   },
   "wakeWord": {
     "title": "Hé Shefi",

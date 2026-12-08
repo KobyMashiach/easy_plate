@@ -31,6 +31,7 @@
 const { onSchedule } = require("firebase-functions/v2/scheduler");
 const { logger } = require("firebase-functions");
 const admin = require("firebase-admin");
+const notificationAction = require("./notificationAction");
 
 const LOG_COLLECTION = "admin_notifications";
 const TEMPLATES_COLLECTION = "notification_templates";
@@ -140,7 +141,7 @@ function cleanSchedule(raw) {
 // The log.
 // ---------------------------------------------------------------------------
 
-async function log(db, { by, target, platform = "all", versionOp = "any", versions = [], uid = null, uids = null, title, body, source, templateId = null, result = {}, error = null }) {
+async function log(db, { by, target, platform = "all", versionOp = "any", versions = [], uid = null, uids = null, title, body, action = null, source, templateId = null, result = {}, error = null }) {
   let targetName = null;
   if (target === "user" && uid) {
     try {
@@ -162,6 +163,7 @@ async function log(db, { by, target, platform = "all", versionOp = "any", versio
       targetName,
       title: title || "",
       body: body || "",
+      ...notificationAction.fields(action),
       source,
       templateId,
       items: Number(result.items || (target === "user" && !error ? 1 : 0)),
@@ -186,6 +188,12 @@ function templateFields(request) {
   const target = TARGETS.has(request.target) ? request.target : "all";
   if (target === "user" && !request.uid) return { error: "pick the user" };
   if (target === "users" && !(request.uids || []).length) return { error: "pick at least one user" };
+  let action;
+  try {
+    action = notificationAction.sanitize(request);
+  } catch (err) {
+    return { error: err.message };
+  }
   return {
     fields: {
       name: String(request.name || request.title || "").trim().slice(0, 80),
@@ -198,6 +206,10 @@ function templateFields(request) {
       platform: request.platform === "android" || request.platform === "ios" ? request.platform : "all",
       versionOp: VERSION_OPS.has(request.versionOp) && (request.versions || []).length ? request.versionOp : "any",
       versions: VERSION_OPS.has(request.versionOp) && request.versionOp !== "any" ? (request.versions || []).slice(0, 50) : [],
+      // What a tap does; cleared when the template no longer has one.
+      actionKind: action ? action.actionKind : null,
+      actionTarget: action ? action.actionTarget : null,
+      actionLabel: action ? action.actionLabel : null,
       schedule,
       enabled: request.enabled !== false,
     },
@@ -268,6 +280,9 @@ function newRun(template, runAt) {
     platform: template.platform || "all",
     versionOp: template.versionOp || "any",
     versions: template.versions || [],
+    actionKind: template.actionKind || null,
+    actionTarget: template.actionTarget || null,
+    actionLabel: template.actionLabel || null,
     by: template.updatedBy || null,
   };
 }
@@ -287,11 +302,13 @@ function runKey(templateId, run) {
 // carries the paging options for notifyAll; a result with `done: false` is
 // part of a run and is logged when the run completes.
 async function sendTemplate(db, template, { by, source, send, run = null }) {
-  const payload = { fromUid: by, title: template.title || "", message: template.body };
+  // Stored already checked (templateFields); runs from before it carry none.
+  const action = template.actionKind ? { actionKind: template.actionKind, actionTarget: template.actionTarget || "", actionLabel: template.actionLabel || "" } : null;
+  const payload = { fromUid: by, title: template.title || "", message: template.body, action };
   try {
     if (template.target === "user") {
       await send.one({ ...payload, uid: template.uid });
-      await log(db, { by, target: "user", uid: template.uid, title: template.title, body: template.body, source, templateId: template.id });
+      await log(db, { by, target: "user", uid: template.uid, title: template.title, body: template.body, action, source, templateId: template.id });
       return { items: 1 };
     }
     const audience = TARGETS.has(template.target) ? template.target : "all";
@@ -299,7 +316,7 @@ async function sendTemplate(db, template, { by, source, send, run = null }) {
     const filters = { platform: template.platform || "all", versionOp: template.versionOp || "any", versions: template.versions || [] };
     const result = await send.all({ ...payload, audience, uids: template.uids || null, ...filters, ...(run || {}) });
     if (result && result.done === false) return result;
-    await log(db, { by, target: audience, uids: template.uids, ...filters, title: template.title, body: template.body, source, templateId: template.id, result });
+    await log(db, { by, target: audience, uids: template.uids, ...filters, title: template.title, body: template.body, action, source, templateId: template.id, result });
     return result;
   } catch (err) {
     await log(db, { by, target: template.target, uid: template.uid, uids: template.uids, title: template.title, body: template.body, source, templateId: template.id, error: err.message });
@@ -326,7 +343,7 @@ async function continueRun(db, ref, templateId, run, { send, source, deadline })
     runs: admin.firestore.FieldValue.increment(1),
     ...extra,
   });
-  const template = { id: templateId, title: run.title, body: run.body, target: run.target, uid: run.uid, uids: run.uids, platform: run.platform, versionOp: run.versionOp, versions: run.versions };
+  const template = { id: templateId, title: run.title, body: run.body, target: run.target, uid: run.uid, uids: run.uids, platform: run.platform, versionOp: run.versionOp, versions: run.versions, actionKind: run.actionKind, actionTarget: run.actionTarget, actionLabel: run.actionLabel };
   let result;
   try {
     result = await sendTemplate(db, template, {

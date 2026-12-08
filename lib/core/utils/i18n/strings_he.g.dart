@@ -2076,6 +2076,15 @@ class Translations$notifications$he {
 
 	/// he: '$name שיתף/ה איתך את רשימת הקניות "$recipe"'
 	String sharedList({required Object name, required Object recipe}) => '${name} שיתף/ה איתך את רשימת הקניות "${recipe}"';
+
+	/// he: 'לפרטים על פרימיום'
+	String get actionPaywall => 'לפרטים על פרימיום';
+
+	/// he: 'לפתיחה'
+	String get actionScreen => 'לפתיחה';
+
+	/// he: 'לפתיחת הקישור'
+	String get actionUrl => 'לפתיחת הקישור';
 }
 
 // Path: editor
@@ -5721,6 +5730,9 @@ class Translations$featureName$he {
 
 	/// he: 'תזכורות לניסיון פרימיום'
 	String get trialNudges => 'תזכורות לניסיון פרימיום';
+
+	/// he: 'פעולה בלחיצה על הודעה'
+	String get notificationActions => 'פעולה בלחיצה על הודעה';
 }
 
 // Path: adminConfig
@@ -8094,6 +8106,9 @@ extension on Translations {
 			'notifications.threadGone' => 'הדיון הזה נמחק',
 			'notifications.settings' => 'הגדרות',
 			'notifications.sharedList' => ({required Object name, required Object recipe}) => '${name} שיתף/ה איתך את רשימת הקניות "${recipe}"',
+			'notifications.actionPaywall' => 'לפרטים על פרימיום',
+			'notifications.actionScreen' => 'לפתיחה',
+			'notifications.actionUrl' => 'לפתיחת הקישור',
 			'editor.title' => 'עריכת מתכון',
 			'editor.recipeTitle' => 'שם המתכון',
 			'editor.titleHint' => 'לדוגמה: שקשוקה ירושלמית',
@@ -8516,11 +8531,11 @@ extension on Translations {
 			'unit.milliliter' => 'מ"ל',
 			'unit.liter' => 'ליטר',
 			'unit.teaspoon' => 'כפית',
+			_ => null,
+		} ?? switch (path) {
 			'unit.tablespoon' => 'כף',
 			'unit.cup' => 'כוס',
 			'unit.unit' => 'יחידה',
-			_ => null,
-		} ?? switch (path) {
 			'unit.pinch' => 'קורט',
 			'unit.unspecified' => '—',
 			'image.add' => 'הוספת תמונה',
@@ -9030,11 +9045,11 @@ extension on Translations {
 			'adminDashboard.makeAdmin' => 'הפוך למנהל',
 			'adminDashboard.removeAdmin' => 'בטל מנהל',
 			'adminDashboard.adminHint' => 'ניהול מלא: קונסולה, פניות, הנתונים של כל חשבון, בלי הגבלת מכשירים',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.permissionDone' => 'ההרשאה עודכנה',
 			'adminDashboard.cappedAccounts' => ({required Object count}) => 'מוצגים רק ${count} החשבונות הראשונים',
 			'adminDashboard.cappedEvents' => ({required Object count}) => 'מוצגים רק ${count} אירועי הרכישה הראשונים',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.chartActions' => 'מה עשו עם ה-AI',
 			'adminDashboard.whatTheyDid' => 'מה עשו',
 			'adminDashboard.actions.recipe_text' => 'קריאת מתכון מטקסט',
@@ -9471,6 +9486,7 @@ extension on Translations {
 			'featureName.paywallMoments' => 'הצעת פרימיום ברגעים טובים',
 			'featureName.paywallOnQuota' => 'הצעת פרימיום כשהמכסה נגמרת',
 			'featureName.trialNudges' => 'תזכורות לניסיון פרימיום',
+			'featureName.notificationActions' => 'פעולה בלחיצה על הודעה',
 			'adminConfig.intro' => 'כל ערך כאן הוא ה-Remote Config של Firebase. שינוי מתפרסם מיד לכל המשתמשים (ערכי ברירת המחדל; תנאים בקונסול נשארים כפי שהם).',
 			'adminConfig.loadFailed' => 'לא הצלחנו לטעון את התצורה',
 			'adminConfig.saveFailed' => 'הפרסום נכשל. בדקו את הערך ונסו שוב',
@@ -9543,12 +9559,12 @@ extension on Translations {
 			'wakeWord.examples.0' => 'היי שפי',
 			'wakeWord.examples.1' => 'היי שפי, מה לבשל היום?',
 			'wakeWord.examples.2' => 'היי שפי, תוסיף חלב לרשימת הקניות',
+			_ => null,
+		} ?? switch (path) {
 			'wakeWord.examples.3' => 'היי שפי, תפעיל טיימר לעשר דקות',
 			'wakeWord.enable' => 'להקשיב ל"היי שפי"',
 			'wakeWord.enableHint' => 'המיקרופון פתוח לזיהוי מילות ההפעלה בלבד. שום הקלטה לא נשמרת.',
 			'wakeWord.closedTitle' => 'כשהאפליקציה סגורה',
-			_ => null,
-		} ?? switch (path) {
 			'wakeWord.background' => 'גם כשהאפליקציה סגורה',
 			'wakeWord.backgroundHint' => 'ממשיכים להקשיב ברקע עם התראה קבועה, והמיקרופון מסומן כפעיל. הזיהוי נעשה בטלפון וצורך מעט סוללה. ההאזנה נעצרת כשהמסך כבוי, ואחרי הפעלה מחדש של הטלפון צריך לפתוח את האפליקציה פעם אחת.',
 			'wakeWord.openDirectly' => 'פתיחה ישירה מהרקע',

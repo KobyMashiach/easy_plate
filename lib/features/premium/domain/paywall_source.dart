@@ -22,7 +22,10 @@ enum PaywallSource {
   locked,
 
   /// A tap on one of the local reminders.
-  nudge
+  nudge,
+
+  /// A message sent from the console whose tap opens the paywall.
+  push
   ;
 
   static PaywallSource parse(String? raw) => values.firstWhere(

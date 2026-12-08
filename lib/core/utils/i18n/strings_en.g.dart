@@ -876,6 +876,9 @@ class _Translations$notifications$en extends Translations$notifications$he {
 	@override String get threadGone => 'This thread was deleted';
 	@override String get settings => 'Settings';
 	@override String sharedList({required Object name, required Object recipe}) => '${name} shared the grocery list "${recipe}" with you';
+	@override String get actionPaywall => 'See Premium';
+	@override String get actionScreen => 'Open';
+	@override String get actionUrl => 'Open the link';
 }
 
 // Path: editor
@@ -2261,6 +2264,7 @@ class _Translations$featureName$en extends Translations$featureName$he {
 	@override String get paywallMoments => 'Premium offer at good moments';
 	@override String get paywallOnQuota => 'Premium offer when the quota runs out';
 	@override String get trialNudges => 'Premium trial reminders';
+	@override String get notificationActions => 'Tap action on messages';
 }
 
 // Path: adminConfig
@@ -3761,6 +3765,9 @@ extension on TranslationsEn {
 			'notifications.threadGone' => 'This thread was deleted',
 			'notifications.settings' => 'Settings',
 			'notifications.sharedList' => ({required Object name, required Object recipe}) => '${name} shared the grocery list "${recipe}" with you',
+			'notifications.actionPaywall' => 'See Premium',
+			'notifications.actionScreen' => 'Open',
+			'notifications.actionUrl' => 'Open the link',
 			'editor.title' => 'Edit recipe',
 			'editor.recipeTitle' => 'Recipe name',
 			'editor.titleHint' => 'For example: Jerusalem shakshuka',
@@ -4183,11 +4190,11 @@ extension on TranslationsEn {
 			'unit.milliliter' => 'ml',
 			'unit.liter' => 'L',
 			'unit.teaspoon' => 'tsp',
+			_ => null,
+		} ?? switch (path) {
 			'unit.tablespoon' => 'tbsp',
 			'unit.cup' => 'cup',
 			'unit.unit' => 'unit',
-			_ => null,
-		} ?? switch (path) {
 			'unit.pinch' => 'pinch',
 			'unit.unspecified' => '—',
 			'image.add' => 'Add a photo',
@@ -4697,11 +4704,11 @@ extension on TranslationsEn {
 			'adminDashboard.makeAdmin' => 'Make admin',
 			'adminDashboard.removeAdmin' => 'Remove admin',
 			'adminDashboard.adminHint' => 'Full control: console, tickets, every account\'s data, no device limit',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.permissionDone' => 'Permission updated',
 			'adminDashboard.cappedAccounts' => ({required Object count}) => 'Showing the first ${count} accounts only',
 			'adminDashboard.cappedEvents' => ({required Object count}) => 'Showing the first ${count} purchase events only',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.chartActions' => 'What they did with AI',
 			'adminDashboard.whatTheyDid' => 'What they did',
 			'adminDashboard.actions.recipe_text' => 'Recipe from text',
@@ -5138,6 +5145,7 @@ extension on TranslationsEn {
 			'featureName.paywallMoments' => 'Premium offer at good moments',
 			'featureName.paywallOnQuota' => 'Premium offer when the quota runs out',
 			'featureName.trialNudges' => 'Premium trial reminders',
+			'featureName.notificationActions' => 'Tap action on messages',
 			'adminConfig.intro' => 'Every value here is Firebase Remote Config. A change is published to all users at once (default values; console conditions are left as they are).',
 			'adminConfig.loadFailed' => 'Could not load the configuration',
 			'adminConfig.saveFailed' => 'Publishing failed. Check the value and try again',
@@ -5210,12 +5218,12 @@ extension on TranslationsEn {
 			'wakeWord.examples.0' => 'Hey Shefi',
 			'wakeWord.examples.1' => 'Hey Shefi, what should I cook today?',
 			'wakeWord.examples.2' => 'Hey Shefi, add milk to the grocery list',
+			_ => null,
+		} ?? switch (path) {
 			'wakeWord.examples.3' => 'Hey Shefi, set a ten-minute timer',
 			'wakeWord.enable' => 'Listen for "Hey Shefi"',
 			'wakeWord.enableHint' => 'The microphone is open only to catch the wake words. Nothing is recorded or kept.',
 			'wakeWord.closedTitle' => 'When the app is closed',
-			_ => null,
-		} ?? switch (path) {
 			'wakeWord.background' => 'Also when the app is closed',
 			'wakeWord.backgroundHint' => 'Keeps listening in the background with a permanent notification, and the microphone shows as in use. Spotting runs on the phone and uses little battery. Listening pauses while the screen is off, and after a phone restart the app has to be opened once.',
 			'wakeWord.openDirectly' => 'Open straight from the background',

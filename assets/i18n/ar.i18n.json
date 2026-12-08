@@ -650,7 +650,10 @@
     "openThread": "فتح النقاش",
     "threadGone": "تم حذف هذا النقاش",
     "settings": "الإعدادات",
-    "sharedList": "$name شارك/ت معك قائمة التسوق \"$recipe\""
+    "sharedList": "$name شارك/ت معك قائمة التسوق \"$recipe\"",
+    "actionPaywall": "تفاصيل بريميوم",
+    "actionScreen": "فتح",
+    "actionUrl": "فتح الرابط"
   },
   "editor": {
     "title": "تعديل الوصفة",
@@ -2151,7 +2154,8 @@
     "paywallFirstRun": "شاشة بريميوم بعد التسجيل",
     "paywallMoments": "عرض بريميوم في اللحظات المناسبة",
     "paywallOnQuota": "عرض بريميوم عند نفاد الحصة",
-    "trialNudges": "تذكيرات تجربة بريميوم"
+    "trialNudges": "تذكيرات تجربة بريميوم",
+    "notificationActions": "إجراء عند النقر على الرسالة"
   },
   "wakeWord": {
     "title": "هاي شيفي",

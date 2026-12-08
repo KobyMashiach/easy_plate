@@ -7,6 +7,7 @@ import { isOnline, premiumActive, platformLabel } from "../data.js";
 import { call } from "../api.js";
 import { platformControl, platformSuffix, versionControl, versionSuffix } from "./notifications.js";
 import { presetPicker } from "../presets.js";
+import { actionControl } from "../notifyAction.js";
 
 // Rows drawn at once; the rest come on "show more". The filters, the
 // search and the count still run over every account.
@@ -110,18 +111,19 @@ export async function mount({ view, actions, params = [] }) {
   broadcast.addEventListener("click", () => {
     const title = input({ placeholder: "EasyPlate" });
     const text = textarea({ placeholder: "" });
+    const onTap = actionControl();
     const devices = platformControl();
     const version = versionControl();
     const close = modal({
       title: t("users.broadcastTitle"),
-      body: h("div.stack", devices.el, version.el, presetPicker(title, text), field(t("common.title"), withEmoji(title)), field(t("common.body"), withEmoji(text))),
+      body: h("div.stack", devices.el, version.el, presetPicker(title, text), field(t("common.title"), withEmoji(title)), field(t("common.body"), withEmoji(text)), onTap.el),
       actions: [(c) => button(t("common.cancel"), { onclick: c }), (c) => { const b = button(t("common.send"), { kind: "primary" }); b.addEventListener("click", busy(b, async () => {
         if (!text.value.trim()) return;
-        const problem = version.check();
+        const problem = version.check() || onTap.check();
         if (problem) return toast(problem, "error");
         // A push to every account: one more explicit yes, as the notifications page asks.
         if (!(await confirmDialog({ title: t("users.broadcastTitle"), text: t("notif.confirm.all") + platformSuffix(devices.value()) + versionSuffix(version.value()), danger: false }))) return;
-        try { const r = await call("user.notifyAll", { title: title.value.trim(), body: text.value.trim(), platform: devices.value(), ...version.value() }); toast(t("users.broadcastSent", { items: r.items, sent: r.sent, failed: r.failed }), "ok"); c(); } catch (err) { toastError(err); }
+        try { const r = await call("user.notifyAll", { title: title.value.trim(), body: text.value.trim(), platform: devices.value(), ...version.value(), ...onTap.value() }); toast(t("users.broadcastSent", { items: r.items, sent: r.sent, failed: r.failed }), "ok"); c(); } catch (err) { toastError(err); }
       })); return b; }],
     });
     void close;

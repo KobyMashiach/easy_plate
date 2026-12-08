@@ -47,6 +47,8 @@ import 'core/utils/rebuild_everything.dart';
 import 'core/utils/routing/app_router.dart';
 import 'core/monetization/upsell_reminders.dart';
 import 'features/premium/domain/paywall_source.dart';
+import 'features/notifications/domain/notification_action.dart';
+import 'features/notifications/presentation/notification_action_runner.dart';
 import 'core/utils/routing/routing.dart';
 import 'core/widgets/app_dialog.dart';
 import 'core/widgets/update_gate.dart';
@@ -463,6 +465,17 @@ class _EasyPlateAppState extends State<EasyPlateApp>
   /// acted on. The inbox item the push mirrors is marked read on the way,
   /// so the bell does not keep counting something already seen.
   Future<void> _navigateForPush(Map<String, String> data) async {
+    // A console message that says where it leads goes there — the
+    // paywall, a screen or a link — whatever the inbox's own gate says.
+    final action = _pushAction(data);
+    if (action != null) {
+      _markPushRead(
+        _router.routerDelegate.navigatorKey.currentContext,
+        data['notificationId'],
+      );
+      await runNotificationAction(_router, action);
+      return;
+    }
     if (!FeaturesFlags.notifications.isEnabled) return;
     final context = _router.routerDelegate.navigatorKey.currentContext;
     _markPushRead(context, data['notificationId']);
@@ -509,10 +522,21 @@ class _EasyPlateAppState extends State<EasyPlateApp>
   /// the app is open becomes a popup. The server already honours them
   /// before sending, so this catches only the push that was in flight
   /// when a switch went off — and the popup switch itself.
+  /// The action an administrator's push carries, when actions are on.
+  NotificationAction? _pushAction(Map<String, String> data) {
+    if (data['type'] != AppNotificationType.adminMessage.name) return null;
+    if (!notificationActionsEnabled) return null;
+    return NotificationAction.fromMap(data);
+  }
+
   bool _wantsPopup(PushBanner push) {
     if (push.data['type'] == 'session_release') return false;
-    if (MonetizationConfig.notificationsLocked) return false;
-    if (!FeaturesFlags.notifications.isEnabled) return false;
+    // A message with an action is the console speaking to this account
+    // (often a free one, about Premium): only the user's own switches
+    // hold it back, not the plan gate on the inbox.
+    final withAction = _pushAction(push.data) != null;
+    if (!withAction && MonetizationConfig.notificationsLocked) return false;
+    if (!withAction && !FeaturesFlags.notifications.isEnabled) return false;
     final preferences = AuthSessionService().preferencesListenable.value;
     if (preferences == null) return true;
     if (!preferences.foregroundPopupsEnabled) return false;
@@ -533,11 +557,14 @@ class _EasyPlateAppState extends State<EasyPlateApp>
     final isThread =
         push.data['type'] == AppNotificationType.forumReply.name &&
         (push.data['postId'] ?? '').isNotEmpty;
+    final action = _pushAction(push.data);
     final open = await AppDialog.info(
       title: push.title.isEmpty ? null : push.title,
       message: push.body,
       icon: Icons.notifications_active_rounded,
-      confirmLabel: isThread
+      confirmLabel: action != null
+          ? notificationActionLabel(action)
+          : isThread
           ? t.notifications.openThread
           : t.notifications.openInbox,
       cancelLabel: t.common.cancel,

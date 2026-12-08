@@ -875,6 +875,9 @@ class _Translations$notifications$fr extends Translations$notifications$he {
 	@override String get threadGone => 'Cette discussion a été supprimée';
 	@override String get settings => 'Paramètres';
 	@override String sharedList({required Object name, required Object recipe}) => '${name} a partagé la liste de courses « ${recipe} » avec vous';
+	@override String get actionPaywall => 'Voir Premium';
+	@override String get actionScreen => 'Ouvrir';
+	@override String get actionUrl => 'Ouvrir le lien';
 }
 
 // Path: editor
@@ -2242,6 +2245,7 @@ class _Translations$featureName$fr extends Translations$featureName$he {
 	@override String get paywallMoments => 'Offre Premium aux bons moments';
 	@override String get paywallOnQuota => 'Offre Premium quand le quota est épuisé';
 	@override String get trialNudges => 'Rappels d’essai Premium';
+	@override String get notificationActions => 'Action au toucher d’un message';
 }
 
 // Path: wakeWord
@@ -3491,6 +3495,9 @@ extension on TranslationsFr {
 			'notifications.threadGone' => 'Cette discussion a été supprimée',
 			'notifications.settings' => 'Paramètres',
 			'notifications.sharedList' => ({required Object name, required Object recipe}) => '${name} a partagé la liste de courses « ${recipe} » avec vous',
+			'notifications.actionPaywall' => 'Voir Premium',
+			'notifications.actionScreen' => 'Ouvrir',
+			'notifications.actionUrl' => 'Ouvrir le lien',
 			'editor.title' => 'Modifier la recette',
 			'editor.recipeTitle' => 'Nom de la recette',
 			'editor.titleHint' => 'Par exemple : shakshuka de Jérusalem',
@@ -3913,11 +3920,11 @@ extension on TranslationsFr {
 			'unit.milliliter' => 'ml',
 			'unit.liter' => 'L',
 			'unit.teaspoon' => 'c. à c.',
+			_ => null,
+		} ?? switch (path) {
 			'unit.tablespoon' => 'c. à s.',
 			'unit.cup' => 'tasse',
 			'unit.unit' => 'unité',
-			_ => null,
-		} ?? switch (path) {
 			'unit.pinch' => 'pincée',
 			'unit.unspecified' => '—',
 			'image.add' => 'Ajouter une photo',
@@ -4427,11 +4434,11 @@ extension on TranslationsFr {
 			'adminDashboard.actions.recipe_suggest' => 'Suggestions de recettes',
 			'adminDashboard.actions.nutrition' => 'Estimation nutritionnelle',
 			'adminDashboard.actions.receipt_scan' => 'Scan de ticket',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.actions.image_recipe' => 'Image pour une recette',
 			'adminDashboard.actions.image_book_cover' => 'Couverture de livre',
 			'adminDashboard.actions.image_other' => 'Image',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.actions.assistant_chat' => 'Discussion avec Shefi',
 			'adminDashboard.actions.translate' => 'Traduction du contenu',
 			'adminDashboard.actions.whatsapp' => 'Bot WhatsApp',
@@ -4850,6 +4857,7 @@ extension on TranslationsFr {
 			'featureName.paywallMoments' => 'Offre Premium aux bons moments',
 			'featureName.paywallOnQuota' => 'Offre Premium quand le quota est épuisé',
 			'featureName.trialNudges' => 'Rappels d’essai Premium',
+			'featureName.notificationActions' => 'Action au toucher d’un message',
 			'wakeWord.title' => 'Hé Shefi',
 			'wakeWord.hint' => 'Parlez à Shefi à la voix, sans toucher le téléphone',
 			'wakeWord.intro' => 'Dites « Hé Shefi » : Shefi s\'ouvre et écoute. Vous pouvez enchaîner dans la même phrase et Shefi répond aussitôt.',
@@ -4940,12 +4948,12 @@ extension on TranslationsFr {
 			'countries.BR' => 'Brésil',
 			'whatsappBot.title' => 'Connecter WhatsApp',
 			'whatsappBot.hint' => 'Ajoutez des courses à votre liste par un message WhatsApp',
+			_ => null,
+		} ?? switch (path) {
 			'whatsappBot.connected' => 'WhatsApp connecté',
 			'whatsappBot.notConnected' => 'WhatsApp non connecté',
 			'whatsappBot.intro' => 'Écrivez au bot d\'EasyPlate sur WhatsApp ce qu\'il faut acheter — « lait, 2 baguettes et huile d\'olive » — et les articles arrivent sur votre liste.',
 			'whatsappBot.howTitle' => 'Comment connecter',
-			_ => null,
-		} ?? switch (path) {
 			'whatsappBot.step1' => 'Touchez « Obtenir un code » pour recevoir un code à 6 chiffres.',
 			'whatsappBot.step2' => 'Touchez « Envoyer le code sur WhatsApp » — une conversation avec le bot s\'ouvre, message prêt.',
 			'whatsappBot.step3' => 'Envoyez-le. Le numéro d\'envoi est lié à votre compte.',
