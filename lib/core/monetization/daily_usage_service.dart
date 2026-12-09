@@ -42,6 +42,9 @@ class DailyUsageService extends ChangeNotifier {
 
   int get sharedViewsToday => _current.viewedSharedIds.length;
   int get aiExtractionsToday => _current.aiExtractions;
+
+  /// AI extractions this week (Sunday on), for the free weekly ceiling.
+  int get aiExtractionsThisWeek => _current.weekCountFor(TrustedClock().today);
   bool hasViewedShared(String sharedId) =>
       _current.viewedSharedIds.contains(sharedId);
 
@@ -118,7 +121,14 @@ class DailyUsageService extends ChangeNotifier {
 
   Future<void> recordAiExtraction() async {
     await ensureLoaded();
-    await _write(_current.copyWith(aiExtractions: _current.aiExtractions + 1));
+    final today = TrustedClock().today;
+    await _write(
+      _current.copyWith(
+        aiExtractions: _current.aiExtractions + 1,
+        week: DailyUsageModel.weekOf(today),
+        weekAiExtractions: _current.weekCountFor(today) + 1,
+      ),
+    );
   }
 
   /// Drops yesterday's record the first time it is read today. Notifies, so a

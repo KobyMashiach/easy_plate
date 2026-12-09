@@ -32,6 +32,9 @@ abstract class MonetizationConfig {
     rewardedAiExtractions: _remote.remoteInt(
       FirebaseService.quotaAiRewardedKey,
     ),
+    rewardedAiExtractionsWeekly: _remote.remoteInt(
+      FirebaseService.quotaAiRewardedWeeklyKey,
+    ),
     premiumAiExtractions: _remote.remoteInt(FirebaseService.quotaAiPremiumKey),
   );
 

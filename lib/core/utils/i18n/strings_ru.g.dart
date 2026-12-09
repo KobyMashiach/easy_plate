@@ -586,11 +586,24 @@ class _Translations$recipe$ru extends Translations$recipe$he {
 	@override String addedToPlan({required Object day, required Object meal}) => 'Добавлено в меню: ${day} · ${meal}';
 	@override String get recentlyCooked => 'Недавно готовили';
 	@override String get mostCooked => 'Чаще всего готовили';
+	@override String cookedTimes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: 'Готовили ${n} раз',
+		few: 'Готовили ${n} раза',
+		many: 'Готовили ${n} раз',
+		other: 'Готовили ${n} раза',
+	);
+	@override String get allCooked => 'Всё, что вы готовили';
+	@override String get prepShort => 'Подготовка';
+	@override late final _Translations$recipe$viewModes$ru viewModes = _Translations$recipe$viewModes$ru._(_root);
 	@override String get shareWithUsers => 'Поделиться с людьми';
 	@override String get shareToCommunity => 'Поделиться в сообществе';
 	@override String get sharedToCommunity => 'Рецепт опубликован в сообществе';
 	@override String get alreadyInCommunity => 'Этот рецепт уже в сообществе';
 	@override String get cookedHint => 'Прокрутите вверх к недавно приготовленному';
+	@override String get cookedLockedTitle => 'Чаще всего и недавно приготовленное';
+	@override String get cookedLockedBody => 'Рецепты, к которым вы возвращаетесь, в одном месте — функция Premium.';
+	@override String get cookedHintLocked => 'Прокрутите вверх · Premium';
+	@override String get cookedRelease => 'Отпустите, чтобы показать';
 }
 
 // Path: cookMode
@@ -635,6 +648,8 @@ class _Translations$cookMode$ru extends Translations$cookMode$he {
 	@override String get voiceMicDenied => 'Для голосовых команд нужен доступ к микрофону';
 	@override String get voiceUnavailable => 'Распознавание речи недоступно на этом устройстве';
 	@override String get repeat => 'Повтори';
+	@override String get chooseLength => 'Выберите время';
+	@override String minutesShort({required Object n}) => '${n} мин';
 }
 
 // Path: nutrition
@@ -1040,6 +1055,9 @@ class _Translations$ingestion$ru extends Translations$ingestion$he {
 	@override String get tapForInfo => 'Нажмите на категорию, чтобы увидеть пояснение';
 	@override String get sharedAppended => 'Присланный текст добавлен в конец';
 	@override String autoRunIn({required Object seconds}) => 'Начинаем через ${seconds}…';
+	@override String get autoRunTitle => 'Разбираем рецепт, которым вы поделились';
+	@override String get autoRunBody => 'Ссылка будет разобрана автоматически. Отмените, чтобы оставить её в поле.';
+	@override String get autoRunNow => 'Начать сейчас';
 	@override String get recentTitle => 'Недавние';
 	@override String get voiceStart => 'Ввод голосом';
 	@override String get voiceStop => 'Остановить запись';
@@ -1473,6 +1491,8 @@ class _Translations$ads$ru extends Translations$ads$he {
 	@override String unlockRecipeMessage({required Object count}) => 'Посмотрите короткое видео, чтобы открыть этот рецепт (осталось на сегодня: ${count})';
 	@override String aiQuotaLeft({required Object remaining, required Object total}) => 'На сегодня осталось ИИ-извлечений: ${remaining}/${total}';
 	@override String get aiQuotaReached => 'Вы достигли дневного лимита ИИ-извлечений. Завтра снова откроется!';
+	@override String aiQuotaWeekLeft({required Object remaining, required Object total}) => 'на этой неделе: ${remaining}/${total}';
+	@override String aiWeeklyQuotaReached({required Object n}) => 'Вы использовали ${n} ИИ-извлечения этой недели. Они обновятся в воскресенье. В Premium недельного лимита нет.';
 	@override String get aiLockedHint => 'Для извлечения по ссылке нужно посмотреть короткое видео';
 	@override String get unlockAiTitle => 'Извлечь рецепт с помощью ИИ';
 	@override String unlockAiMessage({required Object count}) => 'Посмотрите короткое видео, чтобы извлечь рецепт по ссылке (осталось на сегодня: ${count})';
@@ -1612,6 +1632,7 @@ class _Translations$upsell$ru extends Translations$upsell$he {
 	@override String get colPremium => 'Премиум';
 	@override String get rowAi => 'ИИ-анализ рецептов';
 	@override String perDayWithVideo({required Object n}) => '${n} в день, с видео';
+	@override String perDayAndWeekWithVideo({required Object n, required Object w}) => '${n} в день, до ${w} в неделю, с видео';
 	@override String perDay({required Object n}) => 'До ${n} в день';
 	@override String get none => '—';
 	@override String get rowAds => 'Реклама';
@@ -1833,6 +1854,7 @@ class _Translations$adminDashboard$ru extends Translations$adminDashboard$he {
 	@override String get quotaSharedFree => 'Бесплатных просмотров в день';
 	@override String get quotaSharedRewarded => 'Просмотров за видео в день';
 	@override String get quotaAiRewarded => 'ИИ за видео в день';
+	@override String get quotaAiRewardedWeekly => 'Бесплатный ИИ в неделю';
 	@override String get quotaAiPremium => 'ИИ для премиум в день';
 	@override String get minVersion => 'Минимальная версия';
 	@override String get latestVersion => 'Версия в магазине';
@@ -2252,6 +2274,13 @@ class _Translations$featureName$ru extends Translations$featureName$he {
 	@override String get paywallOnQuota => 'Предложение Премиум при исчерпании лимита';
 	@override String get trialNudges => 'Напоминания о пробном Премиум';
 	@override String get notificationActions => 'Действие по нажатию на сообщение';
+	@override String get bookCookMode => 'Кнопка готовки в книге';
+	@override String get cookTimerRange => 'Выбор длины таймера из диапазона';
+	@override String get cookVoiceReadStep => 'Читать шаг при переходе';
+	@override String get mostCookedList => 'Список самых приготовляемых';
+	@override String get recipeViewModes => 'Варианты отображения рецептов';
+	@override String get recipeReorder => 'Порядок рецептов перетаскиванием';
+	@override String get bookReorder => 'Порядок книг перетаскиванием';
 }
 
 // Path: wakeWord
@@ -2432,6 +2461,34 @@ class _Translations$whatsappBot$ru extends Translations$whatsappBot$he {
 	@override String get botNotReady => 'Бот ещё не настроен. Попробуйте позже.';
 	@override String get cannotOpen => 'Не удалось открыть WhatsApp. Убедитесь, что он установлен.';
 	@override String get retry => 'Повторить';
+}
+
+// Path: recipe.viewModes
+class _Translations$recipe$viewModes$ru extends Translations$recipe$viewModes$he {
+	_Translations$recipe$viewModes$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Вид';
+	@override String get one => 'Крупно';
+	@override String get oneHint => 'Один рецепт в ряд, большое фото';
+	@override String get two => '2 в ряд';
+	@override String get twoHint => 'Две карточки в ряд (по умолчанию)';
+	@override String get four => '4 в ряд';
+	@override String get fourHint => 'Маленькие фото, много рецептов сразу';
+	@override String get list => 'Список';
+	@override String get listHint => 'Миниатюра, название, время и калории';
+	@override String get compact => 'Компактный список';
+	@override String get compactHint => 'Только текст, плотно, для больших коллекций';
+	@override String get magazine => 'Журнал';
+	@override String get magazineHint => 'Большая карточка, затем две, по очереди';
+	@override String get mosaic => 'Мозаика';
+	@override String get mosaicHint => 'Две короткие рядом с одной высокой, по очереди';
+	@override String get reorder => 'Порядок перетаскиванием';
+	@override String get reorderHint => 'Удерживайте рецепт и перетащите его';
+	@override String get reorderReset => 'Вернуть исходный порядок';
+	@override String get reorderDone => 'Готово';
 }
 
 // Path: walkthrough.topics
@@ -3261,11 +3318,37 @@ extension on TranslationsRu {
 			'recipe.addedToPlan' => ({required Object day, required Object meal}) => 'Добавлено в меню: ${day} · ${meal}',
 			'recipe.recentlyCooked' => 'Недавно готовили',
 			'recipe.mostCooked' => 'Чаще всего готовили',
+			'recipe.cookedTimes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Готовили ${n} раз', few: 'Готовили ${n} раза', many: 'Готовили ${n} раз', other: 'Готовили ${n} раза', ), 
+			'recipe.allCooked' => 'Всё, что вы готовили',
+			'recipe.prepShort' => 'Подготовка',
+			'recipe.viewModes.title' => 'Вид',
+			'recipe.viewModes.one' => 'Крупно',
+			'recipe.viewModes.oneHint' => 'Один рецепт в ряд, большое фото',
+			'recipe.viewModes.two' => '2 в ряд',
+			'recipe.viewModes.twoHint' => 'Две карточки в ряд (по умолчанию)',
+			'recipe.viewModes.four' => '4 в ряд',
+			'recipe.viewModes.fourHint' => 'Маленькие фото, много рецептов сразу',
+			'recipe.viewModes.list' => 'Список',
+			'recipe.viewModes.listHint' => 'Миниатюра, название, время и калории',
+			'recipe.viewModes.compact' => 'Компактный список',
+			'recipe.viewModes.compactHint' => 'Только текст, плотно, для больших коллекций',
+			'recipe.viewModes.magazine' => 'Журнал',
+			'recipe.viewModes.magazineHint' => 'Большая карточка, затем две, по очереди',
+			'recipe.viewModes.mosaic' => 'Мозаика',
+			'recipe.viewModes.mosaicHint' => 'Две короткие рядом с одной высокой, по очереди',
+			'recipe.viewModes.reorder' => 'Порядок перетаскиванием',
+			'recipe.viewModes.reorderHint' => 'Удерживайте рецепт и перетащите его',
+			'recipe.viewModes.reorderReset' => 'Вернуть исходный порядок',
+			'recipe.viewModes.reorderDone' => 'Готово',
 			'recipe.shareWithUsers' => 'Поделиться с людьми',
 			'recipe.shareToCommunity' => 'Поделиться в сообществе',
 			'recipe.sharedToCommunity' => 'Рецепт опубликован в сообществе',
 			'recipe.alreadyInCommunity' => 'Этот рецепт уже в сообществе',
 			'recipe.cookedHint' => 'Прокрутите вверх к недавно приготовленному',
+			'recipe.cookedLockedTitle' => 'Чаще всего и недавно приготовленное',
+			'recipe.cookedLockedBody' => 'Рецепты, к которым вы возвращаетесь, в одном месте — функция Premium.',
+			'recipe.cookedHintLocked' => 'Прокрутите вверх · Premium',
+			'recipe.cookedRelease' => 'Отпустите, чтобы показать',
 			'cookMode.title' => 'Режим готовки',
 			'cookMode.start' => 'Начать готовить',
 			'cookMode.stepOf' => ({required Object n, required Object total}) => 'Шаг ${n} из ${total}',
@@ -3301,6 +3384,8 @@ extension on TranslationsRu {
 			'cookMode.voiceMicDenied' => 'Для голосовых команд нужен доступ к микрофону',
 			'cookMode.voiceUnavailable' => 'Распознавание речи недоступно на этом устройстве',
 			'cookMode.repeat' => 'Повтори',
+			'cookMode.chooseLength' => 'Выберите время',
+			'cookMode.minutesShort' => ({required Object n}) => '${n} мин',
 			'nutrition.title' => 'Пищевая ценность',
 			'nutrition.perServing' => 'на порцию',
 			'nutrition.perServingHint' => 'Все значения указаны на одну порцию. Оставьте пустым, чтобы убрать оценку.',
@@ -3384,6 +3469,8 @@ extension on TranslationsRu {
 			'community.topics' => 'Темы',
 			'community.likes' => 'Лайки',
 			'community.anyLikes' => 'Любое',
+			_ => null,
+		} ?? switch (path) {
 			'community.atLeastLikes' => ({required Object count}) => 'от ${count}',
 			'community.totalTime' => 'Общее время',
 			'community.anyTime' => 'Любое время',
@@ -3412,8 +3499,6 @@ extension on TranslationsRu {
 			'community.offensiveText' => 'Нельзя публиковать ругательства и оскорбления. Пожалуйста, перефразируйте.',
 			'sharing.title' => 'Поделиться рецептом',
 			'sharing.contactLabel' => 'Почта или телефон человека',
-			_ => null,
-		} ?? switch (path) {
 			'sharing.contactHint' => 'name@example.com или 05…',
 			'sharing.roleTitle' => 'Права',
 			'sharing.roleViewer' => 'Только просмотр',
@@ -3626,6 +3711,9 @@ extension on TranslationsRu {
 			'ingestion.tapForInfo' => 'Нажмите на категорию, чтобы увидеть пояснение',
 			'ingestion.sharedAppended' => 'Присланный текст добавлен в конец',
 			'ingestion.autoRunIn' => ({required Object seconds}) => 'Начинаем через ${seconds}…',
+			'ingestion.autoRunTitle' => 'Разбираем рецепт, которым вы поделились',
+			'ingestion.autoRunBody' => 'Ссылка будет разобрана автоматически. Отмените, чтобы оставить её в поле.',
+			'ingestion.autoRunNow' => 'Начать сейчас',
 			'ingestion.recentTitle' => 'Недавние',
 			'ingestion.voiceStart' => 'Ввод голосом',
 			'ingestion.voiceStop' => 'Остановить запись',
@@ -3895,6 +3983,8 @@ extension on TranslationsRu {
 			'receipt.sourceReceipt' => 'Из чеков',
 			'receipt.sourceManual' => 'Введены вручную',
 			'receipt.deleteProduct' => 'Удалить товар',
+			_ => null,
+		} ?? switch (path) {
 			'receipt.deleteProductBody' => 'Все сохранённые цены этого товара будут удалены.',
 			'receipt.pickFromPrices' => 'Выбрать из моих цен',
 			'receipt.pickerTitle' => 'Мои товары',
@@ -3926,8 +4016,6 @@ extension on TranslationsRu {
 			'unit.milliliter' => 'мл',
 			'unit.liter' => 'л',
 			'unit.teaspoon' => 'ч. л.',
-			_ => null,
-		} ?? switch (path) {
 			'unit.tablespoon' => 'ст. л.',
 			'unit.cup' => 'стакан',
 			'unit.unit' => 'шт.',
@@ -3983,6 +4071,8 @@ extension on TranslationsRu {
 			'ads.unlockRecipeMessage' => ({required Object count}) => 'Посмотрите короткое видео, чтобы открыть этот рецепт (осталось на сегодня: ${count})',
 			'ads.aiQuotaLeft' => ({required Object remaining, required Object total}) => 'На сегодня осталось ИИ-извлечений: ${remaining}/${total}',
 			'ads.aiQuotaReached' => 'Вы достигли дневного лимита ИИ-извлечений. Завтра снова откроется!',
+			'ads.aiQuotaWeekLeft' => ({required Object remaining, required Object total}) => 'на этой неделе: ${remaining}/${total}',
+			'ads.aiWeeklyQuotaReached' => ({required Object n}) => 'Вы использовали ${n} ИИ-извлечения этой недели. Они обновятся в воскресенье. В Premium недельного лимита нет.',
 			'ads.aiLockedHint' => 'Для извлечения по ссылке нужно посмотреть короткое видео',
 			'ads.unlockAiTitle' => 'Извлечь рецепт с помощью ИИ',
 			'ads.unlockAiMessage' => ({required Object count}) => 'Посмотрите короткое видео, чтобы извлечь рецепт по ссылке (осталось на сегодня: ${count})',
@@ -4087,6 +4177,7 @@ extension on TranslationsRu {
 			'upsell.colPremium' => 'Премиум',
 			'upsell.rowAi' => 'ИИ-анализ рецептов',
 			'upsell.perDayWithVideo' => ({required Object n}) => '${n} в день, с видео',
+			'upsell.perDayAndWeekWithVideo' => ({required Object n, required Object w}) => '${n} в день, до ${w} в неделю, с видео',
 			'upsell.perDay' => ({required Object n}) => 'До ${n} в день',
 			'upsell.none' => '—',
 			'upsell.rowAds' => 'Реклама',
@@ -4339,6 +4430,7 @@ extension on TranslationsRu {
 			'adminDashboard.quotaSharedFree' => 'Бесплатных просмотров в день',
 			'adminDashboard.quotaSharedRewarded' => 'Просмотров за видео в день',
 			'adminDashboard.quotaAiRewarded' => 'ИИ за видео в день',
+			'adminDashboard.quotaAiRewardedWeekly' => 'Бесплатный ИИ в неделю',
 			'adminDashboard.quotaAiPremium' => 'ИИ для премиум в день',
 			'adminDashboard.minVersion' => 'Минимальная версия',
 			'adminDashboard.latestVersion' => 'Версия в магазине',
@@ -4405,6 +4497,8 @@ extension on TranslationsRu {
 			'adminDashboard.pricingSync' => 'Синхронизировать цены из Google',
 			'adminDashboard.pricingSynced' => ({required Object count}) => '${count} моделей обновлено из каталога Google Cloud Billing',
 			'adminDashboard.pricingSyncFailed' => ({required Object reason}) => 'Синхронизация не удалась: ${reason}',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.pricingSourceCatalog' => ({required Object date}) => 'Источник: Google Cloud Billing (реальный прайс) · ${date}',
 			'adminDashboard.pricingSourceManual' => ({required Object date}) => 'Источник: введено вручную · ${date}',
 			'adminDashboard.pricingSourceDefaults' => 'Только оценка — нажмите синхронизацию, чтобы получить реальные цены Google',
@@ -4440,8 +4534,6 @@ extension on TranslationsRu {
 			'adminDashboard.actions.recipe_suggest' => 'Подборка рецептов',
 			'adminDashboard.actions.nutrition' => 'Расчёт пищевой ценности',
 			'adminDashboard.actions.receipt_scan' => 'Скан чека',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.actions.image_recipe' => 'Картинка для рецепта',
 			'adminDashboard.actions.image_book_cover' => 'Обложка для книги',
 			'adminDashboard.actions.image_other' => 'Картинка',
@@ -4864,6 +4956,13 @@ extension on TranslationsRu {
 			'featureName.paywallOnQuota' => 'Предложение Премиум при исчерпании лимита',
 			'featureName.trialNudges' => 'Напоминания о пробном Премиум',
 			'featureName.notificationActions' => 'Действие по нажатию на сообщение',
+			'featureName.bookCookMode' => 'Кнопка готовки в книге',
+			'featureName.cookTimerRange' => 'Выбор длины таймера из диапазона',
+			'featureName.cookVoiceReadStep' => 'Читать шаг при переходе',
+			'featureName.mostCookedList' => 'Список самых приготовляемых',
+			'featureName.recipeViewModes' => 'Варианты отображения рецептов',
+			'featureName.recipeReorder' => 'Порядок рецептов перетаскиванием',
+			'featureName.bookReorder' => 'Порядок книг перетаскиванием',
 			'wakeWord.title' => 'Эй, Шефи',
 			'wakeWord.hint' => 'Начните разговор с Шефи голосом, не касаясь телефона',
 			'wakeWord.intro' => 'Скажите «Эй, Шефи», и Шефи откроется и будет слушать. Можно продолжить той же фразой, и Шефи сразу ответит.',
@@ -4912,6 +5011,8 @@ extension on TranslationsRu {
 			'voiceAssistants.signedOut' => 'Чтобы поговорить с Шефи, сначала войдите в приложение EasyPlate.',
 			'voiceAssistants.empty' => 'Я не услышал просьбу. Попробуйте ещё раз.',
 			'voiceAssistants.premiumOnly' => 'Шефи доступен с Премиум. Обновиться можно в приложении EasyPlate.',
+			_ => null,
+		} ?? switch (path) {
 			'voiceAssistants.unavailable' => 'Шефи сейчас недоступен.',
 			'voiceAssistants.failed' => 'Шефи не смог ответить. Попробуйте чуть позже.',
 			'voiceAssistants.goodbye' => 'С удовольствием! Я здесь, когда понадоблюсь.',
@@ -4954,8 +5055,6 @@ extension on TranslationsRu {
 			'countries.BR' => 'Бразилия',
 			'whatsappBot.title' => 'Подключить WhatsApp',
 			'whatsappBot.hint' => 'Добавляйте покупки в список сообщением в WhatsApp',
-			_ => null,
-		} ?? switch (path) {
 			'whatsappBot.connected' => 'WhatsApp подключён',
 			'whatsappBot.notConnected' => 'WhatsApp не подключён',
 			'whatsappBot.intro' => 'Напишите боту EasyPlate в WhatsApp, что купить — «молоко, 2 батона и оливковое масло» — и покупки появятся в вашем списке.',

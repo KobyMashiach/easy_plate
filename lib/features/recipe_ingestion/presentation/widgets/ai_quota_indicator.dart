@@ -45,12 +45,25 @@ class _AiQuotaIndicatorState extends State<AiQuotaIndicator> {
 
         final limits = MonetizationConfig.limits;
         final premium = MonetizationConfig.isPremium;
+        final usage = DailyUsageService();
         final remaining = DailyQuotaPolicy.remainingAiExtractions(
-          DailyUsageService().aiExtractionsToday,
+          usage.aiExtractionsToday,
+          limits,
+          premium: premium,
+          usedThisWeek: usage.aiExtractionsThisWeek,
+        );
+        final weekLeft = DailyQuotaPolicy.remainingWeeklyAiExtractions(
+          usage.aiExtractionsThisWeek,
           limits,
           premium: premium,
         );
         final blocked = remaining == 0;
+        final byWeek = DailyQuotaPolicy.aiBlockedByWeek(
+          usedToday: usage.aiExtractionsToday,
+          usedThisWeek: usage.aiExtractionsThisWeek,
+          premium: premium,
+          limits: limits,
+        );
         final foreground = blocked
             ? AppColors.onSurfaceVariant
             : AppColors.primary;
@@ -86,13 +99,26 @@ class _AiQuotaIndicatorState extends State<AiQuotaIndicator> {
                     children: [
                       Text(
                         blocked
-                            ? t.ads.aiQuotaReached
-                            : t.ads.aiQuotaLeft(
-                                remaining: remaining,
-                                total: limits.aiExtractionsFor(
-                                  premium: premium,
+                            ? byWeek
+                                  ? t.ads.aiWeeklyQuotaReached(
+                                      n: limits.rewardedAiExtractionsWeekly,
+                                    )
+                                  : t.ads.aiQuotaReached
+                            : [
+                                t.ads.aiQuotaLeft(
+                                  remaining: remaining,
+                                  total: limits.aiExtractionsFor(
+                                    premium: premium,
+                                  ),
                                 ),
-                              ),
+                                // The week's count beside the day's, for
+                                // a free account with a weekly ceiling.
+                                if (weekLeft != null)
+                                  t.ads.aiQuotaWeekLeft(
+                                    remaining: weekLeft,
+                                    total: limits.rewardedAiExtractionsWeekly,
+                                  ),
+                              ].join(' · '),
                         style: AppTextStyles.labelSm.copyWith(
                           color: foreground,
                         ),

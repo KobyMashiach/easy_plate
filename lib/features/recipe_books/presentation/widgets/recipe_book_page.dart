@@ -4,6 +4,7 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/constants/app_text_styles.dart';
+import '../../../../core/features/feature_gate.dart';
 import '../../../../core/utils/duration_label.dart';
 import '../../../../core/utils/i18n/strings.g.dart';
 import '../../../../core/widgets/clay/clay.dart';
@@ -19,10 +20,15 @@ class RecipeBookPage extends StatelessWidget {
   final RecipeEntity recipe;
   final int pageNumber;
 
+  /// Into cook mode for this recipe, straight from the book. Null (the
+  /// demo and tutorial books) draws no button.
+  final VoidCallback? onCook;
+
   const RecipeBookPage({
     super.key,
     required this.recipe,
     required this.pageNumber,
+    this.onCook,
   });
 
   @override
@@ -91,6 +97,23 @@ class RecipeBookPage extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: AppSpacing.md),
+                  // Cooking from the book without a detour through the
+                  // recipe screen. Both gates: the cook mode one draws its
+                  // Premium lock, the book one can hide only this door.
+                  if (onCook != null && recipe.steps.isNotEmpty)
+                    FeatureGate(
+                      feature: FeaturesFlags.cookMode,
+                      child: FeatureGate(
+                        feature: FeaturesFlags.bookCookMode,
+                        gapAfter: AppSpacing.md,
+                        child: ClayButton(
+                          label: t.cookMode.start,
+                          icon: Icons.local_fire_department_rounded,
+                          expanded: true,
+                          onPressed: onCook,
+                        ),
+                      ),
+                    ),
                   BookPageHeading(title: t.recipe.ingredients),
                   const SizedBox(height: AppSpacing.base),
                   for (final (index, ingredient)

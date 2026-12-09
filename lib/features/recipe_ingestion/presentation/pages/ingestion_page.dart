@@ -487,10 +487,11 @@ class _ChannelFormState extends State<_ChannelForm> {
   /// The text as the last change left it, to tell a paste (empty → a whole
   /// link in one change) from typing.
   late String _previousText = _controller.text.trim();
-  Timer? _autoRunTimer;
 
-  /// Seconds left before a pasted link runs; 0 when nothing is counting.
-  int _autoRunLeft = 0;
+  /// Raised to close the countdown popup without running: the text
+  /// changed, a chip was tapped, the voice opened, or the run started.
+  /// Null while no countdown is up.
+  ValueNotifier<bool>? _autoRunCancel;
 
   void _watchForPaste() {
     final text = _controller.text.trim();
@@ -508,33 +509,37 @@ class _ChannelFormState extends State<_ChannelForm> {
       !MonetizationConfig.aiGated ||
       DailyQuotaPolicy.aiExtraction(
             usedToday: DailyUsageService().aiExtractionsToday,
+            usedThisWeek: DailyUsageService().aiExtractionsThisWeek,
             premium: MonetizationConfig.isPremium,
             limits: MonetizationConfig.limits,
           ) ==
           GateVerdict.free;
 
-  void _startAutoRun() {
+  /// A shared or pasted link runs on its own after a short countdown, in a
+  /// popup (Koby, 2026-12-10: three seconds, and big enough to notice —
+  /// it was a small line under the box): "start now" runs at once,
+  /// "cancel" or a tap outside leaves the link in the box.
+  Future<void> _startAutoRun() async {
     if (!FeaturesFlags.ingestPasteAutoRun.isEnabled || !_freeToRun) return;
-    setState(() => _autoRunLeft = 2);
-    _autoRunTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (!mounted) return timer.cancel();
-      if (_autoRunLeft > 1) return setState(() => _autoRunLeft--);
-      timer.cancel();
-      _autoRunTimer = null;
-      setState(() => _autoRunLeft = 0);
-      // By now the category follows the link; one the user set to a search
-      // or a request is theirs, and a link there is not run.
-      if (widget.channel == RecipeIngestionChannel.urlScrape ||
-          widget.channel == RecipeIngestionChannel.socialVideo) {
-        _once(_submit);
-      }
-    });
+    if (_autoRunCancel != null) return;
+    final cancel = _autoRunCancel = ValueNotifier(false);
+    final run = await showDialog<bool>(
+      context: context,
+      builder: (_) => _AutoRunDialog(seconds: 3, cancel: cancel),
+    );
+    if (identical(_autoRunCancel, cancel)) _autoRunCancel = null;
+    if (run != true || !mounted) return;
+    // By now the category follows the link; one the user set to a search
+    // or a request is theirs, and a link there is not run.
+    if (widget.channel == RecipeIngestionChannel.urlScrape ||
+        widget.channel == RecipeIngestionChannel.socialVideo) {
+      _once(_submit);
+    }
   }
 
   void _cancelAutoRun() {
-    _autoRunTimer?.cancel();
-    _autoRunTimer = null;
-    if (_autoRunLeft != 0 && mounted) setState(() => _autoRunLeft = 0);
+    _autoRunCancel?.value = true;
+    _autoRunCancel = null;
   }
 
   // ---- Recent inputs ------------------------------------------------------
@@ -623,7 +628,7 @@ class _ChannelFormState extends State<_ChannelForm> {
     _controller.removeListener(_syncHasInput);
     _controller.removeListener(_detectChannel);
     _controller.removeListener(_watchForPaste);
-    _autoRunTimer?.cancel();
+    _autoRunCancel?.value = true;
     unawaited(_voice?.dispose());
     _controller.dispose();
     super.dispose();
@@ -1000,6 +1005,7 @@ class _ChannelFormState extends State<_ChannelForm> {
     }
     final verdict = DailyQuotaPolicy.aiExtraction(
       usedToday: DailyUsageService().aiExtractionsToday,
+      usedThisWeek: DailyUsageService().aiExtractionsThisWeek,
       premium: MonetizationConfig.isPremium,
       limits: MonetizationConfig.limits,
     );
@@ -1112,17 +1118,6 @@ class _ChannelFormState extends State<_ChannelForm> {
                           : null,
                     ),
                   ),
-                ),
-                AnimatedSize(
-                  duration: AppMotion.quick,
-                  curve: AppMotion.easeOut,
-                  alignment: AlignmentDirectional.topStart,
-                  child: _autoRunLeft > 0
-                      ? _AutoRunBar(
-                          seconds: _autoRunLeft,
-                          onCancel: _cancelAutoRun,
-                        )
-                      : const SizedBox(width: double.infinity),
                 ),
                 if (_recent.isNotEmpty &&
                     !_hasInput &&
@@ -1293,29 +1288,129 @@ class _ChannelExplanation extends StatelessWidget {
   }
 }
 
-/// "Starting in 2…" under a pasted link, with a way to stop it.
-class _AutoRunBar extends StatelessWidget {
+/// The countdown before a shared link runs: a big number in a ring that
+/// fills over [seconds], "start now" and "cancel". Pops true to run, false
+/// (or null, a tap outside) not to; [cancel] raised closes it as false.
+class _AutoRunDialog extends StatefulWidget {
   final int seconds;
-  final VoidCallback onCancel;
+  final ValueNotifier<bool> cancel;
 
-  const _AutoRunBar({required this.seconds, required this.onCancel});
+  const _AutoRunDialog({required this.seconds, required this.cancel});
+
+  @override
+  State<_AutoRunDialog> createState() => _AutoRunDialogState();
+}
+
+class _AutoRunDialogState extends State<_AutoRunDialog>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _clock = AnimationController(
+    vsync: this,
+    duration: Duration(seconds: widget.seconds),
+  );
+  bool _closed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.cancel.addListener(_onCancel);
+    _clock.addStatusListener((status) {
+      if (status == AnimationStatus.completed) _close(true);
+    });
+    _clock.forward();
+  }
+
+  void _onCancel() {
+    if (widget.cancel.value) _close(false);
+  }
+
+  void _close(bool run) {
+    if (_closed || !mounted) return;
+    _closed = true;
+    _clock.stop();
+    Navigator.of(context).pop(run);
+  }
+
+  @override
+  void dispose() {
+    widget.cancel.removeListener(_onCancel);
+    _clock.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.sm),
-      child: Row(
-        children: [
-          Icon(Icons.bolt_rounded, size: 18, color: AppColors.primary),
-          const SizedBox(width: AppSpacing.xs),
-          Expanded(
-            child: Text(
-              t.ingestion.autoRunIn(seconds: seconds),
-              style: AppTextStyles.labelMd.copyWith(color: AppColors.primary),
+    return Dialog(
+      backgroundColor: AppColors.surfaceContainerLowest,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              t.ingestion.autoRunTitle,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.headlineMd,
             ),
-          ),
-          TextButton(onPressed: onCancel, child: Text(t.common.cancel)),
-        ],
+            const SizedBox(height: AppSpacing.lg),
+            AnimatedBuilder(
+              animation: _clock,
+              builder: (context, _) {
+                final left = (widget.seconds * (1 - _clock.value)).ceil().clamp(
+                  1,
+                  widget.seconds,
+                );
+                return SizedBox(
+                  width: 112,
+                  height: 112,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      CircularProgressIndicator(
+                        value: _clock.value,
+                        strokeWidth: 8,
+                        strokeCap: StrokeCap.round,
+                        color: AppColors.primary,
+                        backgroundColor: AppColors.primaryFixed,
+                      ),
+                      Center(
+                        child: Text(
+                          '$left',
+                          style: AppTextStyles.displayLg.copyWith(
+                            color: AppColors.primary,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Text(
+              t.ingestion.autoRunBody,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.bodyMd.copyWith(
+                color: AppColors.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            ClayButton(
+              label: t.ingestion.autoRunNow,
+              icon: Icons.bolt_rounded,
+              expanded: true,
+              onPressed: () => _close(true),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            TextButton(
+              onPressed: () => _close(false),
+              child: Text(t.common.cancel),
+            ),
+          ],
+        ),
       ),
     );
   }

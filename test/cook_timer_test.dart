@@ -44,4 +44,22 @@ void main() {
       expect(restored.remaining, 360);
     });
   });
+
+  test('a range timer takes a pick only before it starts', () {
+    final timer = CookTimer.forRange((min: 600, max: 780));
+    expect(timer.hasRange, isTrue);
+    expect(timer.total, 600);
+    expect(timer.choose(720), isTrue);
+    expect(timer.total, 720);
+    expect(timer.remaining, 720);
+    expect(timer.choose(9999), isTrue);
+    expect(timer.total, 780, reason: 'clamped to the range');
+    timer.start();
+    expect(timer.choose(600), isFalse);
+    timer.reset();
+    expect(timer.remaining, 780, reason: 'a reset keeps the pick');
+    expect(timer.choose(600), isTrue);
+    final copy = CookTimer.fromJson(timer.toJson());
+    expect((copy.total, copy.rangeMin, copy.rangeMax), (600, 600, 780));
+  });
 }

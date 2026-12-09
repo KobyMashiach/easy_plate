@@ -58,8 +58,66 @@ void main() {
         'z': CookRecord('z', count: 7, lastAt: DateTime(2025, 1, 1)),
       };
       final recipes = [recipe('once'), recipe('x'), recipe('y'), recipe('z')];
-      expect(mostCooked(history, recipes).map((r) => r.id), ['z', 'y', 'x']);
+      expect(mostCooked(history, recipes).map((e) => e.$1.id), [
+        'z',
+        'y',
+        'x',
+      ]);
       expect(mostCooked(const {}, recipes), isEmpty);
+    });
+
+    test('most cooked shows at least three, or all there is', () {
+      final history = {
+        'old': CookRecord('old', count: 1, lastAt: DateTime(2026, 1, 1)),
+        'new': CookRecord('new', count: 1, lastAt: DateTime(2026, 3, 1)),
+        'mid': CookRecord('mid', count: 1, lastAt: DateTime(2026, 2, 1)),
+        'fav': CookRecord('fav', count: 4, lastAt: DateTime(2025, 1, 1)),
+      };
+      final recipes = [for (final id in history.keys) recipe(id)];
+      expect(mostCooked(history, recipes).map((e) => e.$1.id), [
+        'fav',
+        'new',
+        'mid',
+      ]);
+      final two = {'a': history['old']!, 'b': history['new']!};
+      expect(
+        mostCooked(
+          {
+            for (final e in two.entries) e.value.recipeId: e.value,
+          },
+          recipes,
+        ).length,
+        2,
+      );
+      expect(cookRanking(history, recipes).map((e) => e.$2.count), [
+        4,
+        1,
+        1,
+        1,
+      ]);
+    });
+  });
+
+  group('dragged order', () {
+    final a = recipe('a'), b = recipe('b'), c = recipe('c'), d = recipe('d');
+
+    test('follows the order; new recipes first; gone ids skipped', () {
+      expect(
+        inCustomOrder([a, b, c, d], ['c', 'gone', 'a', 'b']).map((r) => r.id),
+        [
+          'd',
+          'c',
+          'a',
+          'b',
+        ],
+      );
+      expect(inCustomOrder([a, b], const []), [a, b]);
+    });
+
+    test('dragging part of the list keeps the rest in place', () {
+      // Shown: all four; the saved tab held only b and d, now swapped.
+      expect(orderWithMoved([a, b, c, d], [d, b]), ['a', 'd', 'c', 'b']);
+      expect(orderWithMoved([a, b, c], [c, a, b]), ['c', 'a', 'b']);
     });
   });
 

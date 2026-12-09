@@ -25,6 +25,38 @@ void main() {
     });
   });
 
+  // The range a step was written with: what the timer lets the cook pick.
+  const ranges = <String, (int, int)?>{
+    'יוצקים לשקעים ואופים כ-10–13 דקות, עד להזהבה קלה.': (600, 780),
+    'Simmer 4-5 minutes, then stir.': (240, 300),
+    'Bake 20 to 25 minutes.': (1200, 1500),
+    'אופים 1-2 שעות': (3600, 7200),
+    'Laisser mijoter 20 minutes.': (1200, 1200),
+    'מבשלים חצי שעה על אש נמוכה': (1800, 1800),
+    'Yotzkim ad 2/3 govah.': null,
+  };
+  ranges.forEach((text, expected) {
+    test('range of "$text"', () {
+      final range = parseStepDurationRange(text);
+      expect(range == null ? null : (range.min, range.max), expected);
+    });
+  });
+
+  test('length options', () {
+    expect(timerLengthOptions(600, 780), [600, 660, 720, 780]);
+    expect(timerLengthOptions(600, 600), [600]);
+    expect(timerLengthOptions(600, 630), [600, 630]);
+    // Every minute the step wrote, up to a quarter of an hour apart.
+    expect(timerLengthOptions(600, 1200), [
+      for (var m = 10; m <= 20; m++) m * 60,
+    ]);
+    // An hour to two: 5-minute steps, both ends.
+    final wide = timerLengthOptions(3600, 7200);
+    expect(wide.first, 3600);
+    expect(wide.last, 7200);
+    expect(wide[1] - wide[0], 300);
+  });
+
   test('clock format', () {
     expect(formatClock(240), '04:00');
     expect(formatClock(5400), '1:30:00');

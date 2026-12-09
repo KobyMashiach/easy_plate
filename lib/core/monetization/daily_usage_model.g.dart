@@ -22,19 +22,25 @@ class DailyUsageModelAdapter extends TypeAdapter<DailyUsageModel> {
           ? []
           : (fields[1] as List).cast<String>(),
       aiExtractions: fields[2] == null ? 0 : (fields[2] as num).toInt(),
+      week: fields[3] == null ? '' : fields[3] as String,
+      weekAiExtractions: fields[4] == null ? 0 : (fields[4] as num).toInt(),
     );
   }
 
   @override
   void write(BinaryWriter writer, DailyUsageModel obj) {
     writer
-      ..writeByte(3)
+      ..writeByte(5)
       ..writeByte(0)
       ..write(obj.day)
       ..writeByte(1)
       ..write(obj.viewedSharedIds)
       ..writeByte(2)
-      ..write(obj.aiExtractions);
+      ..write(obj.aiExtractions)
+      ..writeByte(3)
+      ..write(obj.week)
+      ..writeByte(4)
+      ..write(obj.weekAiExtractions);
   }
 
   @override
@@ -61,6 +67,8 @@ _DailyUsageModel _$DailyUsageModelFromJson(Map<String, dynamic> json) =>
               .toList() ??
           const [],
       aiExtractions: (json['aiExtractions'] as num?)?.toInt() ?? 0,
+      week: json['week'] as String? ?? '',
+      weekAiExtractions: (json['weekAiExtractions'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$DailyUsageModelToJson(_DailyUsageModel instance) =>
@@ -68,4 +76,6 @@ Map<String, dynamic> _$DailyUsageModelToJson(_DailyUsageModel instance) =>
       'day': instance.day,
       'viewedSharedIds': instance.viewedSharedIds,
       'aiExtractions': instance.aiExtractions,
+      'week': instance.week,
+      'weekAiExtractions': instance.weekAiExtractions,
     };

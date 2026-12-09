@@ -586,12 +586,23 @@ class _Translations$recipe$en extends Translations$recipe$he {
 	@override String get noPlanToAdd => 'No meal plan to add it to yet. Create one in the plan tab';
 	@override String addedToPlan({required Object day, required Object meal}) => 'Added to the plan: ${day} · ${meal}';
 	@override String get recentlyCooked => 'Recently cooked';
-	@override String get mostCooked => 'Most cooked';
+	@override String get mostCooked => 'Your most cooked';
+	@override String cookedTimes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Cooked once',
+		other: 'Cooked ${n} times',
+	);
+	@override String get allCooked => 'Everything you cooked';
+	@override String get prepShort => 'Prep';
+	@override late final _Translations$recipe$viewModes$en viewModes = _Translations$recipe$viewModes$en._(_root);
 	@override String get shareWithUsers => 'Share with people';
 	@override String get shareToCommunity => 'Share to the community';
 	@override String get sharedToCommunity => 'Recipe shared to the community';
 	@override String get alreadyInCommunity => 'This recipe is already in the community';
 	@override String get cookedHint => 'Scroll up for what you cooked lately';
+	@override String get cookedLockedTitle => 'Your most cooked and recently cooked';
+	@override String get cookedLockedBody => 'The recipes you come back to, in one place — a Premium feature.';
+	@override String get cookedHintLocked => 'Scroll up for your cooking · Premium';
+	@override String get cookedRelease => 'Let go to show';
 }
 
 // Path: cookMode
@@ -636,6 +647,8 @@ class _Translations$cookMode$en extends Translations$cookMode$he {
 	@override String get voiceMicDenied => 'Voice commands need microphone access';
 	@override String get voiceUnavailable => 'Speech recognition isn\'t available on this device';
 	@override String get repeat => 'Again';
+	@override String get chooseLength => 'Pick the time';
+	@override String minutesShort({required Object n}) => '${n} min';
 }
 
 // Path: nutrition
@@ -1037,6 +1050,9 @@ class _Translations$ingestion$en extends Translations$ingestion$he {
 	@override String get tapForInfo => 'Tap a category to see what it does';
 	@override String get sharedAppended => 'The shared text was added at the end';
 	@override String autoRunIn({required Object seconds}) => 'Starting in ${seconds}…';
+	@override String get autoRunTitle => 'Reading the recipe you shared';
+	@override String get autoRunBody => 'The link will be analysed automatically. Cancel to keep it in the box.';
+	@override String get autoRunNow => 'Start now';
 	@override String get recentTitle => 'Recent';
 	@override String get voiceStart => 'Type by voice';
 	@override String get voiceStop => 'Stop recording';
@@ -1470,6 +1486,8 @@ class _Translations$ads$en extends Translations$ads$he {
 	@override String unlockRecipeMessage({required Object count}) => 'Watch a short video to unlock this recipe (${count} left today)';
 	@override String aiQuotaLeft({required Object remaining, required Object total}) => '${remaining}/${total} AI extractions left today';
 	@override String get aiQuotaReached => 'You\'ve reached today\'s limit of AI extractions. It reopens tomorrow!';
+	@override String aiQuotaWeekLeft({required Object remaining, required Object total}) => 'this week: ${remaining}/${total}';
+	@override String aiWeeklyQuotaReached({required Object n}) => 'You\'ve used this week\'s ${n} AI extractions. They renew on Sunday. Premium has no weekly limit.';
 	@override String get aiLockedHint => 'Extracting from a link requires watching a short video';
 	@override String get unlockAiTitle => 'Extract a recipe with AI';
 	@override String unlockAiMessage({required Object count}) => 'Watch a short video to extract the recipe from the link (${count} left today)';
@@ -1607,6 +1625,7 @@ class _Translations$upsell$en extends Translations$upsell$he {
 	@override String get colPremium => 'Premium';
 	@override String get rowAi => 'AI recipe analyses';
 	@override String perDayWithVideo({required Object n}) => '${n} a day, with a video';
+	@override String perDayAndWeekWithVideo({required Object n, required Object w}) => '${n} a day, up to ${w} a week, with a video';
 	@override String perDay({required Object n}) => 'Up to ${n} a day';
 	@override String get none => '—';
 	@override String get rowAds => 'Ads';
@@ -1828,6 +1847,7 @@ class _Translations$adminDashboard$en extends Translations$adminDashboard$he {
 	@override String get quotaSharedFree => 'Free views per day';
 	@override String get quotaSharedRewarded => 'Video views per day';
 	@override String get quotaAiRewarded => 'Video AI per day';
+	@override String get quotaAiRewardedWeekly => 'Free AI per week';
 	@override String get quotaAiPremium => 'Premium AI per day';
 	@override String get minVersion => 'Minimum version';
 	@override String get latestVersion => 'Store version';
@@ -2265,6 +2285,13 @@ class _Translations$featureName$en extends Translations$featureName$he {
 	@override String get paywallOnQuota => 'Premium offer when the quota runs out';
 	@override String get trialNudges => 'Premium trial reminders';
 	@override String get notificationActions => 'Tap action on messages';
+	@override String get bookCookMode => 'Cook button in books';
+	@override String get cookTimerRange => 'Pick timer length from a range';
+	@override String get cookVoiceReadStep => 'Read the step aloud on each move';
+	@override String get mostCookedList => 'Most-cooked list';
+	@override String get recipeViewModes => 'Recipe view options';
+	@override String get recipeReorder => 'Drag to reorder recipes';
+	@override String get bookReorder => 'Drag to reorder books';
 }
 
 // Path: adminConfig
@@ -2537,6 +2564,34 @@ class _Translations$whatsappBot$en extends Translations$whatsappBot$he {
 	@override String get botNotReady => 'The bot isn\'t set up yet. Please try again later.';
 	@override String get cannotOpen => 'Couldn\'t open WhatsApp. Make sure it\'s installed.';
 	@override String get retry => 'Try again';
+}
+
+// Path: recipe.viewModes
+class _Translations$recipe$viewModes$en extends Translations$recipe$viewModes$he {
+	_Translations$recipe$viewModes$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'View';
+	@override String get one => 'Large';
+	@override String get oneHint => 'One recipe per row, big photo';
+	@override String get two => '2 per row';
+	@override String get twoHint => 'Two cards per row (default)';
+	@override String get four => '4 per row';
+	@override String get fourHint => 'Small photos, many recipes at a glance';
+	@override String get list => 'List';
+	@override String get listHint => 'Thumbnail, name, time and calories';
+	@override String get compact => 'Compact list';
+	@override String get compactHint => 'Text only, dense, for big collections';
+	@override String get magazine => 'Magazine';
+	@override String get magazineHint => 'One large card, then two, alternating';
+	@override String get mosaic => 'Mosaic';
+	@override String get mosaicHint => 'Two short beside one tall, switching sides each row';
+	@override String get reorder => 'Reorder by dragging';
+	@override String get reorderHint => 'Hold a recipe and drag it to a new place';
+	@override String get reorderReset => 'Back to the original order';
+	@override String get reorderDone => 'Done';
 }
 
 // Path: walkthrough.topics
@@ -2858,6 +2913,7 @@ class _Translations$adminConfig$labels$en extends Translations$adminConfig$label
 	@override String get quota_shared_free => 'Free shared recipes per day';
 	@override String get quota_shared_rewarded => 'Shared recipes after a video';
 	@override String get quota_ai_rewarded => 'AI imports after a video per day';
+	@override String get quota_ai_rewarded_weekly => 'Free AI imports per week';
 	@override String get share_free_recipes_weekly => 'Recipe shares per week';
 	@override String get share_free_books_total => 'Shared books at once';
 	@override String get share_free_plans_total => 'Shared plans at once';
@@ -3524,12 +3580,38 @@ extension on TranslationsEn {
 			'recipe.noPlanToAdd' => 'No meal plan to add it to yet. Create one in the plan tab',
 			'recipe.addedToPlan' => ({required Object day, required Object meal}) => 'Added to the plan: ${day} · ${meal}',
 			'recipe.recentlyCooked' => 'Recently cooked',
-			'recipe.mostCooked' => 'Most cooked',
+			'recipe.mostCooked' => 'Your most cooked',
+			'recipe.cookedTimes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Cooked once', other: 'Cooked ${n} times', ), 
+			'recipe.allCooked' => 'Everything you cooked',
+			'recipe.prepShort' => 'Prep',
+			'recipe.viewModes.title' => 'View',
+			'recipe.viewModes.one' => 'Large',
+			'recipe.viewModes.oneHint' => 'One recipe per row, big photo',
+			'recipe.viewModes.two' => '2 per row',
+			'recipe.viewModes.twoHint' => 'Two cards per row (default)',
+			'recipe.viewModes.four' => '4 per row',
+			'recipe.viewModes.fourHint' => 'Small photos, many recipes at a glance',
+			'recipe.viewModes.list' => 'List',
+			'recipe.viewModes.listHint' => 'Thumbnail, name, time and calories',
+			'recipe.viewModes.compact' => 'Compact list',
+			'recipe.viewModes.compactHint' => 'Text only, dense, for big collections',
+			'recipe.viewModes.magazine' => 'Magazine',
+			'recipe.viewModes.magazineHint' => 'One large card, then two, alternating',
+			'recipe.viewModes.mosaic' => 'Mosaic',
+			'recipe.viewModes.mosaicHint' => 'Two short beside one tall, switching sides each row',
+			'recipe.viewModes.reorder' => 'Reorder by dragging',
+			'recipe.viewModes.reorderHint' => 'Hold a recipe and drag it to a new place',
+			'recipe.viewModes.reorderReset' => 'Back to the original order',
+			'recipe.viewModes.reorderDone' => 'Done',
 			'recipe.shareWithUsers' => 'Share with people',
 			'recipe.shareToCommunity' => 'Share to the community',
 			'recipe.sharedToCommunity' => 'Recipe shared to the community',
 			'recipe.alreadyInCommunity' => 'This recipe is already in the community',
 			'recipe.cookedHint' => 'Scroll up for what you cooked lately',
+			'recipe.cookedLockedTitle' => 'Your most cooked and recently cooked',
+			'recipe.cookedLockedBody' => 'The recipes you come back to, in one place — a Premium feature.',
+			'recipe.cookedHintLocked' => 'Scroll up for your cooking · Premium',
+			'recipe.cookedRelease' => 'Let go to show',
 			'cookMode.title' => 'Cook mode',
 			'cookMode.start' => 'Start cooking',
 			'cookMode.stepOf' => ({required Object n, required Object total}) => 'Step ${n} of ${total}',
@@ -3565,6 +3647,8 @@ extension on TranslationsEn {
 			'cookMode.voiceMicDenied' => 'Voice commands need microphone access',
 			'cookMode.voiceUnavailable' => 'Speech recognition isn\'t available on this device',
 			'cookMode.repeat' => 'Again',
+			'cookMode.chooseLength' => 'Pick the time',
+			'cookMode.minutesShort' => ({required Object n}) => '${n} min',
 			'nutrition.title' => 'Nutrition',
 			'nutrition.perServing' => 'per serving',
 			'nutrition.perServingHint' => 'All values are for one serving. Leave blank to drop the estimate.',
@@ -3648,6 +3732,8 @@ extension on TranslationsEn {
 			'community.topics' => 'Topics',
 			'community.likes' => 'Likes',
 			'community.anyLikes' => 'Any',
+			_ => null,
+		} ?? switch (path) {
 			'community.atLeastLikes' => ({required Object count}) => '${count}+',
 			'community.totalTime' => 'Total time',
 			'community.anyTime' => 'Any time',
@@ -3676,8 +3762,6 @@ extension on TranslationsEn {
 			'community.offensiveText' => 'Swear words and offensive language can\'t be posted. Please rephrase.',
 			'sharing.title' => 'Share recipe',
 			'sharing.contactLabel' => 'Email or phone of the person',
-			_ => null,
-		} ?? switch (path) {
 			'sharing.contactHint' => 'name@example.com or 05…',
 			'sharing.roleTitle' => 'Permission',
 			'sharing.roleViewer' => 'View only',
@@ -3890,6 +3974,9 @@ extension on TranslationsEn {
 			'ingestion.tapForInfo' => 'Tap a category to see what it does',
 			'ingestion.sharedAppended' => 'The shared text was added at the end',
 			'ingestion.autoRunIn' => ({required Object seconds}) => 'Starting in ${seconds}…',
+			'ingestion.autoRunTitle' => 'Reading the recipe you shared',
+			'ingestion.autoRunBody' => 'The link will be analysed automatically. Cancel to keep it in the box.',
+			'ingestion.autoRunNow' => 'Start now',
 			'ingestion.recentTitle' => 'Recent',
 			'ingestion.voiceStart' => 'Type by voice',
 			'ingestion.voiceStop' => 'Stop recording',
@@ -4159,6 +4246,8 @@ extension on TranslationsEn {
 			'receipt.sourceReceipt' => 'From receipts',
 			'receipt.sourceManual' => 'Entered by hand',
 			'receipt.deleteProduct' => 'Delete product',
+			_ => null,
+		} ?? switch (path) {
 			'receipt.deleteProductBody' => 'Every price saved for this product will be deleted.',
 			'receipt.pickFromPrices' => 'Pick from my prices',
 			'receipt.pickerTitle' => 'My products',
@@ -4190,8 +4279,6 @@ extension on TranslationsEn {
 			'unit.milliliter' => 'ml',
 			'unit.liter' => 'L',
 			'unit.teaspoon' => 'tsp',
-			_ => null,
-		} ?? switch (path) {
 			'unit.tablespoon' => 'tbsp',
 			'unit.cup' => 'cup',
 			'unit.unit' => 'unit',
@@ -4247,6 +4334,8 @@ extension on TranslationsEn {
 			'ads.unlockRecipeMessage' => ({required Object count}) => 'Watch a short video to unlock this recipe (${count} left today)',
 			'ads.aiQuotaLeft' => ({required Object remaining, required Object total}) => '${remaining}/${total} AI extractions left today',
 			'ads.aiQuotaReached' => 'You\'ve reached today\'s limit of AI extractions. It reopens tomorrow!',
+			'ads.aiQuotaWeekLeft' => ({required Object remaining, required Object total}) => 'this week: ${remaining}/${total}',
+			'ads.aiWeeklyQuotaReached' => ({required Object n}) => 'You\'ve used this week\'s ${n} AI extractions. They renew on Sunday. Premium has no weekly limit.',
 			'ads.aiLockedHint' => 'Extracting from a link requires watching a short video',
 			'ads.unlockAiTitle' => 'Extract a recipe with AI',
 			'ads.unlockAiMessage' => ({required Object count}) => 'Watch a short video to extract the recipe from the link (${count} left today)',
@@ -4351,6 +4440,7 @@ extension on TranslationsEn {
 			'upsell.colPremium' => 'Premium',
 			'upsell.rowAi' => 'AI recipe analyses',
 			'upsell.perDayWithVideo' => ({required Object n}) => '${n} a day, with a video',
+			'upsell.perDayAndWeekWithVideo' => ({required Object n, required Object w}) => '${n} a day, up to ${w} a week, with a video',
 			'upsell.perDay' => ({required Object n}) => 'Up to ${n} a day',
 			'upsell.none' => '—',
 			'upsell.rowAds' => 'Ads',
@@ -4603,6 +4693,7 @@ extension on TranslationsEn {
 			'adminDashboard.quotaSharedFree' => 'Free views per day',
 			'adminDashboard.quotaSharedRewarded' => 'Video views per day',
 			'adminDashboard.quotaAiRewarded' => 'Video AI per day',
+			'adminDashboard.quotaAiRewardedWeekly' => 'Free AI per week',
 			'adminDashboard.quotaAiPremium' => 'Premium AI per day',
 			'adminDashboard.minVersion' => 'Minimum version',
 			'adminDashboard.latestVersion' => 'Store version',
@@ -4669,6 +4760,8 @@ extension on TranslationsEn {
 			'adminDashboard.pricingSync' => 'Sync prices from Google',
 			'adminDashboard.pricingSynced' => ({required Object count}) => '${count} models updated from the Google Cloud Billing catalog',
 			'adminDashboard.pricingSyncFailed' => ({required Object reason}) => 'Sync failed: ${reason}',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.pricingSourceCatalog' => ({required Object date}) => 'Source: Google Cloud Billing (real list prices) · ${date}',
 			'adminDashboard.pricingSourceManual' => ({required Object date}) => 'Source: entered by hand · ${date}',
 			'adminDashboard.pricingSourceDefaults' => 'Estimate only — tap sync to pull the real prices from Google',
@@ -4704,8 +4797,6 @@ extension on TranslationsEn {
 			'adminDashboard.makeAdmin' => 'Make admin',
 			'adminDashboard.removeAdmin' => 'Remove admin',
 			'adminDashboard.adminHint' => 'Full control: console, tickets, every account\'s data, no device limit',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.permissionDone' => 'Permission updated',
 			'adminDashboard.cappedAccounts' => ({required Object count}) => 'Showing the first ${count} accounts only',
 			'adminDashboard.cappedEvents' => ({required Object count}) => 'Showing the first ${count} purchase events only',
@@ -5146,6 +5237,13 @@ extension on TranslationsEn {
 			'featureName.paywallOnQuota' => 'Premium offer when the quota runs out',
 			'featureName.trialNudges' => 'Premium trial reminders',
 			'featureName.notificationActions' => 'Tap action on messages',
+			'featureName.bookCookMode' => 'Cook button in books',
+			'featureName.cookTimerRange' => 'Pick timer length from a range',
+			'featureName.cookVoiceReadStep' => 'Read the step aloud on each move',
+			'featureName.mostCookedList' => 'Most-cooked list',
+			'featureName.recipeViewModes' => 'Recipe view options',
+			'featureName.recipeReorder' => 'Drag to reorder recipes',
+			'featureName.bookReorder' => 'Drag to reorder books',
 			'adminConfig.intro' => 'Every value here is Firebase Remote Config. A change is published to all users at once (default values; console conditions are left as they are).',
 			'adminConfig.loadFailed' => 'Could not load the configuration',
 			'adminConfig.saveFailed' => 'Publishing failed. Check the value and try again',
@@ -5176,11 +5274,14 @@ extension on TranslationsEn {
 			'adminConfig.flag.premium' => 'Premium',
 			'adminConfig.flag.maintenance' => 'Maintenance',
 			'adminConfig.labels.ads_enabled' => 'Ads enabled',
+			_ => null,
+		} ?? switch (path) {
 			'adminConfig.labels.ads_fail_open' => 'Open when no video',
 			'adminConfig.labels.ads_feed_interval' => 'Ad interval in feeds',
 			'adminConfig.labels.quota_shared_free' => 'Free shared recipes per day',
 			'adminConfig.labels.quota_shared_rewarded' => 'Shared recipes after a video',
 			'adminConfig.labels.quota_ai_rewarded' => 'AI imports after a video per day',
+			'adminConfig.labels.quota_ai_rewarded_weekly' => 'Free AI imports per week',
 			'adminConfig.labels.share_free_recipes_weekly' => 'Recipe shares per week',
 			'adminConfig.labels.share_free_books_total' => 'Shared books at once',
 			'adminConfig.labels.share_free_plans_total' => 'Shared plans at once',
@@ -5218,8 +5319,6 @@ extension on TranslationsEn {
 			'wakeWord.examples.0' => 'Hey Shefi',
 			'wakeWord.examples.1' => 'Hey Shefi, what should I cook today?',
 			'wakeWord.examples.2' => 'Hey Shefi, add milk to the grocery list',
-			_ => null,
-		} ?? switch (path) {
 			'wakeWord.examples.3' => 'Hey Shefi, set a ten-minute timer',
 			'wakeWord.enable' => 'Listen for "Hey Shefi"',
 			'wakeWord.enableHint' => 'The microphone is open only to catch the wake words. Nothing is recorded or kept.',

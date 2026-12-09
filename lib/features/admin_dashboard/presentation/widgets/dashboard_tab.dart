@@ -813,6 +813,10 @@ class _ConfigRows extends StatelessWidget {
           value: '${limits.rewardedAiExtractions}',
         ),
         StatRow(
+          label: s.quotaAiRewardedWeekly,
+          value: '${limits.rewardedAiExtractionsWeekly}',
+        ),
+        StatRow(
           label: s.quotaAiPremium,
           value: '${limits.premiumAiExtractions}',
         ),

@@ -126,9 +126,15 @@ class AssistantVoice {
 
   /// Opens the microphone. [onText] gets every partial transcript as the
   /// user speaks and the final one when they stop, with [isFinal] true.
+  ///
+  /// [onAlternates], when given, also gets every transcript the recognizer
+  /// weighed for the same audio, its best guess first: a one-word command
+  /// it heard as another word is often its second guess.
   Future<bool> listen(
-    void Function(String text, {required bool isFinal}) onText,
-  ) async {
+    void Function(String text, {required bool isFinal}) onText, {
+    void Function(List<String> transcripts, {required bool isFinal})?
+    onAlternates,
+  }) async {
     if (!await prepare()) return false;
     await _tts.stop();
     speaking.value = false;
@@ -147,6 +153,12 @@ class AssistantVoice {
         ),
         onResult: (result) {
           onText(result.recognizedWords, isFinal: result.finalResult);
+          onAlternates?.call([
+            result.recognizedWords,
+            for (final alt in result.alternates)
+              if (alt.recognizedWords != result.recognizedWords)
+                alt.recognizedWords,
+          ], isFinal: result.finalResult);
           if (result.finalResult) listening.value = false;
         },
       );

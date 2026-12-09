@@ -88,6 +88,7 @@ abstract class QuotaGates {
     final premium = MonetizationConfig.isPremium;
     final verdict = DailyQuotaPolicy.aiExtraction(
       usedToday: usage.aiExtractionsToday,
+      usedThisWeek: usage.aiExtractionsThisWeek,
       premium: premium,
       limits: limits,
     );
@@ -98,13 +99,27 @@ abstract class QuotaGates {
         _unspentFor = uid;
         return true;
       case GateVerdict.blocked:
-        _notify(context, t.ads.aiQuotaReached);
+        final byWeek = DailyQuotaPolicy.aiBlockedByWeek(
+          usedToday: usage.aiExtractionsToday,
+          usedThisWeek: usage.aiExtractionsThisWeek,
+          premium: premium,
+          limits: limits,
+        );
+        _notify(
+          context,
+          byWeek
+              ? t.ads.aiWeeklyQuotaReached(
+                  n: limits.rewardedAiExtractionsWeekly,
+                )
+              : t.ads.aiQuotaReached,
+        );
         return false;
       case GateVerdict.rewarded:
         final remaining = DailyQuotaPolicy.remainingAiExtractions(
           usage.aiExtractionsToday,
           limits,
           premium: premium,
+          usedThisWeek: usage.aiExtractionsThisWeek,
         );
         final unlocked = await showRewardGateSheet(
           context,

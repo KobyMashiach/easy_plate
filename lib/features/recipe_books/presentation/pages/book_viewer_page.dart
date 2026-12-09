@@ -9,6 +9,7 @@ import '../../../../core/widgets/clay/clay.dart';
 import '../../../../core/widgets/image_source_sheet.dart';
 import '../../../../core/widgets/ai_cover_prompt_sheet.dart';
 import '../../../my_recipes/presentation/widgets/recipe_picker_sheet.dart';
+import '../../../my_recipes/presentation/cook_mode_entry.dart';
 import '../bloc/book_viewer_bloc.dart';
 import '../../../../core/features/features_flags.dart';
 import '../widgets/open_book_shell.dart';
@@ -98,6 +99,7 @@ class _BookViewerBody extends StatelessWidget {
                   (entry) => RecipeBookPage(
                     recipe: entry.value,
                     pageNumber: entry.key + 2,
+                    onCook: () => openCookMode(context, entry.value),
                   ),
                 ),
               ],

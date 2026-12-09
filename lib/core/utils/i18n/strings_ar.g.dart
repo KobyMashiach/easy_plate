@@ -585,12 +585,27 @@ class _Translations$recipe$ar extends Translations$recipe$he {
 	@override String get noPlanToAdd => 'لا توجد قائمة وجبات بعد. أنشئ واحدة في تبويب القائمة';
 	@override String addedToPlan({required Object day, required Object meal}) => 'أُضيفت إلى القائمة: ${day} · ${meal}';
 	@override String get recentlyCooked => 'طبختها مؤخرًا';
-	@override String get mostCooked => 'الأكثر طبخًا';
+	@override String get mostCooked => 'الأكثر طهيًا لديكم';
+	@override String cookedTimes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'لم يُطهَ بعد',
+		one: 'طُهي مرة واحدة',
+		two: 'طُهي مرتين',
+		few: 'طُهي ${n} مرات',
+		many: 'طُهي ${n} مرة',
+		other: 'طُهي ${n} مرة',
+	);
+	@override String get allCooked => 'كل ما طهيتموه';
+	@override String get prepShort => 'التحضير';
+	@override late final _Translations$recipe$viewModes$ar viewModes = _Translations$recipe$viewModes$ar._(_root);
 	@override String get shareWithUsers => 'مشاركة مع أشخاص';
 	@override String get shareToCommunity => 'مشاركة في المجتمع';
 	@override String get sharedToCommunity => 'تمت مشاركة الوصفة في المجتمع';
 	@override String get alreadyInCommunity => 'هذه الوصفة موجودة في المجتمع بالفعل';
 	@override String get cookedHint => 'مرّر للأعلى لرؤية ما طبخته مؤخرًا';
+	@override String get cookedLockedTitle => 'الأكثر طهيًا والمطبوخ مؤخرًا';
+	@override String get cookedLockedBody => 'الوصفات التي تعودون إليها في مكان واحد — ميزة بريميوم.';
+	@override String get cookedHintLocked => 'مرّر للأعلى لطبخاتك · بريميوم';
+	@override String get cookedRelease => 'اترك للإظهار';
 }
 
 // Path: cookMode
@@ -635,6 +650,8 @@ class _Translations$cookMode$ar extends Translations$cookMode$he {
 	@override String get voiceMicDenied => 'الأوامر الصوتية تحتاج إلى إذن الميكروفون';
 	@override String get voiceUnavailable => 'التعرف على الكلام غير متاح على هذا الجهاز';
 	@override String get repeat => 'مرة أخرى';
+	@override String get chooseLength => 'اختاروا المدة';
+	@override String minutesShort({required Object n}) => '${n} د';
 }
 
 // Path: nutrition
@@ -1044,6 +1061,9 @@ class _Translations$ingestion$ar extends Translations$ingestion$he {
 	@override String get tapForInfo => 'اضغط على فئة لرؤية شرحها';
 	@override String get sharedAppended => 'أُضيف النص المُشارَك في النهاية';
 	@override String autoRunIn({required Object seconds}) => 'يبدأ خلال ${seconds}…';
+	@override String get autoRunTitle => 'نحلّل الوصفة التي شاركتموها';
+	@override String get autoRunBody => 'سيُحلَّل الرابط تلقائيًا. يمكنكم الإلغاء وإبقاؤه في الحقل.';
+	@override String get autoRunNow => 'ابدأ الآن';
 	@override String get recentTitle => 'الأخيرة';
 	@override String get voiceStart => 'الكتابة بالصوت';
 	@override String get voiceStop => 'إيقاف التسجيل';
@@ -1485,6 +1505,8 @@ class _Translations$ads$ar extends Translations$ads$he {
 	@override String unlockRecipeMessage({required Object count}) => 'شاهد فيديو قصيرًا لفتح هذه الوصفة (تبقّى ${count} لليوم)';
 	@override String aiQuotaLeft({required Object remaining, required Object total}) => 'تبقّى لك ${remaining}/${total} استخراجات بالذكاء الاصطناعي لليوم';
 	@override String get aiQuotaReached => 'وصلت إلى الحد اليومي لاستخراجات الذكاء الاصطناعي. سيُفتح غدًا!';
+	@override String aiQuotaWeekLeft({required Object remaining, required Object total}) => 'هذا الأسبوع: ${remaining}/${total}';
+	@override String aiWeeklyQuotaReached({required Object n}) => 'استخدمت استخراجات الذكاء الاصطناعي الـ ${n} لهذا الأسبوع. تتجدد يوم الأحد. لا حد أسبوعي في بريميوم.';
 	@override String get aiLockedHint => 'الاستخراج من رابط يتطلب مشاهدة فيديو قصير';
 	@override String get unlockAiTitle => 'استخراج وصفة بالذكاء الاصطناعي';
 	@override String unlockAiMessage({required Object count}) => 'شاهد فيديو قصيرًا لاستخراج الوصفة من الرابط (تبقّى ${count} لليوم)';
@@ -1622,6 +1644,7 @@ class _Translations$upsell$ar extends Translations$upsell$he {
 	@override String get colPremium => 'بريميوم';
 	@override String get rowAi => 'تحليل الوصفات بالذكاء الاصطناعي';
 	@override String perDayWithVideo({required Object n}) => '${n} يوميًا، مع فيديو';
+	@override String perDayAndWeekWithVideo({required Object n, required Object w}) => '${n} يوميًا، حتى ${w} أسبوعيًا، مع فيديو';
 	@override String perDay({required Object n}) => 'حتى ${n} يوميًا';
 	@override String get none => '—';
 	@override String get rowAds => 'الإعلانات';
@@ -1843,6 +1866,7 @@ class _Translations$adminDashboard$ar extends Translations$adminDashboard$he {
 	@override String get quotaSharedFree => 'مشاهدات مجانية يوميًا';
 	@override String get quotaSharedRewarded => 'مشاهدات بالفيديو يوميًا';
 	@override String get quotaAiRewarded => 'ذكاء اصطناعي بالفيديو يوميًا';
+	@override String get quotaAiRewardedWeekly => 'AI أسبوعيًا للمجاني';
 	@override String get quotaAiPremium => 'ذكاء اصطناعي للمميز يوميًا';
 	@override String get minVersion => 'الحد الأدنى للإصدار';
 	@override String get latestVersion => 'الإصدار في المتجر';
@@ -2266,6 +2290,13 @@ class _Translations$featureName$ar extends Translations$featureName$he {
 	@override String get paywallOnQuota => 'عرض بريميوم عند نفاد الحصة';
 	@override String get trialNudges => 'تذكيرات تجربة بريميوم';
 	@override String get notificationActions => 'إجراء عند النقر على الرسالة';
+	@override String get bookCookMode => 'زر الطهي في الكتاب';
+	@override String get cookTimerRange => 'اختيار مدة المؤقت من نطاق';
+	@override String get cookVoiceReadStep => 'قراءة الخطوة عند الانتقال';
+	@override String get mostCookedList => 'قائمة الأكثر طهيًا';
+	@override String get recipeViewModes => 'خيارات عرض الوصفات';
+	@override String get recipeReorder => 'ترتيب الوصفات بالسحب';
+	@override String get bookReorder => 'ترتيب الكتب بالسحب';
 }
 
 // Path: wakeWord
@@ -2446,6 +2477,34 @@ class _Translations$whatsappBot$ar extends Translations$whatsappBot$he {
 	@override String get botNotReady => 'البوت غير جاهز بعد. حاول لاحقًا.';
 	@override String get cannotOpen => 'تعذّر فتح واتساب. تأكد من أنه مثبت.';
 	@override String get retry => 'إعادة المحاولة';
+}
+
+// Path: recipe.viewModes
+class _Translations$recipe$viewModes$ar extends Translations$recipe$viewModes$he {
+	_Translations$recipe$viewModes$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'العرض';
+	@override String get one => 'كبير';
+	@override String get oneHint => 'وصفة واحدة في الصف، صورة كبيرة';
+	@override String get two => '2 في الصف';
+	@override String get twoHint => 'بطاقتان في الصف (افتراضي)';
+	@override String get four => '4 في الصف';
+	@override String get fourHint => 'صور صغيرة، وصفات كثيرة بنظرة واحدة';
+	@override String get list => 'قائمة';
+	@override String get listHint => 'صورة مصغرة، الاسم، الوقت والسعرات';
+	@override String get compact => 'قائمة مختصرة';
+	@override String get compactHint => 'نص فقط، مكثف، للمجموعات الكبيرة';
+	@override String get magazine => 'مجلة';
+	@override String get magazineHint => 'بطاقة كبيرة ثم اثنتان، بالتناوب';
+	@override String get mosaic => 'فسيفساء';
+	@override String get mosaicHint => 'اثنتان قصيرتان بجانب واحدة طويلة، تتبدّل كل صف';
+	@override String get reorder => 'الترتيب بالسحب';
+	@override String get reorderHint => 'اضغطوا على وصفة واسحبوها إلى مكان جديد';
+	@override String get reorderReset => 'العودة إلى الترتيب الأصلي';
+	@override String get reorderDone => 'تم';
 }
 
 // Path: walkthrough.topics
@@ -3274,12 +3333,38 @@ extension on TranslationsAr {
 			'recipe.noPlanToAdd' => 'لا توجد قائمة وجبات بعد. أنشئ واحدة في تبويب القائمة',
 			'recipe.addedToPlan' => ({required Object day, required Object meal}) => 'أُضيفت إلى القائمة: ${day} · ${meal}',
 			'recipe.recentlyCooked' => 'طبختها مؤخرًا',
-			'recipe.mostCooked' => 'الأكثر طبخًا',
+			'recipe.mostCooked' => 'الأكثر طهيًا لديكم',
+			'recipe.cookedTimes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لم يُطهَ بعد', one: 'طُهي مرة واحدة', two: 'طُهي مرتين', few: 'طُهي ${n} مرات', many: 'طُهي ${n} مرة', other: 'طُهي ${n} مرة', ), 
+			'recipe.allCooked' => 'كل ما طهيتموه',
+			'recipe.prepShort' => 'التحضير',
+			'recipe.viewModes.title' => 'العرض',
+			'recipe.viewModes.one' => 'كبير',
+			'recipe.viewModes.oneHint' => 'وصفة واحدة في الصف، صورة كبيرة',
+			'recipe.viewModes.two' => '2 في الصف',
+			'recipe.viewModes.twoHint' => 'بطاقتان في الصف (افتراضي)',
+			'recipe.viewModes.four' => '4 في الصف',
+			'recipe.viewModes.fourHint' => 'صور صغيرة، وصفات كثيرة بنظرة واحدة',
+			'recipe.viewModes.list' => 'قائمة',
+			'recipe.viewModes.listHint' => 'صورة مصغرة، الاسم، الوقت والسعرات',
+			'recipe.viewModes.compact' => 'قائمة مختصرة',
+			'recipe.viewModes.compactHint' => 'نص فقط، مكثف، للمجموعات الكبيرة',
+			'recipe.viewModes.magazine' => 'مجلة',
+			'recipe.viewModes.magazineHint' => 'بطاقة كبيرة ثم اثنتان، بالتناوب',
+			'recipe.viewModes.mosaic' => 'فسيفساء',
+			'recipe.viewModes.mosaicHint' => 'اثنتان قصيرتان بجانب واحدة طويلة، تتبدّل كل صف',
+			'recipe.viewModes.reorder' => 'الترتيب بالسحب',
+			'recipe.viewModes.reorderHint' => 'اضغطوا على وصفة واسحبوها إلى مكان جديد',
+			'recipe.viewModes.reorderReset' => 'العودة إلى الترتيب الأصلي',
+			'recipe.viewModes.reorderDone' => 'تم',
 			'recipe.shareWithUsers' => 'مشاركة مع أشخاص',
 			'recipe.shareToCommunity' => 'مشاركة في المجتمع',
 			'recipe.sharedToCommunity' => 'تمت مشاركة الوصفة في المجتمع',
 			'recipe.alreadyInCommunity' => 'هذه الوصفة موجودة في المجتمع بالفعل',
 			'recipe.cookedHint' => 'مرّر للأعلى لرؤية ما طبخته مؤخرًا',
+			'recipe.cookedLockedTitle' => 'الأكثر طهيًا والمطبوخ مؤخرًا',
+			'recipe.cookedLockedBody' => 'الوصفات التي تعودون إليها في مكان واحد — ميزة بريميوم.',
+			'recipe.cookedHintLocked' => 'مرّر للأعلى لطبخاتك · بريميوم',
+			'recipe.cookedRelease' => 'اترك للإظهار',
 			'cookMode.title' => 'وضع الطبخ',
 			'cookMode.start' => 'ابدأ الطبخ',
 			'cookMode.stepOf' => ({required Object n, required Object total}) => 'الخطوة ${n} من ${total}',
@@ -3315,6 +3400,8 @@ extension on TranslationsAr {
 			'cookMode.voiceMicDenied' => 'الأوامر الصوتية تحتاج إلى إذن الميكروفون',
 			'cookMode.voiceUnavailable' => 'التعرف على الكلام غير متاح على هذا الجهاز',
 			'cookMode.repeat' => 'مرة أخرى',
+			'cookMode.chooseLength' => 'اختاروا المدة',
+			'cookMode.minutesShort' => ({required Object n}) => '${n} د',
 			'nutrition.title' => 'القيم الغذائية',
 			'nutrition.perServing' => 'للحصة',
 			'nutrition.perServingHint' => 'جميع القيم لحصة واحدة. اتركه فارغًا لإزالة التقدير.',
@@ -3398,6 +3485,8 @@ extension on TranslationsAr {
 			'community.topics' => 'المواضيع',
 			'community.likes' => 'الإعجابات',
 			'community.anyLikes' => 'الكل',
+			_ => null,
+		} ?? switch (path) {
 			'community.atLeastLikes' => ({required Object count}) => '${count} فأكثر',
 			'community.totalTime' => 'الوقت الإجمالي',
 			'community.anyTime' => 'أي وقت',
@@ -3426,8 +3515,6 @@ extension on TranslationsAr {
 			'community.offensiveText' => 'لا يمكن نشر الشتائم أو الكلمات المسيئة. يرجى إعادة الصياغة.',
 			'sharing.title' => 'مشاركة الوصفة',
 			'sharing.contactLabel' => 'بريد أو هاتف الشريك',
-			_ => null,
-		} ?? switch (path) {
 			'sharing.contactHint' => 'name@example.com أو 05…',
 			'sharing.roleTitle' => 'الصلاحية',
 			'sharing.roleViewer' => 'عرض فقط',
@@ -3640,6 +3727,9 @@ extension on TranslationsAr {
 			'ingestion.tapForInfo' => 'اضغط على فئة لرؤية شرحها',
 			'ingestion.sharedAppended' => 'أُضيف النص المُشارَك في النهاية',
 			'ingestion.autoRunIn' => ({required Object seconds}) => 'يبدأ خلال ${seconds}…',
+			'ingestion.autoRunTitle' => 'نحلّل الوصفة التي شاركتموها',
+			'ingestion.autoRunBody' => 'سيُحلَّل الرابط تلقائيًا. يمكنكم الإلغاء وإبقاؤه في الحقل.',
+			'ingestion.autoRunNow' => 'ابدأ الآن',
 			'ingestion.recentTitle' => 'الأخيرة',
 			'ingestion.voiceStart' => 'الكتابة بالصوت',
 			'ingestion.voiceStop' => 'إيقاف التسجيل',
@@ -3909,6 +3999,8 @@ extension on TranslationsAr {
 			'receipt.sourceReceipt' => 'من الإيصالات',
 			'receipt.sourceManual' => 'أُدخلت يدويًا',
 			'receipt.deleteProduct' => 'حذف المنتج',
+			_ => null,
+		} ?? switch (path) {
 			'receipt.deleteProductBody' => 'ستُحذف كل الأسعار المحفوظة لهذا المنتج.',
 			'receipt.pickFromPrices' => 'اختيار من أسعاري',
 			'receipt.pickerTitle' => 'منتجاتي',
@@ -3940,8 +4032,6 @@ extension on TranslationsAr {
 			'unit.milliliter' => 'مل',
 			'unit.liter' => 'لتر',
 			'unit.teaspoon' => 'ملعقة صغيرة',
-			_ => null,
-		} ?? switch (path) {
 			'unit.tablespoon' => 'ملعقة كبيرة',
 			'unit.cup' => 'كوب',
 			'unit.unit' => 'وحدة',
@@ -3997,6 +4087,8 @@ extension on TranslationsAr {
 			'ads.unlockRecipeMessage' => ({required Object count}) => 'شاهد فيديو قصيرًا لفتح هذه الوصفة (تبقّى ${count} لليوم)',
 			'ads.aiQuotaLeft' => ({required Object remaining, required Object total}) => 'تبقّى لك ${remaining}/${total} استخراجات بالذكاء الاصطناعي لليوم',
 			'ads.aiQuotaReached' => 'وصلت إلى الحد اليومي لاستخراجات الذكاء الاصطناعي. سيُفتح غدًا!',
+			'ads.aiQuotaWeekLeft' => ({required Object remaining, required Object total}) => 'هذا الأسبوع: ${remaining}/${total}',
+			'ads.aiWeeklyQuotaReached' => ({required Object n}) => 'استخدمت استخراجات الذكاء الاصطناعي الـ ${n} لهذا الأسبوع. تتجدد يوم الأحد. لا حد أسبوعي في بريميوم.',
 			'ads.aiLockedHint' => 'الاستخراج من رابط يتطلب مشاهدة فيديو قصير',
 			'ads.unlockAiTitle' => 'استخراج وصفة بالذكاء الاصطناعي',
 			'ads.unlockAiMessage' => ({required Object count}) => 'شاهد فيديو قصيرًا لاستخراج الوصفة من الرابط (تبقّى ${count} لليوم)',
@@ -4101,6 +4193,7 @@ extension on TranslationsAr {
 			'upsell.colPremium' => 'بريميوم',
 			'upsell.rowAi' => 'تحليل الوصفات بالذكاء الاصطناعي',
 			'upsell.perDayWithVideo' => ({required Object n}) => '${n} يوميًا، مع فيديو',
+			'upsell.perDayAndWeekWithVideo' => ({required Object n, required Object w}) => '${n} يوميًا، حتى ${w} أسبوعيًا، مع فيديو',
 			'upsell.perDay' => ({required Object n}) => 'حتى ${n} يوميًا',
 			'upsell.none' => '—',
 			'upsell.rowAds' => 'الإعلانات',
@@ -4353,6 +4446,7 @@ extension on TranslationsAr {
 			'adminDashboard.quotaSharedFree' => 'مشاهدات مجانية يوميًا',
 			'adminDashboard.quotaSharedRewarded' => 'مشاهدات بالفيديو يوميًا',
 			'adminDashboard.quotaAiRewarded' => 'ذكاء اصطناعي بالفيديو يوميًا',
+			'adminDashboard.quotaAiRewardedWeekly' => 'AI أسبوعيًا للمجاني',
 			'adminDashboard.quotaAiPremium' => 'ذكاء اصطناعي للمميز يوميًا',
 			'adminDashboard.minVersion' => 'الحد الأدنى للإصدار',
 			'adminDashboard.latestVersion' => 'الإصدار في المتجر',
@@ -4419,6 +4513,8 @@ extension on TranslationsAr {
 			'adminDashboard.pricingSync' => 'مزامنة الأسعار من Google',
 			'adminDashboard.pricingSynced' => ({required Object count}) => 'تم تحديث ${count} نماذج من كتالوج Google Cloud Billing',
 			'adminDashboard.pricingSyncFailed' => ({required Object reason}) => 'فشلت المزامنة: ${reason}',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.pricingSourceCatalog' => ({required Object date}) => 'المصدر: Google Cloud Billing (أسعار حقيقية) · ${date}',
 			'adminDashboard.pricingSourceManual' => ({required Object date}) => 'المصدر: أُدخل يدويًا · ${date}',
 			'adminDashboard.pricingSourceDefaults' => 'تقدير فقط — اضغط مزامنة لجلب الأسعار الحقيقية من Google',
@@ -4454,8 +4550,6 @@ extension on TranslationsAr {
 			'adminDashboard.actions.recipe_suggest' => 'اقتراحات وصفات',
 			'adminDashboard.actions.nutrition' => 'تقدير القيم الغذائية',
 			'adminDashboard.actions.receipt_scan' => 'مسح فاتورة',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.actions.image_recipe' => 'صورة لوصفة',
 			'adminDashboard.actions.image_book_cover' => 'غلاف لكتاب',
 			'adminDashboard.actions.image_other' => 'صورة',
@@ -4878,6 +4972,13 @@ extension on TranslationsAr {
 			'featureName.paywallOnQuota' => 'عرض بريميوم عند نفاد الحصة',
 			'featureName.trialNudges' => 'تذكيرات تجربة بريميوم',
 			'featureName.notificationActions' => 'إجراء عند النقر على الرسالة',
+			'featureName.bookCookMode' => 'زر الطهي في الكتاب',
+			'featureName.cookTimerRange' => 'اختيار مدة المؤقت من نطاق',
+			'featureName.cookVoiceReadStep' => 'قراءة الخطوة عند الانتقال',
+			'featureName.mostCookedList' => 'قائمة الأكثر طهيًا',
+			'featureName.recipeViewModes' => 'خيارات عرض الوصفات',
+			'featureName.recipeReorder' => 'ترتيب الوصفات بالسحب',
+			'featureName.bookReorder' => 'ترتيب الكتب بالسحب',
 			'wakeWord.title' => 'هاي شيفي',
 			'wakeWord.hint' => 'ابدأ الحديث مع شيفي بصوتك دون لمس الهاتف',
 			'wakeWord.intro' => 'قل "هاي شيفي" فيفتح شيفي ويستمع. يمكنك متابعة الجملة نفسها وسيجيب شيفي فورًا.',
@@ -4926,6 +5027,8 @@ extension on TranslationsAr {
 			'voiceAssistants.signedOut' => 'للتحدث مع شيفي، سجّل الدخول إلى تطبيق EasyPlate أولًا.',
 			'voiceAssistants.empty' => 'لم أسمع طلبًا. حاول مرة أخرى.',
 			'voiceAssistants.premiumOnly' => 'شيفي متاح مع بريميوم. يمكنك الترقية في تطبيق EasyPlate.',
+			_ => null,
+		} ?? switch (path) {
 			'voiceAssistants.unavailable' => 'شيفي غير متاح حاليًا.',
 			'voiceAssistants.failed' => 'لم يتمكن شيفي من الإجابة الآن. حاول بعد قليل.',
 			'voiceAssistants.goodbye' => 'بكل سرور! أنا هنا متى احتجتني.',
@@ -4968,8 +5071,6 @@ extension on TranslationsAr {
 			'countries.BR' => 'البرازيل',
 			'whatsappBot.title' => 'الربط مع واتساب',
 			'whatsappBot.hint' => 'أضف مشتريات إلى قائمتك برسالة واتساب',
-			_ => null,
-		} ?? switch (path) {
 			'whatsappBot.connected' => 'واتساب مربوط',
 			'whatsappBot.notConnected' => 'واتساب غير مربوط',
 			'whatsappBot.intro' => 'اكتب لبوت EasyPlate على واتساب ما تريد شراءه — "حليب، رغيفا خبز وزيت زيتون" — فتُضاف المشتريات إلى قائمتك.',

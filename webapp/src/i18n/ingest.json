@@ -116,7 +116,11 @@
     "ingest.discardConfirm": "לוותר על המתכון הזה? השינויים לא יישמרו.",
     "ingest.soon": "בקרוב",
     "ingest.premium": "פרימיום",
-    "ingest.review.edit": "עריכה"
+    "ingest.review.edit": "עריכה",
+    "ingest.quotaWeekLeft": "השבוע: {remaining}/{total}",
+    "ingest.quotaWeekReached": "הגעת למכסה השבועית של {n} חילוצי AI. היא מתחדשת ביום ראשון.",
+    "ingest.limitWeekTitle": "הגעת למכסה השבועית",
+    "ingest.limitWeekFree": "בחשבון החינמי יש {n} חילוץ AI ביום ועד {w} בשבוע. המכסה מתחדשת ביום ראשון, ובפרימיום אין מכסה שבועית."
   },
   "en": {
     "ingest.title": "Add a recipe",
@@ -235,7 +239,11 @@
     "ingest.discardConfirm": "Discard this recipe? Your changes will not be saved.",
     "ingest.soon": "Soon",
     "ingest.premium": "Premium",
-    "ingest.review.edit": "Edit"
+    "ingest.review.edit": "Edit",
+    "ingest.quotaWeekLeft": "this week: {remaining}/{total}",
+    "ingest.quotaWeekReached": "You've used this week's {n} AI extractions. They renew on Sunday.",
+    "ingest.limitWeekTitle": "This week's limit is reached",
+    "ingest.limitWeekFree": "A free account has {n} AI extraction a day and up to {w} a week. It renews on Sunday; Premium has no weekly limit."
   },
   "ar": {
     "ingest.title": "إضافة وصفة",
@@ -354,7 +362,11 @@
     "ingest.discardConfirm": "التخلّي عن هذه الوصفة؟ لن تُحفظ التغييرات.",
     "ingest.soon": "قريبًا",
     "ingest.premium": "بريميوم",
-    "ingest.review.edit": "تعديل"
+    "ingest.review.edit": "تعديل",
+    "ingest.quotaWeekLeft": "هذا الأسبوع: {remaining}/{total}",
+    "ingest.quotaWeekReached": "استخدمت استخراجات الذكاء الاصطناعي الـ {n} لهذا الأسبوع. تتجدد يوم الأحد.",
+    "ingest.limitWeekTitle": "وصلت إلى حد الأسبوع",
+    "ingest.limitWeekFree": "للحساب المجاني {n} استخراج يوميًا وحتى {w} أسبوعيًا. تتجدد يوم الأحد، ولا حد أسبوعي في بريميوم."
   },
   "fr": {
     "ingest.title": "Ajouter une recette",
@@ -473,7 +485,11 @@
     "ingest.discardConfirm": "Abandonner cette recette ? Vos modifications ne seront pas enregistrées.",
     "ingest.soon": "Bientôt",
     "ingest.premium": "Premium",
-    "ingest.review.edit": "Modifier"
+    "ingest.review.edit": "Modifier",
+    "ingest.quotaWeekLeft": "cette semaine : {remaining}/{total}",
+    "ingest.quotaWeekReached": "Vous avez utilisé les {n} extractions IA de la semaine. Elles se renouvellent dimanche.",
+    "ingest.limitWeekTitle": "Limite de la semaine atteinte",
+    "ingest.limitWeekFree": "Un compte gratuit a {n} extraction IA par jour et jusqu’à {w} par semaine. Renouvellement dimanche ; Premium n’a pas de limite hebdomadaire."
   },
   "ru": {
     "ingest.title": "Добавить рецепт",
@@ -592,6 +608,10 @@
     "ingest.discardConfirm": "Отказаться от этого рецепта? Изменения не сохранятся.",
     "ingest.soon": "Скоро",
     "ingest.premium": "Premium",
-    "ingest.review.edit": "Изменить"
+    "ingest.review.edit": "Изменить",
+    "ingest.quotaWeekLeft": "на этой неделе: {remaining}/{total}",
+    "ingest.quotaWeekReached": "Вы использовали {n} ИИ-извлечения этой недели. Они обновятся в воскресенье.",
+    "ingest.limitWeekTitle": "Недельный лимит исчерпан",
+    "ingest.limitWeekFree": "В бесплатном аккаунте {n} ИИ-извлечение в день и до {w} в неделю. Обновление в воскресенье; в Premium недельного лимита нет."
   }
 }

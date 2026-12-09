@@ -33,6 +33,10 @@ class RecipeCard extends StatelessWidget {
   /// place of [onShare] on the long press when given.
   final VoidCallback? onLongPress;
 
+  /// The photo's height; the card grows by the same amount. The large
+  /// one-per-row view gives it more room than the two-per-row grid.
+  final double imageHeight;
+
   const RecipeCard({
     super.key,
     required this.recipe,
@@ -40,10 +44,15 @@ class RecipeCard extends StatelessWidget {
     this.onShare,
     this.onRemove,
     this.onLongPress,
+    this.imageHeight = _imageHeight,
   });
 
   static const height = 248.0;
   static const _imageHeight = 136.0;
+
+  /// The card's height for a photo of [imageHeight].
+  static double heightFor(double imageHeight) =>
+      height - _imageHeight + imageHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +61,7 @@ class RecipeCard extends StatelessWidget {
     final calories = recipe.nutrition?.calories;
 
     return SizedBox(
-      height: height,
+      height: heightFor(imageHeight),
       child: ClayCard(
         radius: AppRadius.md,
         padding: const EdgeInsets.all(AppSpacing.base),
@@ -62,7 +71,7 @@ class RecipeCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
-              height: _imageHeight,
+              height: imageHeight,
               child: Stack(
                 children: [
                   Positioned.fill(

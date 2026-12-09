@@ -190,9 +190,14 @@ class _PaywallPageState extends State<PaywallPage> with WidgetsBindingObserver {
       if (MonetizationConfig.aiGated)
         PaywallCompareRow(
           label: t.upsell.rowAi,
-          free: limits.rewardedAiExtractions > 0
-              ? t.upsell.perDayWithVideo(n: limits.rewardedAiExtractions)
-              : t.upsell.none,
+          free: limits.rewardedAiExtractions <= 0
+              ? t.upsell.none
+              : limits.rewardedAiExtractionsWeekly > 0
+              ? t.upsell.perDayAndWeekWithVideo(
+                  n: limits.rewardedAiExtractions,
+                  w: limits.rewardedAiExtractionsWeekly,
+                )
+              : t.upsell.perDayWithVideo(n: limits.rewardedAiExtractions),
           premium: t.upsell.perDay(n: limits.premiumAiExtractions),
         ),
       if (ads)

@@ -16,11 +16,17 @@ class QuotaLimits {
   /// unlimited either — every one of them is a paid model call.
   final int premiumAiExtractions;
 
+  /// A free account's AI link extractions per week (Sunday to Saturday),
+  /// a ceiling over the daily one: one a day, three a week (Koby,
+  /// 2026-12-10). Zero or less: no weekly ceiling. Premium has none.
+  final int rewardedAiExtractionsWeekly;
+
   const QuotaLimits({
     required this.freeSharedViews,
     required this.rewardedSharedViews,
     required this.rewardedAiExtractions,
     required this.premiumAiExtractions,
+    this.rewardedAiExtractionsWeekly = 0,
   });
 
   static const defaults = QuotaLimits(
@@ -28,11 +34,18 @@ class QuotaLimits {
     rewardedSharedViews: 3,
     rewardedAiExtractions: 2,
     premiumAiExtractions: 10,
+    rewardedAiExtractionsWeekly: 3,
   );
 
   /// The day's AI extraction allowance for this kind of account.
   int aiExtractionsFor({required bool premium}) =>
       premium ? premiumAiExtractions : rewardedAiExtractions;
+
+  /// The week's AI extraction allowance, or null when there is none.
+  int? weeklyAiExtractionsFor({required bool premium}) =>
+      premium || rewardedAiExtractionsWeekly <= 0
+      ? null
+      : rewardedAiExtractionsWeekly;
 
   int get totalSharedViews => freeSharedViews + rewardedSharedViews;
 }
@@ -72,15 +85,45 @@ abstract class DailyQuotaPolicy {
   /// every extraction, the first included, costs a video; premium extracts
   /// without one. Past the day's count either is refused: premium buys a
   /// bigger allowance, not a bottomless one.
+  ///
+  /// A free account has a weekly ceiling too ([usedThisWeek]): a day with
+  /// its slot still open is refused once the week's are spent.
   static GateVerdict aiExtraction({
     required int usedToday,
     required bool premium,
+    int usedThisWeek = 0,
     QuotaLimits limits = QuotaLimits.defaults,
   }) {
     if (usedToday >= limits.aiExtractionsFor(premium: premium)) {
       return GateVerdict.blocked;
     }
+    final weekly = limits.weeklyAiExtractionsFor(premium: premium);
+    if (weekly != null && usedThisWeek >= weekly) return GateVerdict.blocked;
     return premium ? GateVerdict.free : GateVerdict.rewarded;
+  }
+
+  /// Which ceiling stops the next extraction: the week's, when the day
+  /// still has room but the week has none. False while it may go ahead.
+  static bool aiBlockedByWeek({
+    required int usedToday,
+    required int usedThisWeek,
+    required bool premium,
+    QuotaLimits limits = QuotaLimits.defaults,
+  }) {
+    final weekly = limits.weeklyAiExtractionsFor(premium: premium);
+    return weekly != null &&
+        usedThisWeek >= weekly &&
+        usedToday < limits.aiExtractionsFor(premium: premium);
+  }
+
+  /// Extractions left this week, or null when the week has no ceiling.
+  static int? remainingWeeklyAiExtractions(
+    int usedThisWeek,
+    QuotaLimits limits, {
+    bool premium = false,
+  }) {
+    final weekly = limits.weeklyAiExtractionsFor(premium: premium);
+    return weekly == null ? null : _clamp(weekly - usedThisWeek);
   }
 
   static int remainingFreeSharedViews(int viewedToday, QuotaLimits limits) =>
@@ -94,11 +137,21 @@ abstract class DailyQuotaPolicy {
     limits.totalSharedViews - _max(viewedToday, limits.freeSharedViews),
   );
 
+  /// Extractions left today — never more than the week still allows.
   static int remainingAiExtractions(
     int usedToday,
     QuotaLimits limits, {
     bool premium = false,
-  }) => _clamp(limits.aiExtractionsFor(premium: premium) - usedToday);
+    int usedThisWeek = 0,
+  }) {
+    final day = _clamp(limits.aiExtractionsFor(premium: premium) - usedToday);
+    final week = remainingWeeklyAiExtractions(
+      usedThisWeek,
+      limits,
+      premium: premium,
+    );
+    return week == null || week > day ? day : week;
+  }
 
   static int _clamp(int n) => n < 0 ? 0 : n;
   static int _max(int a, int b) => a > b ? a : b;

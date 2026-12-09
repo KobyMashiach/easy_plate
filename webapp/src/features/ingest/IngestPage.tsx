@@ -346,6 +346,17 @@ export function IngestPage() {
 
   const aiChannel = isAiExtraction(channel);
   const spent = quota.gated && quota.loaded && quota.remaining === 0;
+  // The week's ceiling, not the day's, is what stops it: say so, and when
+  // it opens again.
+  const weekSpent = spent && quota.weekly > 0 && quota.usedWeek >= quota.weekly && quota.used < quota.limit;
+  const quotaLine = spent
+    ? weekSpent
+      ? t("ingest.quotaWeekReached", { n: quota.weekly })
+      : t("ingest.quotaReached")
+    : [
+        t("ingest.quotaLeft", { remaining: quota.remaining, total: quota.limit }),
+        ...(quota.weekly > 0 ? [t("ingest.quotaWeekLeft", { remaining: Math.max(0, quota.weekly - quota.usedWeek), total: quota.weekly })] : []),
+      ].join(" · ");
   const buttonLabel = channel === "aiRequest" ? t("ingest.generate") : channel === "webSearch" ? t("ingest.search") : t("ingest.parse");
 
   const chips = useMemo(
@@ -446,7 +457,7 @@ export function IngestPage() {
           </button>
         </section>
       ) : phase.k === "blocked" ? (
-        <LimitCard premium={premium} limit={quota.limit} onBack={() => setPhase({ k: "idle" })} />
+        <LimitCard premium={premium} limit={quota.limit} weekly={weekSpent ? quota.weekly : 0} onBack={() => setPhase({ k: "idle" })} />
       ) : (
         <>
           {phone ? (
@@ -508,7 +519,7 @@ export function IngestPage() {
           {channel !== "manual" && quota.gated && quota.loaded && phone ? (
             <p className={`mb-6 flex items-center gap-2 rounded-full px-3 py-2 text-label-sm ${spent ? "bg-surface-highest text-on-surface-variant" : "bg-primary-fixed text-primary"}`} aria-live="polite">
               <Icon name={spent ? "lock_outline" : premium ? "auto_awesome" : "play_circle_outline"} size={16} />
-              {spent ? t("ingest.quotaReached") : t("ingest.quotaLeft", { remaining: quota.remaining, total: quota.limit })}
+              {quotaLine}
             </p>
           ) : channel !== "manual" && quota.gated && quota.loaded ? (
             <p
@@ -516,7 +527,7 @@ export function IngestPage() {
               aria-live="polite"
             >
               <Icon name={spent ? "lock" : "assistant"} size={16} />
-              {spent ? t("ingest.quotaReached") : t("ingest.quotaLeft", { remaining: quota.remaining, total: quota.limit })}
+              {quotaLine}
             </p>
           ) : null}
 
@@ -777,15 +788,17 @@ function ResultsView({ results, onExtract, onBack }: { results: ai.SearchResult[
   );
 }
 
-function LimitCard({ premium, limit, onBack }: { premium: boolean; limit: number; onBack: () => void }) {
+function LimitCard({ premium, limit, weekly, onBack }: { premium: boolean; limit: number; weekly: number; onBack: () => void }) {
   const { t } = useI18n();
   return (
     <section className="clay mx-auto max-w-md space-y-3 p-8 text-center" role="alert">
       <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-primary-fixed text-on-primary-fixed-variant">
         <Icon name="lock" />
       </span>
-      <h2 className="text-headline-md">{t("ingest.limitTitle")}</h2>
-      <p className="text-on-surface-variant">{premium ? t("ingest.limitPremium") : t("ingest.limitFree", { n: limit })}</p>
+      <h2 className="text-headline-md">{weekly > 0 ? t("ingest.limitWeekTitle") : t("ingest.limitTitle")}</h2>
+      <p className="text-on-surface-variant">
+        {premium ? t("ingest.limitPremium") : weekly > 0 ? t("ingest.limitWeekFree", { n: limit, w: weekly }) : t("ingest.limitFree", { n: limit })}
+      </p>
       {!premium ? (
         <Link to="/pricing" className="clay-btn-primary w-full">
           <Icon name="premium" size={18} /> {t("ingest.upgrade")}

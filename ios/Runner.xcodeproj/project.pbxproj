@@ -19,6 +19,7 @@
 		4F28CE424B58D10AA56CDE27 /* WakeWordChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E127524870700A01D383F2F8 /* WakeWordChannel.swift */; };
 		5427DEFEE18C6755DAC0643D /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2ACDB7F88F10A6F778C38D0 /* Foundation.framework */; };
 		57B9F1B5044C7C318E7DBCD2 /* GroceryListWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 808ACA0200367F05EE574D4B /* GroceryListWidget.swift */; };
+		6D2B8F3C9E4A5B71A2C3D4E5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5C1A9E2B7D3F4A6081B2C3D4 /* PrivacyInfo.xcprivacy */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */; };
 		792F97D16B2EBFBA700E8E19 /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 21677CF3DAA1C1FD5705B979 /* Pods_RunnerTests.framework */; };
@@ -41,12 +42,11 @@
 		E0C650848BBAE0C49595005A /* TodayMenuWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00F1E824159E8D5B841D9F8E /* TodayMenuWidget.swift */; };
 		E6FAE82546DF4AE68A354279 /* Pods_Share_Extension.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 13F4BC6169DEEFA61DE4F24F /* Pods_Share_Extension.framework */; };
 		E86D752E493EEC247083FA7B /* MainInterface.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 20BCAC8EF0EF5DE280F3A350 /* MainInterface.storyboard */; };
+		E9A1C0DE0000000000000002 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E9A1C0DE0000000000000001 /* PrivacyInfo.xcprivacy */; };
+		E9A1C0DE0000000000000004 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E9A1C0DE0000000000000003 /* PrivacyInfo.xcprivacy */; };
 		EBB5C81298654B7BAC1C050F /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A08ACE368916C18BBB4F8F10 /* Localizable.strings */; };
 		F079FFCA8C01E132713BC2F1 /* WidgetTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95B5DC20245BE2AE2CE6FDBB /* WidgetTheme.swift */; };
 		F70771403462DA0F985AA217 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AD564443AB085E917FFDAC7 /* WidgetSnapshot.swift */; };
-		6D2B8F3C9E4A5B71A2C3D4E5 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5C1A9E2B7D3F4A6081B2C3D4 /* PrivacyInfo.xcprivacy */; };
-		E9A1C0DE0000000000000002 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E9A1C0DE0000000000000001 /* PrivacyInfo.xcprivacy */; };
-		E9A1C0DE0000000000000004 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E9A1C0DE0000000000000003 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -124,6 +124,7 @@
 		4870370B873C7B06CF3D6368 /* Localizable.strings */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = Localizable.strings; path = ar.lproj/Localizable.strings; sourceTree = "<group>"; };
 		51056794A37BF1EF21C7AB6C /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		58CF76AF28845F2013C98B98 /* Profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Profile.xcconfig; sourceTree = "<group>"; };
+		5C1A9E2B7D3F4A6081B2C3D4 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		5EBB8813D914EDAF62FB2E3C /* Pods-Share Extension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Share Extension.release.xcconfig"; path = "Target Support Files/Pods-Share Extension/Pods-Share Extension.release.xcconfig"; sourceTree = "<group>"; };
 		611B60C97D77A34031205325 /* Debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		625CB203A29C4894EC1221FB /* ar */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -168,6 +169,8 @@
 		DF73FED054076BEACCF18C85 /* EasyPlateWidgets.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = EasyPlateWidgets.entitlements; sourceTree = "<group>"; };
 		E127524870700A01D383F2F8 /* WakeWordChannel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WakeWordChannel.swift; sourceTree = "<group>"; };
 		E6CF28904A73C3A747EE44D9 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		E9A1C0DE0000000000000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		E9A1C0DE0000000000000003 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		EB83C5A53A9E6A12D2D8ACF5 /* WidgetIntents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetIntents.swift; sourceTree = "<group>"; };
 		ECC4221126B9F08FEB4FC19D /* Localizable.strings */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = Localizable.strings; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		ED079A1A3921DF3BDA2E4E30 /* GroceryAddWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GroceryAddWidget.swift; sourceTree = "<group>"; };
@@ -175,9 +178,6 @@
 		F9182F394F77489DB041B310 /* ru */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
 		FC4B58C9CAE494E47FF11E1A /* he */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = he; path = he.lproj/Localizable.strings; sourceTree = "<group>"; };
 		FFBF5EFE75D10DE034C489A4 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		5C1A9E2B7D3F4A6081B2C3D4 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		E9A1C0DE0000000000000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		E9A1C0DE0000000000000003 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -269,7 +269,6 @@
 				A08ACE368916C18BBB4F8F10 /* Localizable.strings */,
 				E9A1C0DE0000000000000001 /* PrivacyInfo.xcprivacy */,
 			);
-			name = EasyPlateWidgets;
 			path = EasyPlateWidgets;
 			sourceTree = "<group>";
 		};
@@ -347,7 +346,6 @@
 				58CF76AF28845F2013C98B98 /* Profile.xcconfig */,
 				E9A1C0DE0000000000000003 /* PrivacyInfo.xcprivacy */,
 			);
-			name = "Share Extension";
 			path = "Share Extension";
 			sourceTree = "<group>";
 		};
@@ -562,30 +560,6 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		E1A5C0DE5EED0D5F00000001 /* [firebase_crashlytics] Upload dSYMs */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}",
-				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${PRODUCT_NAME}",
-				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist",
-				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist",
-				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)",
-			);
-			name = "[firebase_crashlytics] Upload dSYMs";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# Native iOS crashes reach Crashlytics unsymbolicated without the dSYMs.\n# Release only: Debug builds use plain dwarf and have no dSYM to send.\nif [ \"${CONFIGURATION}\" = \"Release\" ]; then\n  \"${PODS_ROOT}/FirebaseCrashlytics/run\"\nfi\n";
-			showEnvVarsInLog = 0;
-		};
 		3510F8CB248E7117A3F1AA1A /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -594,9 +568,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -686,13 +664,41 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
+			outputPaths = (
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		E1A5C0DE5EED0D5F00000001 /* [firebase_crashlytics] Upload dSYMs */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}",
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${PRODUCT_NAME}",
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist",
+				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)",
+			);
+			name = "[firebase_crashlytics] Upload dSYMs";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Native iOS crashes reach Crashlytics unsymbolicated without the dSYMs.\n# Release only: Debug builds use plain dwarf and have no dSYM to send.\nif [ \"${CONFIGURATION}\" = \"Release\" ]; then\n  \"${PODS_ROOT}/FirebaseCrashlytics/run\"\nfi\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */

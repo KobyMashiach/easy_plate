@@ -23,7 +23,12 @@ class CookVoiceCommands {
   static const Map<CookVoiceCommand, List<String>> vocabulary = {
     CookVoiceCommand.next: [
       // Hebrew
-      'הבא', 'הבאה', 'לשלב הבא', 'קדימה', 'הלאה', 'המשך', 'תמשיך', 'תמשיכי',
+      'הבא', 'הבאה', 'לשלב הבא', 'שלב הבא', 'קדימה', 'הלאה', 'המשך',
+      'תמשיך', 'תמשיכי', 'תעביר', 'העבר', 'עבור',
+      // How the Hebrew recognizer writes a lone, short "הבא" when it
+      // misses the ה or the א: "הבה", "בא", "ה בא", and most often "אבא".
+      // The short-utterance rule keeps them from firing inside talk.
+      'הבה', 'בא', 'ה בא', 'אבא', 'האבא', 'הבאא',
       // English
       'next', 'next step', 'forward', 'continue', 'go on', 'go ahead',
       // French
@@ -65,9 +70,16 @@ class CookVoiceCommands {
       'للخلف',
     ],
     CookVoiceCommand.repeat: [
-      'שוב',
-      'עוד פעם',
-      'עוד הפעם',
+      // Hebrew: "השמע" reads the step aloud (Koby's word, 2026-12-09; "שוב"
+      // was dropped for it). "תשמע" and "השמעה" are how the recognizer
+      // often writes a lone "השמע".
+      'השמע',
+      'תשמיע',
+      'תשמיעי',
+      'להשמיע',
+      'השמעה',
+      'תשמע',
+      'הקרא',
       'תקריא',
       'תקריאי',
       'להקריא',
@@ -145,6 +157,16 @@ class CookVoiceCommands {
     list.sort((a, b) => b.$1.length.compareTo(a.$1.length));
     return list;
   }();
+
+  /// The first of the recognizer's guesses that is a command, its best
+  /// guess first.
+  static CookVoiceCommand? matchAny(Iterable<String> transcripts) {
+    for (final heard in transcripts) {
+      final command = match(heard);
+      if (command != null) return command;
+    }
+    return null;
+  }
 
   static CookVoiceCommand? match(String heard) {
     final text = normalize(heard);

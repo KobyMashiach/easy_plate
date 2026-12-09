@@ -585,12 +585,23 @@ class _Translations$recipe$fr extends Translations$recipe$he {
 	@override String get noPlanToAdd => 'Pas encore de menu où l’ajouter. Créez-en un dans l’onglet menu';
 	@override String addedToPlan({required Object day, required Object meal}) => 'Ajoutée au menu : ${day} · ${meal}';
 	@override String get recentlyCooked => 'Cuisinées récemment';
-	@override String get mostCooked => 'Les plus cuisinées';
+	@override String get mostCooked => 'Vos plats les plus cuisinés';
+	@override String cookedTimes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: 'Cuisiné une fois',
+		other: 'Cuisiné ${n} fois',
+	);
+	@override String get allCooked => 'Tout ce que vous avez cuisiné';
+	@override String get prepShort => 'Préparation';
+	@override late final _Translations$recipe$viewModes$fr viewModes = _Translations$recipe$viewModes$fr._(_root);
 	@override String get shareWithUsers => 'Partager avec des personnes';
 	@override String get shareToCommunity => 'Partager dans la communauté';
 	@override String get sharedToCommunity => 'Recette partagée dans la communauté';
 	@override String get alreadyInCommunity => 'Cette recette est déjà dans la communauté';
 	@override String get cookedHint => 'Faites défiler vers le haut pour vos derniers plats';
+	@override String get cookedLockedTitle => 'Vos plats les plus cuisinés et récents';
+	@override String get cookedLockedBody => 'Les recettes que vous refaites, au même endroit — une fonction Premium.';
+	@override String get cookedHintLocked => 'Faites défiler vers le haut · Premium';
+	@override String get cookedRelease => 'Relâchez pour afficher';
 }
 
 // Path: cookMode
@@ -635,6 +646,8 @@ class _Translations$cookMode$fr extends Translations$cookMode$he {
 	@override String get voiceMicDenied => 'Les commandes vocales ont besoin du micro';
 	@override String get voiceUnavailable => 'La reconnaissance vocale n’est pas disponible sur cet appareil';
 	@override String get repeat => 'Encore';
+	@override String get chooseLength => 'Choisissez la durée';
+	@override String minutesShort({required Object n}) => '${n} min';
 }
 
 // Path: nutrition
@@ -1036,6 +1049,9 @@ class _Translations$ingestion$fr extends Translations$ingestion$he {
 	@override String get tapForInfo => 'Touchez une catégorie pour voir ce qu’elle fait';
 	@override String get sharedAppended => 'Le texte partagé a été ajouté à la fin';
 	@override String autoRunIn({required Object seconds}) => 'Démarrage dans ${seconds}…';
+	@override String get autoRunTitle => 'Analyse de la recette partagée';
+	@override String get autoRunBody => 'Le lien sera analysé automatiquement. Annulez pour le garder dans le champ.';
+	@override String get autoRunNow => 'Commencer maintenant';
 	@override String get recentTitle => 'Récents';
 	@override String get voiceStart => 'Dicter';
 	@override String get voiceStop => 'Arrêter l’enregistrement';
@@ -1469,6 +1485,8 @@ class _Translations$ads$fr extends Translations$ads$he {
 	@override String unlockRecipeMessage({required Object count}) => 'Regardez une courte vidéo pour débloquer cette recette (${count} restantes aujourd\'hui)';
 	@override String aiQuotaLeft({required Object remaining, required Object total}) => 'Il vous reste ${remaining}/${total} extractions IA aujourd\'hui';
 	@override String get aiQuotaReached => 'Vous avez atteint la limite quotidienne d\'extractions IA. Elle rouvre demain !';
+	@override String aiQuotaWeekLeft({required Object remaining, required Object total}) => 'cette semaine : ${remaining}/${total}';
+	@override String aiWeeklyQuotaReached({required Object n}) => 'Vous avez utilisé les ${n} extractions IA de la semaine. Elles se renouvellent dimanche. Premium n’a pas de limite hebdomadaire.';
 	@override String get aiLockedHint => 'L\'extraction depuis un lien nécessite de regarder une courte vidéo';
 	@override String get unlockAiTitle => 'Extraire une recette avec l\'IA';
 	@override String unlockAiMessage({required Object count}) => 'Regardez une courte vidéo pour extraire la recette du lien (${count} restantes aujourd\'hui)';
@@ -1606,6 +1624,7 @@ class _Translations$upsell$fr extends Translations$upsell$he {
 	@override String get colPremium => 'Premium';
 	@override String get rowAi => 'Analyses IA de recettes';
 	@override String perDayWithVideo({required Object n}) => '${n} par jour, avec une vidéo';
+	@override String perDayAndWeekWithVideo({required Object n, required Object w}) => '${n} par jour, jusqu’à ${w} par semaine, avec une vidéo';
 	@override String perDay({required Object n}) => 'Jusqu’à ${n} par jour';
 	@override String get none => '—';
 	@override String get rowAds => 'Publicités';
@@ -1827,6 +1846,7 @@ class _Translations$adminDashboard$fr extends Translations$adminDashboard$he {
 	@override String get quotaSharedFree => 'Vues gratuites par jour';
 	@override String get quotaSharedRewarded => 'Vues vidéo par jour';
 	@override String get quotaAiRewarded => 'IA vidéo par jour';
+	@override String get quotaAiRewardedWeekly => 'IA gratuite par semaine';
 	@override String get quotaAiPremium => 'IA premium par jour';
 	@override String get minVersion => 'Version minimale';
 	@override String get latestVersion => 'Version en boutique';
@@ -2246,6 +2266,13 @@ class _Translations$featureName$fr extends Translations$featureName$he {
 	@override String get paywallOnQuota => 'Offre Premium quand le quota est épuisé';
 	@override String get trialNudges => 'Rappels d’essai Premium';
 	@override String get notificationActions => 'Action au toucher d’un message';
+	@override String get bookCookMode => 'Bouton cuisine dans le livre';
+	@override String get cookTimerRange => 'Durée du minuteur dans une plage';
+	@override String get cookVoiceReadStep => 'Lire l’étape à chaque passage';
+	@override String get mostCookedList => 'Liste des plus cuisinés';
+	@override String get recipeViewModes => 'Options d’affichage des recettes';
+	@override String get recipeReorder => 'Réorganiser les recettes';
+	@override String get bookReorder => 'Réorganiser les livres';
 }
 
 // Path: wakeWord
@@ -2426,6 +2453,34 @@ class _Translations$whatsappBot$fr extends Translations$whatsappBot$he {
 	@override String get botNotReady => 'Le bot n\'est pas encore configuré. Réessayez plus tard.';
 	@override String get cannotOpen => 'Impossible d\'ouvrir WhatsApp. Vérifiez qu\'il est installé.';
 	@override String get retry => 'Réessayer';
+}
+
+// Path: recipe.viewModes
+class _Translations$recipe$viewModes$fr extends Translations$recipe$viewModes$he {
+	_Translations$recipe$viewModes$fr._(TranslationsFr root) : this._root = root, super.internal(root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Affichage';
+	@override String get one => 'Grand';
+	@override String get oneHint => 'Une recette par ligne, grande photo';
+	@override String get two => '2 par ligne';
+	@override String get twoHint => 'Deux cartes par ligne (par défaut)';
+	@override String get four => '4 par ligne';
+	@override String get fourHint => 'Petites photos, beaucoup de recettes d’un coup d’œil';
+	@override String get list => 'Liste';
+	@override String get listHint => 'Miniature, nom, temps et calories';
+	@override String get compact => 'Liste compacte';
+	@override String get compactHint => 'Texte seul, dense, pour les grandes collections';
+	@override String get magazine => 'Magazine';
+	@override String get magazineHint => 'Une grande carte, puis deux, en alternance';
+	@override String get mosaic => 'Mosaïque';
+	@override String get mosaicHint => 'Deux courtes à côté d’une haute, en alternance';
+	@override String get reorder => 'Réorganiser par glisser';
+	@override String get reorderHint => 'Maintenez une recette et faites-la glisser';
+	@override String get reorderReset => 'Revenir à l’ordre d’origine';
+	@override String get reorderDone => 'Terminé';
 }
 
 // Path: walkthrough.topics
@@ -3254,12 +3309,38 @@ extension on TranslationsFr {
 			'recipe.noPlanToAdd' => 'Pas encore de menu où l’ajouter. Créez-en un dans l’onglet menu',
 			'recipe.addedToPlan' => ({required Object day, required Object meal}) => 'Ajoutée au menu : ${day} · ${meal}',
 			'recipe.recentlyCooked' => 'Cuisinées récemment',
-			'recipe.mostCooked' => 'Les plus cuisinées',
+			'recipe.mostCooked' => 'Vos plats les plus cuisinés',
+			'recipe.cookedTimes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Cuisiné une fois', other: 'Cuisiné ${n} fois', ), 
+			'recipe.allCooked' => 'Tout ce que vous avez cuisiné',
+			'recipe.prepShort' => 'Préparation',
+			'recipe.viewModes.title' => 'Affichage',
+			'recipe.viewModes.one' => 'Grand',
+			'recipe.viewModes.oneHint' => 'Une recette par ligne, grande photo',
+			'recipe.viewModes.two' => '2 par ligne',
+			'recipe.viewModes.twoHint' => 'Deux cartes par ligne (par défaut)',
+			'recipe.viewModes.four' => '4 par ligne',
+			'recipe.viewModes.fourHint' => 'Petites photos, beaucoup de recettes d’un coup d’œil',
+			'recipe.viewModes.list' => 'Liste',
+			'recipe.viewModes.listHint' => 'Miniature, nom, temps et calories',
+			'recipe.viewModes.compact' => 'Liste compacte',
+			'recipe.viewModes.compactHint' => 'Texte seul, dense, pour les grandes collections',
+			'recipe.viewModes.magazine' => 'Magazine',
+			'recipe.viewModes.magazineHint' => 'Une grande carte, puis deux, en alternance',
+			'recipe.viewModes.mosaic' => 'Mosaïque',
+			'recipe.viewModes.mosaicHint' => 'Deux courtes à côté d’une haute, en alternance',
+			'recipe.viewModes.reorder' => 'Réorganiser par glisser',
+			'recipe.viewModes.reorderHint' => 'Maintenez une recette et faites-la glisser',
+			'recipe.viewModes.reorderReset' => 'Revenir à l’ordre d’origine',
+			'recipe.viewModes.reorderDone' => 'Terminé',
 			'recipe.shareWithUsers' => 'Partager avec des personnes',
 			'recipe.shareToCommunity' => 'Partager dans la communauté',
 			'recipe.sharedToCommunity' => 'Recette partagée dans la communauté',
 			'recipe.alreadyInCommunity' => 'Cette recette est déjà dans la communauté',
 			'recipe.cookedHint' => 'Faites défiler vers le haut pour vos derniers plats',
+			'recipe.cookedLockedTitle' => 'Vos plats les plus cuisinés et récents',
+			'recipe.cookedLockedBody' => 'Les recettes que vous refaites, au même endroit — une fonction Premium.',
+			'recipe.cookedHintLocked' => 'Faites défiler vers le haut · Premium',
+			'recipe.cookedRelease' => 'Relâchez pour afficher',
 			'cookMode.title' => 'Mode cuisine',
 			'cookMode.start' => 'Commencer à cuisiner',
 			'cookMode.stepOf' => ({required Object n, required Object total}) => 'Étape ${n} sur ${total}',
@@ -3295,6 +3376,8 @@ extension on TranslationsFr {
 			'cookMode.voiceMicDenied' => 'Les commandes vocales ont besoin du micro',
 			'cookMode.voiceUnavailable' => 'La reconnaissance vocale n’est pas disponible sur cet appareil',
 			'cookMode.repeat' => 'Encore',
+			'cookMode.chooseLength' => 'Choisissez la durée',
+			'cookMode.minutesShort' => ({required Object n}) => '${n} min',
 			'nutrition.title' => 'Valeurs nutritionnelles',
 			'nutrition.perServing' => 'par portion',
 			'nutrition.perServingHint' => 'Toutes les valeurs sont pour une portion. Laissez vide pour retirer l’estimation.',
@@ -3378,6 +3461,8 @@ extension on TranslationsFr {
 			'community.topics' => 'Thèmes',
 			'community.likes' => 'J\'aime',
 			'community.anyLikes' => 'Peu importe',
+			_ => null,
+		} ?? switch (path) {
 			'community.atLeastLikes' => ({required Object count}) => '${count} et plus',
 			'community.totalTime' => 'Temps total',
 			'community.anyTime' => 'Toute durée',
@@ -3406,8 +3491,6 @@ extension on TranslationsFr {
 			'community.offensiveText' => 'Les grossièretés et propos offensants ne peuvent pas être publiés. Merci de reformuler.',
 			'sharing.title' => 'Partager la recette',
 			'sharing.contactLabel' => 'E-mail ou téléphone de la personne',
-			_ => null,
-		} ?? switch (path) {
 			'sharing.contactHint' => 'nom@exemple.com ou 05…',
 			'sharing.roleTitle' => 'Autorisation',
 			'sharing.roleViewer' => 'Lecture seule',
@@ -3620,6 +3703,9 @@ extension on TranslationsFr {
 			'ingestion.tapForInfo' => 'Touchez une catégorie pour voir ce qu’elle fait',
 			'ingestion.sharedAppended' => 'Le texte partagé a été ajouté à la fin',
 			'ingestion.autoRunIn' => ({required Object seconds}) => 'Démarrage dans ${seconds}…',
+			'ingestion.autoRunTitle' => 'Analyse de la recette partagée',
+			'ingestion.autoRunBody' => 'Le lien sera analysé automatiquement. Annulez pour le garder dans le champ.',
+			'ingestion.autoRunNow' => 'Commencer maintenant',
 			'ingestion.recentTitle' => 'Récents',
 			'ingestion.voiceStart' => 'Dicter',
 			'ingestion.voiceStop' => 'Arrêter l’enregistrement',
@@ -3889,6 +3975,8 @@ extension on TranslationsFr {
 			'receipt.sourceReceipt' => 'Des tickets',
 			'receipt.sourceManual' => 'Saisis à la main',
 			'receipt.deleteProduct' => 'Supprimer le produit',
+			_ => null,
+		} ?? switch (path) {
 			'receipt.deleteProductBody' => 'Tous les prix enregistrés pour ce produit seront supprimés.',
 			'receipt.pickFromPrices' => 'Choisir dans mes prix',
 			'receipt.pickerTitle' => 'Mes produits',
@@ -3920,8 +4008,6 @@ extension on TranslationsFr {
 			'unit.milliliter' => 'ml',
 			'unit.liter' => 'L',
 			'unit.teaspoon' => 'c. à c.',
-			_ => null,
-		} ?? switch (path) {
 			'unit.tablespoon' => 'c. à s.',
 			'unit.cup' => 'tasse',
 			'unit.unit' => 'unité',
@@ -3977,6 +4063,8 @@ extension on TranslationsFr {
 			'ads.unlockRecipeMessage' => ({required Object count}) => 'Regardez une courte vidéo pour débloquer cette recette (${count} restantes aujourd\'hui)',
 			'ads.aiQuotaLeft' => ({required Object remaining, required Object total}) => 'Il vous reste ${remaining}/${total} extractions IA aujourd\'hui',
 			'ads.aiQuotaReached' => 'Vous avez atteint la limite quotidienne d\'extractions IA. Elle rouvre demain !',
+			'ads.aiQuotaWeekLeft' => ({required Object remaining, required Object total}) => 'cette semaine : ${remaining}/${total}',
+			'ads.aiWeeklyQuotaReached' => ({required Object n}) => 'Vous avez utilisé les ${n} extractions IA de la semaine. Elles se renouvellent dimanche. Premium n’a pas de limite hebdomadaire.',
 			'ads.aiLockedHint' => 'L\'extraction depuis un lien nécessite de regarder une courte vidéo',
 			'ads.unlockAiTitle' => 'Extraire une recette avec l\'IA',
 			'ads.unlockAiMessage' => ({required Object count}) => 'Regardez une courte vidéo pour extraire la recette du lien (${count} restantes aujourd\'hui)',
@@ -4081,6 +4169,7 @@ extension on TranslationsFr {
 			'upsell.colPremium' => 'Premium',
 			'upsell.rowAi' => 'Analyses IA de recettes',
 			'upsell.perDayWithVideo' => ({required Object n}) => '${n} par jour, avec une vidéo',
+			'upsell.perDayAndWeekWithVideo' => ({required Object n, required Object w}) => '${n} par jour, jusqu’à ${w} par semaine, avec une vidéo',
 			'upsell.perDay' => ({required Object n}) => 'Jusqu’à ${n} par jour',
 			'upsell.none' => '—',
 			'upsell.rowAds' => 'Publicités',
@@ -4333,6 +4422,7 @@ extension on TranslationsFr {
 			'adminDashboard.quotaSharedFree' => 'Vues gratuites par jour',
 			'adminDashboard.quotaSharedRewarded' => 'Vues vidéo par jour',
 			'adminDashboard.quotaAiRewarded' => 'IA vidéo par jour',
+			'adminDashboard.quotaAiRewardedWeekly' => 'IA gratuite par semaine',
 			'adminDashboard.quotaAiPremium' => 'IA premium par jour',
 			'adminDashboard.minVersion' => 'Version minimale',
 			'adminDashboard.latestVersion' => 'Version en boutique',
@@ -4399,6 +4489,8 @@ extension on TranslationsFr {
 			'adminDashboard.pricingSync' => 'Synchroniser les prix depuis Google',
 			'adminDashboard.pricingSynced' => ({required Object count}) => '${count} modèles mis à jour depuis le catalogue Google Cloud Billing',
 			'adminDashboard.pricingSyncFailed' => ({required Object reason}) => 'Échec de la synchronisation : ${reason}',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.pricingSourceCatalog' => ({required Object date}) => 'Source : Google Cloud Billing (tarifs réels) · ${date}',
 			'adminDashboard.pricingSourceManual' => ({required Object date}) => 'Source : saisi à la main · ${date}',
 			'adminDashboard.pricingSourceDefaults' => 'Estimation seulement — synchronisez pour récupérer les tarifs réels de Google',
@@ -4434,8 +4526,6 @@ extension on TranslationsFr {
 			'adminDashboard.actions.recipe_suggest' => 'Suggestions de recettes',
 			'adminDashboard.actions.nutrition' => 'Estimation nutritionnelle',
 			'adminDashboard.actions.receipt_scan' => 'Scan de ticket',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.actions.image_recipe' => 'Image pour une recette',
 			'adminDashboard.actions.image_book_cover' => 'Couverture de livre',
 			'adminDashboard.actions.image_other' => 'Image',
@@ -4858,6 +4948,13 @@ extension on TranslationsFr {
 			'featureName.paywallOnQuota' => 'Offre Premium quand le quota est épuisé',
 			'featureName.trialNudges' => 'Rappels d’essai Premium',
 			'featureName.notificationActions' => 'Action au toucher d’un message',
+			'featureName.bookCookMode' => 'Bouton cuisine dans le livre',
+			'featureName.cookTimerRange' => 'Durée du minuteur dans une plage',
+			'featureName.cookVoiceReadStep' => 'Lire l’étape à chaque passage',
+			'featureName.mostCookedList' => 'Liste des plus cuisinés',
+			'featureName.recipeViewModes' => 'Options d’affichage des recettes',
+			'featureName.recipeReorder' => 'Réorganiser les recettes',
+			'featureName.bookReorder' => 'Réorganiser les livres',
 			'wakeWord.title' => 'Hé Shefi',
 			'wakeWord.hint' => 'Parlez à Shefi à la voix, sans toucher le téléphone',
 			'wakeWord.intro' => 'Dites « Hé Shefi » : Shefi s\'ouvre et écoute. Vous pouvez enchaîner dans la même phrase et Shefi répond aussitôt.',
@@ -4906,6 +5003,8 @@ extension on TranslationsFr {
 			'voiceAssistants.signedOut' => 'Pour parler à Shefi, connectez-vous d\'abord à l\'app EasyPlate.',
 			'voiceAssistants.empty' => 'Je n\'ai pas entendu de demande. Réessayez.',
 			'voiceAssistants.premiumOnly' => 'Shefi est disponible avec Premium. Vous pouvez passer à Premium dans l\'app EasyPlate.',
+			_ => null,
+		} ?? switch (path) {
 			'voiceAssistants.unavailable' => 'Shefi n\'est pas disponible pour le moment.',
 			'voiceAssistants.failed' => 'Shefi n\'a pas pu répondre. Réessayez dans un instant.',
 			'voiceAssistants.goodbye' => 'Avec plaisir ! Je suis là quand vous voulez.',
@@ -4948,8 +5047,6 @@ extension on TranslationsFr {
 			'countries.BR' => 'Brésil',
 			'whatsappBot.title' => 'Connecter WhatsApp',
 			'whatsappBot.hint' => 'Ajoutez des courses à votre liste par un message WhatsApp',
-			_ => null,
-		} ?? switch (path) {
 			'whatsappBot.connected' => 'WhatsApp connecté',
 			'whatsappBot.notConnected' => 'WhatsApp non connecté',
 			'whatsappBot.intro' => 'Écrivez au bot d\'EasyPlate sur WhatsApp ce qu\'il faut acheter — « lait, 2 baguettes et huile d\'olive » — et les articles arrivent sur votre liste.',

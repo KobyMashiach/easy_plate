@@ -16,7 +16,14 @@ void main() {
       }
     });
     test('repeat', () {
-      for (final s in ['שוב', 'again', 'encore', 'повтори', 'مرة أخرى']) {
+      for (final s in [
+        'השמע',
+        'תשמיע',
+        'again',
+        'encore',
+        'повтори',
+        'مرة أخرى',
+      ]) {
         expect(match(s), CookVoiceCommand.repeat, reason: s);
       }
     });

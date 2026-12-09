@@ -143,17 +143,22 @@ class CookVoiceListener with WidgetsBindingObserver {
 
         _voice.listening.addListener(onListening);
         var handled = false;
-        final ok = await _voice.listen((words, {required isFinal}) {
-          if (handled || !_current(generation)) return;
-          // Partial results too: "next" acts as soon as it is heard, not
-          // three quiet seconds later.
-          final command = CookVoiceCommands.match(words);
-          if (command == null) return;
-          handled = true;
-          lastHeard.value = command;
-          onCommand(command);
-          unawaited(_voice.stopListening());
-        });
+        final ok = await _voice.listen(
+          (_, {required isFinal}) {},
+          onAlternates: (transcripts, {required isFinal}) {
+            if (handled || !_current(generation)) return;
+            // Partial results too: "next" acts as soon as it is heard, not
+            // three quiet seconds later. The best guess first, then the
+            // recognizer's other guesses: a lone "הבא" often comes back as
+            // another word with the command second.
+            final command = CookVoiceCommands.matchAny(transcripts);
+            if (command == null) return;
+            handled = true;
+            lastHeard.value = command;
+            onCommand(command);
+            unawaited(_voice.stopListening());
+          },
+        );
         if (_disposed) break;
         listening.value = ok && _current(generation);
         if (ok) {

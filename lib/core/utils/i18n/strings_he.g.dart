@@ -1309,8 +1309,23 @@ class Translations$recipe$he {
 	/// he: 'בישלתם לאחרונה'
 	String get recentlyCooked => 'בישלתם לאחרונה';
 
-	/// he: 'הכי הרבה בישלתם'
-	String get mostCooked => 'הכי הרבה בישלתם';
+	/// he: 'בישלתם הכי הרבה'
+	String get mostCooked => 'בישלתם הכי הרבה';
+
+	/// he: '(one) {בושל פעם אחת} (two) {בושל פעמיים} (other) {בושל $n פעמים}'
+	String cookedTimes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
+		one: 'בושל פעם אחת',
+		two: 'בושל פעמיים',
+		other: 'בושל ${n} פעמים',
+	);
+
+	/// he: 'לכל מה שבישלתם'
+	String get allCooked => 'לכל מה שבישלתם';
+
+	/// he: 'הכנה'
+	String get prepShort => 'הכנה';
+
+	late final Translations$recipe$viewModes$he viewModes = Translations$recipe$viewModes$he.internal(_root);
 
 	/// he: 'שיתוף משתמשים'
 	String get shareWithUsers => 'שיתוף משתמשים';
@@ -1326,6 +1341,18 @@ class Translations$recipe$he {
 
 	/// he: 'גללו למעלה לבישולים האחרונים'
 	String get cookedHint => 'גללו למעלה לבישולים האחרונים';
+
+	/// he: 'בישלתם הכי הרבה ובישלתם לאחרונה'
+	String get cookedLockedTitle => 'בישלתם הכי הרבה ובישלתם לאחרונה';
+
+	/// he: 'המתכונים שאתם חוזרים אליהם, במקום אחד — זמין בפרימיום.'
+	String get cookedLockedBody => 'המתכונים שאתם חוזרים אליהם, במקום אחד — זמין בפרימיום.';
+
+	/// he: 'גללו למעלה לבישולים שלכם · פרימיום'
+	String get cookedHintLocked => 'גללו למעלה לבישולים שלכם · פרימיום';
+
+	/// he: 'שחררו כדי להציג'
+	String get cookedRelease => 'שחררו כדי להציג';
 }
 
 // Path: cookMode
@@ -1426,8 +1453,8 @@ class Translations$cookMode$he {
 	/// he: 'לכבות פקודות קוליות'
 	String get voiceOff => 'לכבות פקודות קוליות';
 
-	/// he: 'מקשיב… אמרו "הבא", "הקודם", "שוב" או "טיימר"'
-	String get voiceListening => 'מקשיב… אמרו "הבא", "הקודם", "שוב" או "טיימר"';
+	/// he: 'מקשיב… אמרו "הבא", "הקודם", "השמע" או "טיימר"'
+	String get voiceListening => 'מקשיב… אמרו "הבא", "הקודם", "השמע" או "טיימר"';
 
 	/// he: 'שמעתי: $command'
 	String voiceHeard({required Object command}) => 'שמעתי: ${command}';
@@ -1438,8 +1465,14 @@ class Translations$cookMode$he {
 	/// he: 'זיהוי דיבור לא זמין במכשיר הזה'
 	String get voiceUnavailable => 'זיהוי דיבור לא זמין במכשיר הזה';
 
-	/// he: 'שוב'
-	String get repeat => 'שוב';
+	/// he: 'השמע'
+	String get repeat => 'השמע';
+
+	/// he: 'בחרו כמה זמן'
+	String get chooseLength => 'בחרו כמה זמן';
+
+	/// he: '$n דק׳'
+	String minutesShort({required Object n}) => '${n} דק׳';
 }
 
 // Path: nutrition
@@ -2487,6 +2520,15 @@ class Translations$ingestion$he {
 
 	/// he: 'מתחיל לנתח בעוד $seconds…'
 	String autoRunIn({required Object seconds}) => 'מתחיל לנתח בעוד ${seconds}…';
+
+	/// he: 'מנתחים את המתכון ששיתפתם'
+	String get autoRunTitle => 'מנתחים את המתכון ששיתפתם';
+
+	/// he: 'הקישור ינותח אוטומטית. אפשר לבטל ולהשאיר אותו בתיבה.'
+	String get autoRunBody => 'הקישור ינותח אוטומטית. אפשר לבטל ולהשאיר אותו בתיבה.';
+
+	/// he: 'להתחיל עכשיו'
+	String get autoRunNow => 'להתחיל עכשיו';
 
 	/// he: 'אחרונים'
 	String get recentTitle => 'אחרונים';
@@ -3631,6 +3673,12 @@ class Translations$ads$he {
 	/// he: 'הגעת למכסה היומית של חילוצי AI. האפשרות תיפתח מחר!'
 	String get aiQuotaReached => 'הגעת למכסה היומית של חילוצי AI. האפשרות תיפתח מחר!';
 
+	/// he: 'השבוע: $remaining/$total'
+	String aiQuotaWeekLeft({required Object remaining, required Object total}) => 'השבוע: ${remaining}/${total}';
+
+	/// he: 'הגעת למכסה השבועית של $n חילוצי AI. היא מתחדשת ביום ראשון. בפרימיום אין מכסה שבועית.'
+	String aiWeeklyQuotaReached({required Object n}) => 'הגעת למכסה השבועית של ${n} חילוצי AI. היא מתחדשת ביום ראשון. בפרימיום אין מכסה שבועית.';
+
 	/// he: 'חילוץ מקישור דורש צפייה בסרטון קצר'
 	String get aiLockedHint => 'חילוץ מקישור דורש צפייה בסרטון קצר';
 
@@ -3975,6 +4023,9 @@ class Translations$upsell$he {
 
 	/// he: '$n ביום, עם סרטון'
 	String perDayWithVideo({required Object n}) => '${n} ביום, עם סרטון';
+
+	/// he: '$n ביום, עד $w בשבוע, עם סרטון'
+	String perDayAndWeekWithVideo({required Object n, required Object w}) => '${n} ביום, עד ${w} בשבוע, עם סרטון';
 
 	/// he: 'עד $n ביום'
 	String perDay({required Object n}) => 'עד ${n} ביום';
@@ -4544,6 +4595,9 @@ class Translations$adminDashboard$he {
 
 	/// he: 'AI בווידאו ביום'
 	String get quotaAiRewarded => 'AI בווידאו ביום';
+
+	/// he: 'AI בשבוע לחינמי'
+	String get quotaAiRewardedWeekly => 'AI בשבוע לחינמי';
 
 	/// he: 'AI לפרימיום ביום'
 	String get quotaAiPremium => 'AI לפרימיום ביום';
@@ -5733,6 +5787,27 @@ class Translations$featureName$he {
 
 	/// he: 'פעולה בלחיצה על הודעה'
 	String get notificationActions => 'פעולה בלחיצה על הודעה';
+
+	/// he: 'כפתור בישול בספר'
+	String get bookCookMode => 'כפתור בישול בספר';
+
+	/// he: 'בחירת זמן טיימר מטווח'
+	String get cookTimerRange => 'בחירת זמן טיימר מטווח';
+
+	/// he: 'הקראת השלב במעבר'
+	String get cookVoiceReadStep => 'הקראת השלב במעבר';
+
+	/// he: 'רשימת המתכונים שבישלתם הכי הרבה'
+	String get mostCookedList => 'רשימת המתכונים שבישלתם הכי הרבה';
+
+	/// he: 'בחירת תצוגת מתכונים'
+	String get recipeViewModes => 'בחירת תצוגת מתכונים';
+
+	/// he: 'סידור מתכונים בגרירה'
+	String get recipeReorder => 'סידור מתכונים בגרירה';
+
+	/// he: 'סידור ספרים בגרירה'
+	String get bookReorder => 'סידור ספרים בגרירה';
 }
 
 // Path: adminConfig
@@ -6383,6 +6458,72 @@ class Translations$whatsappBot$he {
 	String get retry => 'ניסיון חוזר';
 }
 
+// Path: recipe.viewModes
+class Translations$recipe$viewModes$he {
+	Translations$recipe$viewModes$he.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// he: 'תצוגה'
+	String get title => 'תצוגה';
+
+	/// he: 'גדול'
+	String get one => 'גדול';
+
+	/// he: 'מתכון אחד בשורה, תמונה גדולה'
+	String get oneHint => 'מתכון אחד בשורה, תמונה גדולה';
+
+	/// he: '2 בשורה'
+	String get two => '2 בשורה';
+
+	/// he: 'שני כרטיסים בשורה (ברירת מחדל)'
+	String get twoHint => 'שני כרטיסים בשורה (ברירת מחדל)';
+
+	/// he: '4 בשורה'
+	String get four => '4 בשורה';
+
+	/// he: 'תמונות קטנות, הרבה מתכונים במבט אחד'
+	String get fourHint => 'תמונות קטנות, הרבה מתכונים במבט אחד';
+
+	/// he: 'רשימה'
+	String get list => 'רשימה';
+
+	/// he: 'תמונה קטנה, שם, זמן וקלוריות'
+	String get listHint => 'תמונה קטנה, שם, זמן וקלוריות';
+
+	/// he: 'רשימה מצומצמת'
+	String get compact => 'רשימה מצומצמת';
+
+	/// he: 'טקסט בלבד, צפוף, לאוסף גדול'
+	String get compactHint => 'טקסט בלבד, צפוף, לאוסף גדול';
+
+	/// he: 'מגזין'
+	String get magazine => 'מגזין';
+
+	/// he: 'כרטיס גדול ואחריו שניים, לסירוגין'
+	String get magazineHint => 'כרטיס גדול ואחריו שניים, לסירוגין';
+
+	/// he: 'מגזין פסיפס'
+	String get mosaic => 'מגזין פסיפס';
+
+	/// he: 'שניים קצרים לצד אחד גבוה, מתחלף בכל שורה'
+	String get mosaicHint => 'שניים קצרים לצד אחד גבוה, מתחלף בכל שורה';
+
+	/// he: 'סידור בגרירה'
+	String get reorder => 'סידור בגרירה';
+
+	/// he: 'החזיקו מתכון וגררו אותו למקום חדש'
+	String get reorderHint => 'החזיקו מתכון וגררו אותו למקום חדש';
+
+	/// he: 'חזרה לסדר המקורי'
+	String get reorderReset => 'חזרה לסדר המקורי';
+
+	/// he: 'סיום'
+	String get reorderDone => 'סיום';
+}
+
 // Path: walkthrough.topics
 class Translations$walkthrough$topics$he {
 	Translations$walkthrough$topics$he.internal(this._root);
@@ -6859,6 +7000,9 @@ class Translations$adminConfig$labels$he {
 
 	/// he: 'חילוצי AI אחרי סרטון ביום'
 	String get quota_ai_rewarded => 'חילוצי AI אחרי סרטון ביום';
+
+	/// he: 'חילוצי AI בשבוע לחינמי'
+	String get quota_ai_rewarded_weekly => 'חילוצי AI בשבוע לחינמי';
 
 	/// he: 'שיתופי מתכון בשבוע'
 	String get share_free_recipes_weekly => 'שיתופי מתכון בשבוע';
@@ -7865,12 +8009,38 @@ extension on Translations {
 			'recipe.noPlanToAdd' => 'עוד אין תפריט להוסיף אליו. צרו אחד בלשונית התפריט',
 			'recipe.addedToPlan' => ({required Object day, required Object meal}) => 'נוסף לתפריט: ${day} · ${meal}',
 			'recipe.recentlyCooked' => 'בישלתם לאחרונה',
-			'recipe.mostCooked' => 'הכי הרבה בישלתם',
+			'recipe.mostCooked' => 'בישלתם הכי הרבה',
+			'recipe.cookedTimes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'בושל פעם אחת', two: 'בושל פעמיים', other: 'בושל ${n} פעמים', ), 
+			'recipe.allCooked' => 'לכל מה שבישלתם',
+			'recipe.prepShort' => 'הכנה',
+			'recipe.viewModes.title' => 'תצוגה',
+			'recipe.viewModes.one' => 'גדול',
+			'recipe.viewModes.oneHint' => 'מתכון אחד בשורה, תמונה גדולה',
+			'recipe.viewModes.two' => '2 בשורה',
+			'recipe.viewModes.twoHint' => 'שני כרטיסים בשורה (ברירת מחדל)',
+			'recipe.viewModes.four' => '4 בשורה',
+			'recipe.viewModes.fourHint' => 'תמונות קטנות, הרבה מתכונים במבט אחד',
+			'recipe.viewModes.list' => 'רשימה',
+			'recipe.viewModes.listHint' => 'תמונה קטנה, שם, זמן וקלוריות',
+			'recipe.viewModes.compact' => 'רשימה מצומצמת',
+			'recipe.viewModes.compactHint' => 'טקסט בלבד, צפוף, לאוסף גדול',
+			'recipe.viewModes.magazine' => 'מגזין',
+			'recipe.viewModes.magazineHint' => 'כרטיס גדול ואחריו שניים, לסירוגין',
+			'recipe.viewModes.mosaic' => 'מגזין פסיפס',
+			'recipe.viewModes.mosaicHint' => 'שניים קצרים לצד אחד גבוה, מתחלף בכל שורה',
+			'recipe.viewModes.reorder' => 'סידור בגרירה',
+			'recipe.viewModes.reorderHint' => 'החזיקו מתכון וגררו אותו למקום חדש',
+			'recipe.viewModes.reorderReset' => 'חזרה לסדר המקורי',
+			'recipe.viewModes.reorderDone' => 'סיום',
 			'recipe.shareWithUsers' => 'שיתוף משתמשים',
 			'recipe.shareToCommunity' => 'שיתוף בקהילה',
 			'recipe.sharedToCommunity' => 'המתכון שותף בקהילה',
 			'recipe.alreadyInCommunity' => 'המתכון כבר משותף בקהילה',
 			'recipe.cookedHint' => 'גללו למעלה לבישולים האחרונים',
+			'recipe.cookedLockedTitle' => 'בישלתם הכי הרבה ובישלתם לאחרונה',
+			'recipe.cookedLockedBody' => 'המתכונים שאתם חוזרים אליהם, במקום אחד — זמין בפרימיום.',
+			'recipe.cookedHintLocked' => 'גללו למעלה לבישולים שלכם · פרימיום',
+			'recipe.cookedRelease' => 'שחררו כדי להציג',
 			'cookMode.title' => 'מצב בישול',
 			'cookMode.start' => 'להתחיל לבשל',
 			'cookMode.stepOf' => ({required Object n, required Object total}) => 'שלב ${n} מתוך ${total}',
@@ -7901,11 +8071,13 @@ extension on Translations {
 			'cookMode.premiumOnly' => 'מצב בישול הוא חלק מ-EasyPlate Premium',
 			'cookMode.voiceOn' => 'להפעיל פקודות קוליות',
 			'cookMode.voiceOff' => 'לכבות פקודות קוליות',
-			'cookMode.voiceListening' => 'מקשיב… אמרו "הבא", "הקודם", "שוב" או "טיימר"',
+			'cookMode.voiceListening' => 'מקשיב… אמרו "הבא", "הקודם", "השמע" או "טיימר"',
 			'cookMode.voiceHeard' => ({required Object command}) => 'שמעתי: ${command}',
 			'cookMode.voiceMicDenied' => 'כדי לשמוע פקודות צריך הרשאת מיקרופון',
 			'cookMode.voiceUnavailable' => 'זיהוי דיבור לא זמין במכשיר הזה',
-			'cookMode.repeat' => 'שוב',
+			'cookMode.repeat' => 'השמע',
+			'cookMode.chooseLength' => 'בחרו כמה זמן',
+			'cookMode.minutesShort' => ({required Object n}) => '${n} דק׳',
 			'nutrition.title' => 'ערכים תזונתיים',
 			'nutrition.perServing' => 'למנה',
 			'nutrition.perServingHint' => 'כל הערכים הם למנה אחת. השאירו ריק כדי להוריד את ההערכה.',
@@ -7989,6 +8161,8 @@ extension on Translations {
 			'community.topics' => 'נושאים',
 			'community.likes' => 'לייקים',
 			'community.anyLikes' => 'כל כמות',
+			_ => null,
+		} ?? switch (path) {
 			'community.atLeastLikes' => ({required Object count}) => '${count} ומעלה',
 			'community.totalTime' => 'זמן הכנה כולל',
 			'community.anyTime' => 'כל זמן',
@@ -8017,8 +8191,6 @@ extension on Translations {
 			'community.offensiveText' => 'אי אפשר לפרסם קללות או מילים פוגעניות. נא לנסח מחדש.',
 			'sharing.title' => 'שיתוף מתכון',
 			'sharing.contactLabel' => 'אימייל או טלפון של השותף/ה',
-			_ => null,
-		} ?? switch (path) {
 			'sharing.contactHint' => 'name@example.com או 05…',
 			'sharing.roleTitle' => 'הרשאה',
 			'sharing.roleViewer' => 'צפייה בלבד',
@@ -8231,6 +8403,9 @@ extension on Translations {
 			'ingestion.tapForInfo' => 'לחיצה על קטגוריה מציגה הסבר',
 			'ingestion.sharedAppended' => 'הטקסט ששותף נוסף לסוף',
 			'ingestion.autoRunIn' => ({required Object seconds}) => 'מתחיל לנתח בעוד ${seconds}…',
+			'ingestion.autoRunTitle' => 'מנתחים את המתכון ששיתפתם',
+			'ingestion.autoRunBody' => 'הקישור ינותח אוטומטית. אפשר לבטל ולהשאיר אותו בתיבה.',
+			'ingestion.autoRunNow' => 'להתחיל עכשיו',
 			'ingestion.recentTitle' => 'אחרונים',
 			'ingestion.voiceStart' => 'הקלדה בקול',
 			'ingestion.voiceStop' => 'עצירת ההקלטה',
@@ -8500,6 +8675,8 @@ extension on Translations {
 			'receipt.sourceReceipt' => 'מקבלות',
 			'receipt.sourceManual' => 'הוזנו ידנית',
 			'receipt.deleteProduct' => 'מחיקת המוצר',
+			_ => null,
+		} ?? switch (path) {
 			'receipt.deleteProductBody' => 'כל המחירים שנשמרו למוצר הזה יימחקו.',
 			'receipt.pickFromPrices' => 'בחירה מהמחירים שלי',
 			'receipt.pickerTitle' => 'המוצרים שלי',
@@ -8531,8 +8708,6 @@ extension on Translations {
 			'unit.milliliter' => 'מ"ל',
 			'unit.liter' => 'ליטר',
 			'unit.teaspoon' => 'כפית',
-			_ => null,
-		} ?? switch (path) {
 			'unit.tablespoon' => 'כף',
 			'unit.cup' => 'כוס',
 			'unit.unit' => 'יחידה',
@@ -8588,6 +8763,8 @@ extension on Translations {
 			'ads.unlockRecipeMessage' => ({required Object count}) => 'צפה בסרטון קצר כדי לפתוח מתכון זה (נשארו עוד ${count} להיום)',
 			'ads.aiQuotaLeft' => ({required Object remaining, required Object total}) => 'נשארו לך ${remaining}/${total} חילוצי AI להיום',
 			'ads.aiQuotaReached' => 'הגעת למכסה היומית של חילוצי AI. האפשרות תיפתח מחר!',
+			'ads.aiQuotaWeekLeft' => ({required Object remaining, required Object total}) => 'השבוע: ${remaining}/${total}',
+			'ads.aiWeeklyQuotaReached' => ({required Object n}) => 'הגעת למכסה השבועית של ${n} חילוצי AI. היא מתחדשת ביום ראשון. בפרימיום אין מכסה שבועית.',
 			'ads.aiLockedHint' => 'חילוץ מקישור דורש צפייה בסרטון קצר',
 			'ads.unlockAiTitle' => 'חילוץ מתכון עם AI',
 			'ads.unlockAiMessage' => ({required Object count}) => 'צפה בסרטון קצר כדי לחלץ את המתכון מהקישור (נשארו עוד ${count} להיום)',
@@ -8692,6 +8869,7 @@ extension on Translations {
 			'upsell.colPremium' => 'פרימיום',
 			'upsell.rowAi' => 'ניתוחי AI של מתכונים',
 			'upsell.perDayWithVideo' => ({required Object n}) => '${n} ביום, עם סרטון',
+			'upsell.perDayAndWeekWithVideo' => ({required Object n, required Object w}) => '${n} ביום, עד ${w} בשבוע, עם סרטון',
 			'upsell.perDay' => ({required Object n}) => 'עד ${n} ביום',
 			'upsell.none' => '—',
 			'upsell.rowAds' => 'פרסומות',
@@ -8944,6 +9122,7 @@ extension on Translations {
 			'adminDashboard.quotaSharedFree' => 'צפיות חינם ביום',
 			'adminDashboard.quotaSharedRewarded' => 'צפיות בווידאו ביום',
 			'adminDashboard.quotaAiRewarded' => 'AI בווידאו ביום',
+			'adminDashboard.quotaAiRewardedWeekly' => 'AI בשבוע לחינמי',
 			'adminDashboard.quotaAiPremium' => 'AI לפרימיום ביום',
 			'adminDashboard.minVersion' => 'גרסה מינימלית',
 			'adminDashboard.latestVersion' => 'גרסה בחנות',
@@ -9010,6 +9189,8 @@ extension on Translations {
 			'adminDashboard.pricingSync' => 'סנכרון מחירים מ-Google',
 			'adminDashboard.pricingSynced' => ({required Object count}) => '${count} מודלים עודכנו מהמחירון של Google Cloud Billing',
 			'adminDashboard.pricingSyncFailed' => ({required Object reason}) => 'הסנכרון נכשל: ${reason}',
+			_ => null,
+		} ?? switch (path) {
 			'adminDashboard.pricingSourceCatalog' => ({required Object date}) => 'מקור: Google Cloud Billing (מחירי מחירון אמיתיים) · ${date}',
 			'adminDashboard.pricingSourceManual' => ({required Object date}) => 'מקור: הוזן ידנית · ${date}',
 			'adminDashboard.pricingSourceDefaults' => 'הערכה בלבד — לחצו על סנכרון כדי למשוך את המחירים האמיתיים מ-Google',
@@ -9045,8 +9226,6 @@ extension on Translations {
 			'adminDashboard.makeAdmin' => 'הפוך למנהל',
 			'adminDashboard.removeAdmin' => 'בטל מנהל',
 			'adminDashboard.adminHint' => 'ניהול מלא: קונסולה, פניות, הנתונים של כל חשבון, בלי הגבלת מכשירים',
-			_ => null,
-		} ?? switch (path) {
 			'adminDashboard.permissionDone' => 'ההרשאה עודכנה',
 			'adminDashboard.cappedAccounts' => ({required Object count}) => 'מוצגים רק ${count} החשבונות הראשונים',
 			'adminDashboard.cappedEvents' => ({required Object count}) => 'מוצגים רק ${count} אירועי הרכישה הראשונים',
@@ -9487,6 +9666,13 @@ extension on Translations {
 			'featureName.paywallOnQuota' => 'הצעת פרימיום כשהמכסה נגמרת',
 			'featureName.trialNudges' => 'תזכורות לניסיון פרימיום',
 			'featureName.notificationActions' => 'פעולה בלחיצה על הודעה',
+			'featureName.bookCookMode' => 'כפתור בישול בספר',
+			'featureName.cookTimerRange' => 'בחירת זמן טיימר מטווח',
+			'featureName.cookVoiceReadStep' => 'הקראת השלב במעבר',
+			'featureName.mostCookedList' => 'רשימת המתכונים שבישלתם הכי הרבה',
+			'featureName.recipeViewModes' => 'בחירת תצוגת מתכונים',
+			'featureName.recipeReorder' => 'סידור מתכונים בגרירה',
+			'featureName.bookReorder' => 'סידור ספרים בגרירה',
 			'adminConfig.intro' => 'כל ערך כאן הוא ה-Remote Config של Firebase. שינוי מתפרסם מיד לכל המשתמשים (ערכי ברירת המחדל; תנאים בקונסול נשארים כפי שהם).',
 			'adminConfig.loadFailed' => 'לא הצלחנו לטעון את התצורה',
 			'adminConfig.saveFailed' => 'הפרסום נכשל. בדקו את הערך ונסו שוב',
@@ -9517,11 +9703,14 @@ extension on Translations {
 			'adminConfig.flag.premium' => 'פרימיום',
 			'adminConfig.flag.maintenance' => 'תחזוקה',
 			'adminConfig.labels.ads_enabled' => 'פרסומות פעילות',
+			_ => null,
+		} ?? switch (path) {
 			'adminConfig.labels.ads_fail_open' => 'פתיחה כשאין סרטון',
 			'adminConfig.labels.ads_feed_interval' => 'מרווח מודעות בפיד',
 			'adminConfig.labels.quota_shared_free' => 'מתכונים משותפים חינם ביום',
 			'adminConfig.labels.quota_shared_rewarded' => 'מתכונים משותפים אחרי סרטון',
 			'adminConfig.labels.quota_ai_rewarded' => 'חילוצי AI אחרי סרטון ביום',
+			'adminConfig.labels.quota_ai_rewarded_weekly' => 'חילוצי AI בשבוע לחינמי',
 			'adminConfig.labels.share_free_recipes_weekly' => 'שיתופי מתכון בשבוע',
 			'adminConfig.labels.share_free_books_total' => 'ספרים משותפים בו-זמנית',
 			'adminConfig.labels.share_free_plans_total' => 'תפריטים משותפים בו-זמנית',
@@ -9559,8 +9748,6 @@ extension on Translations {
 			'wakeWord.examples.0' => 'היי שפי',
 			'wakeWord.examples.1' => 'היי שפי, מה לבשל היום?',
 			'wakeWord.examples.2' => 'היי שפי, תוסיף חלב לרשימת הקניות',
-			_ => null,
-		} ?? switch (path) {
 			'wakeWord.examples.3' => 'היי שפי, תפעיל טיימר לעשר דקות',
 			'wakeWord.enable' => 'להקשיב ל"היי שפי"',
 			'wakeWord.enableHint' => 'המיקרופון פתוח לזיהוי מילות ההפעלה בלבד. שום הקלטה לא נשמרת.',

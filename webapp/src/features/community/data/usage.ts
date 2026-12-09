@@ -7,11 +7,14 @@
 // ads, so the video tier follows `ads_fail_open` (the app's rule for "no
 // video could be served"): granted when it is on, refused when it is off.
 import { getRecord, updateRecord } from "../../../lib/cloud";
+import { readWeek, weekCountFor, weekOf } from "../../../lib/usageWeek";
 
 export interface DailyUsage {
   day: string;
   viewedSharedIds: string[];
   aiExtractions: number;
+  week: string;
+  weekAiExtractions: number;
 }
 
 /** yyyy-MM-dd in this device's timezone, as TrustedClock formats it. */
@@ -26,16 +29,25 @@ export function normalizeUsage(raw: unknown): DailyUsage {
     day: typeof r.day === "string" ? r.day : today(),
     viewedSharedIds: Array.isArray(r.viewedSharedIds) ? r.viewedSharedIds.filter((x): x is string => typeof x === "string") : [],
     aiExtractions: typeof r.aiExtractions === "number" ? Math.trunc(r.aiExtractions) : 0,
+    ...readWeek(r),
   };
 }
 
 export function usageToDart(u: DailyUsage): Record<string, unknown> {
-  return { day: u.day, viewedSharedIds: u.viewedSharedIds, aiExtractions: Math.trunc(u.aiExtractions) };
+  return {
+    day: u.day,
+    viewedSharedIds: u.viewedSharedIds,
+    aiExtractions: Math.trunc(u.aiExtractions),
+    week: u.week || weekOf(u.day),
+    weekAiExtractions: weekCountFor(u, u.day),
+  };
 }
 
 /** DailyUsageModel.forDay: only a later day resets (a clock moved back keeps what is stored). */
 export function forDay(u: DailyUsage, day: string): DailyUsage {
-  return day.localeCompare(u.day) > 0 ? { day, viewedSharedIds: [], aiExtractions: 0 } : u;
+  return day.localeCompare(u.day) > 0
+    ? { day, viewedSharedIds: [], aiExtractions: 0, week: weekOf(day), weekAiExtractions: weekCountFor(u, day) }
+    : u;
 }
 
 export type GateVerdict = "free" | "rewarded" | "blocked";
@@ -72,7 +84,7 @@ export async function openSharedAllowed(postId: string, authorUid: string, uid: 
   // In a transaction: the add-recipe page writes the same record.
   let allowed = false;
   await updateRecord("usage", "current", (stored) => {
-    const usage = forDay(stored ? normalizeUsage(stored) : { day: today(), viewedSharedIds: [], aiExtractions: 0 }, today());
+    const usage = forDay(stored ? normalizeUsage(stored) : { day: today(), viewedSharedIds: [], aiExtractions: 0, week: "", weekAiExtractions: 0 }, today());
     const verdict = sharedVerdict(usage.viewedSharedIds.length, usage.viewedSharedIds.includes(postId), cfg.number("quota_shared_free", 3), cfg.number("quota_shared_rewarded", 3));
     allowed = verdict !== "blocked" && !(verdict === "rewarded" && !bool(cfg, "ads_fail_open", true));
     if (!allowed || usage.viewedSharedIds.includes(postId)) return null;
@@ -85,6 +97,6 @@ export async function openSharedAllowed(postId: string, authorUid: string, uid: 
 export async function freeViewsLeft(uid: string, cfg: QuotaConfig): Promise<number | null> {
   if (adFree(cfg) || !uid) return null;
   const stored = await getRecord<unknown>("usage", "current");
-  const usage = forDay(stored ? normalizeUsage(stored) : { day: today(), viewedSharedIds: [], aiExtractions: 0 }, today());
+  const usage = forDay(stored ? normalizeUsage(stored) : { day: today(), viewedSharedIds: [], aiExtractions: 0, week: "", weekAiExtractions: 0 }, today());
   return Math.max(0, cfg.number("quota_shared_free", 3) - usage.viewedSharedIds.length);
 }

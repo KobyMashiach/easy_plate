@@ -136,4 +136,82 @@ void main() {
       reason: 'premium has its own console-tuned ceiling',
     );
   });
+
+  group('weekly AI ceiling for a free account', () {
+    const oneADay = QuotaLimits(
+      freeSharedViews: 3,
+      rewardedSharedViews: 3,
+      rewardedAiExtractions: 1,
+      premiumAiExtractions: 10,
+      rewardedAiExtractionsWeekly: 3,
+    );
+
+    test('one a day until three in the week', () {
+      expect(
+        DailyQuotaPolicy.aiExtraction(
+          usedToday: 0,
+          usedThisWeek: 2,
+          premium: false,
+          limits: oneADay,
+        ),
+        GateVerdict.rewarded,
+      );
+      expect(
+        DailyQuotaPolicy.aiExtraction(
+          usedToday: 0,
+          usedThisWeek: 3,
+          premium: false,
+          limits: oneADay,
+        ),
+        GateVerdict.blocked,
+      );
+      expect(
+        DailyQuotaPolicy.aiBlockedByWeek(
+          usedToday: 0,
+          usedThisWeek: 3,
+          premium: false,
+          limits: oneADay,
+        ),
+        isTrue,
+      );
+      expect(
+        DailyQuotaPolicy.remainingAiExtractions(
+          0,
+          oneADay,
+          usedThisWeek: 3,
+        ),
+        0,
+      );
+    });
+
+    test('premium has no weekly ceiling', () {
+      expect(
+        DailyQuotaPolicy.aiExtraction(
+          usedToday: 0,
+          usedThisWeek: 50,
+          premium: true,
+          limits: oneADay,
+        ),
+        GateVerdict.free,
+      );
+    });
+
+    test('0 in the console turns the weekly ceiling off', () {
+      const off = QuotaLimits(
+        freeSharedViews: 3,
+        rewardedSharedViews: 3,
+        rewardedAiExtractions: 1,
+        premiumAiExtractions: 10,
+      );
+      expect(
+        DailyQuotaPolicy.aiExtraction(
+          usedToday: 0,
+          usedThisWeek: 9,
+          premium: false,
+          limits: off,
+        ),
+        GateVerdict.rewarded,
+      );
+    });
+  });
 }

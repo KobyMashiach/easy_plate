@@ -47,25 +47,38 @@ List<RecipeEntity> recentlyCooked(
   return [for (final h in records.take(limit)) byId[h.recipeId]!];
 }
 
-/// The recipes for the "most cooked" row: cooked at least [minCount] times,
-/// most first, the more recent breaking a tie. One cook does not make a
-/// favourite, and the row would only repeat the recent one.
-List<RecipeEntity> mostCooked(
+/// Every cooked recipe still in [recipes], with its record: most cooked
+/// first, the more recent breaking a tie. What the full ranked list shows.
+List<(RecipeEntity, CookRecord)> cookRanking(
   Map<String, CookRecord> history,
-  List<RecipeEntity> recipes, {
-  int limit = 10,
-  int minCount = 2,
-}) {
+  List<RecipeEntity> recipes,
+) {
   final byId = {for (final r in recipes) r.id: r};
   final records =
-      history.values
-          .where((h) => h.count >= minCount && byId.containsKey(h.recipeId))
-          .toList()
+      history.values.where((h) => byId.containsKey(h.recipeId)).toList()
         ..sort((a, b) {
           final byCount = b.count.compareTo(a.count);
           return byCount != 0 ? byCount : b.lastAt.compareTo(a.lastAt);
         });
-  return [for (final h in records.take(limit)) byId[h.recipeId]!];
+  return [for (final h in records) (byId[h.recipeId]!, h)];
+}
+
+/// The recipes for the "most cooked" row: those cooked at least [minCount]
+/// times, most first, up to [limit]. Fewer than [minShown] of those and
+/// the row fills up to [minShown] with the next in the ranking — the most
+/// recent of the once-cooked — so it never shows only one or two while
+/// more was cooked. Less cooked than that and it shows what there is.
+List<(RecipeEntity, CookRecord)> mostCooked(
+  Map<String, CookRecord> history,
+  List<RecipeEntity> recipes, {
+  int limit = 10,
+  int minCount = 2,
+  int minShown = 3,
+}) {
+  final ranked = cookRanking(history, recipes);
+  final favourites = ranked.where((e) => e.$2.count >= minCount).length;
+  final shown = favourites.clamp(minShown, limit);
+  return ranked.take(shown).toList();
 }
 
 /// [history] with one more cook of [recipeId] at [at], trimmed to the
@@ -105,6 +118,9 @@ class RecipesUiStore {
   static const boxName = 'recipesUiBox';
   static const _cooksKey = 'cookHistory';
   static const _lastBookKey = 'lastBookId';
+  static const _viewModeKey = 'recipesViewMode';
+  static const _orderKey = 'recipesOrder';
+  static const _bookOrderKey = 'booksOrder';
 
   /// Moves on after every write, so a row on screen can read again.
   final ValueNotifier<int> revision = ValueNotifier(0);
@@ -161,4 +177,129 @@ class RecipesUiStore {
       debugPrint('Last book write failed: $e');
     }
   }
+
+  /// How My Recipes lays its recipes out: the name of a view mode, or null
+  /// for the default. Kept per account on this device.
+  Future<String?> viewMode() async {
+    try {
+      final box = await UserScope().open<String>(boxName);
+      return box.get(_viewModeKey);
+    } catch (e) {
+      debugPrint('View mode read failed: $e');
+      return null;
+    }
+  }
+
+  Future<void> setViewMode(String mode) async {
+    try {
+      final box = await UserScope().open<String>(boxName);
+      await box.put(_viewModeKey, mode);
+    } catch (e) {
+      debugPrint('View mode write failed: $e');
+    }
+  }
+
+  /// The order the cook dragged My Recipes into: recipe ids, first to
+  /// last. Empty until they reorder, or after a reset.
+  Future<List<String>> recipeOrder() async {
+    try {
+      final box = await UserScope().open<String>(boxName);
+      final raw = box.get(_orderKey);
+      if (raw == null) return const [];
+      final json = jsonDecode(raw);
+      return json is List ? [for (final id in json) '$id'] : const [];
+    } catch (e) {
+      debugPrint('Recipe order read failed: $e');
+      return const [];
+    }
+  }
+
+  /// The order the shelf's books were dragged into; empty until then.
+  Future<List<String>> bookOrder() => _readIds(_bookOrderKey);
+
+  Future<void> setBookOrder(List<String> ids) => _writeIds(_bookOrderKey, ids);
+
+  Future<List<String>> _readIds(String key) async {
+    try {
+      final box = await UserScope().open<String>(boxName);
+      final raw = box.get(key);
+      if (raw == null) return const [];
+      final json = jsonDecode(raw);
+      return json is List ? [for (final id in json) '$id'] : const [];
+    } catch (e) {
+      debugPrint('Order read failed ($key): $e');
+      return const [];
+    }
+  }
+
+  Future<void> _writeIds(String key, List<String> ids) async {
+    try {
+      final box = await UserScope().open<String>(boxName);
+      ids.isEmpty ? await box.delete(key) : await box.put(key, jsonEncode(ids));
+    } catch (e) {
+      debugPrint('Order write failed ($key): $e');
+    }
+  }
+
+  Future<void> setRecipeOrder(List<String> ids) async {
+    try {
+      final box = await UserScope().open<String>(boxName);
+      ids.isEmpty
+          ? await box.delete(_orderKey)
+          : await box.put(_orderKey, jsonEncode(ids));
+    } catch (e) {
+      debugPrint('Recipe order write failed: $e');
+    }
+  }
 }
+
+/// [items] in a dragged [order] of ids. An item the order does not know
+/// yet (added since) comes first, where it is found; ids of items gone are
+/// simply skipped.
+List<T> inDraggedOrder<T>(
+  List<T> items,
+  List<String> order,
+  String Function(T) idOf,
+) {
+  if (order.isEmpty) return items;
+  final rank = {for (final (i, id) in order.indexed) id: i};
+  final fresh = [
+    for (final item in items)
+      if (!rank.containsKey(idOf(item))) item,
+  ];
+  final known = [
+    for (final item in items)
+      if (rank.containsKey(idOf(item))) item,
+  ]..sort((a, b) => rank[idOf(a)]!.compareTo(rank[idOf(b)]!));
+  return [...fresh, ...known];
+}
+
+/// The whole order after part of it was dragged: [all] as shown now, with
+/// the places of [reordered]'s items refilled in their new order. A tab or
+/// a search reorders only what it shows; the rest keeps its place.
+List<String> draggedOrderWithMoved<T>(
+  List<T> all,
+  List<T> reordered,
+  String Function(T) idOf,
+) {
+  final moved = {for (final item in reordered) idOf(item)};
+  final next = reordered.iterator;
+  return [
+    for (final item in all)
+      if (moved.contains(idOf(item)) && next.moveNext())
+        idOf(next.current)
+      else
+        idOf(item),
+  ];
+}
+
+/// My Recipes in the cook's dragged [order] (see [inDraggedOrder]).
+List<RecipeEntity> inCustomOrder(
+  List<RecipeEntity> recipes,
+  List<String> order,
+) => inDraggedOrder(recipes, order, (r) => r.id);
+
+List<String> orderWithMoved(
+  List<RecipeEntity> all,
+  List<RecipeEntity> reordered,
+) => draggedOrderWithMoved(all, reordered, (r) => r.id);

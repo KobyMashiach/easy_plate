@@ -27,17 +27,53 @@ import 'shopping_reminder_service.dart';
 /// the wall-clock moment it ends, not by counting ticks: a process that was
 /// frozen in the background or relaunched still shows the right remainder.
 class CookTimer {
-  final int total;
+  int _total;
   int _remaining;
   bool finished = false;
+
+  /// The range the step was written with ("10–13 minutes"): the timer
+  /// starts at [rangeMin] and the cook may pick any length up to
+  /// [rangeMax] before starting it. Equal when the step names one value.
+  final int rangeMin;
+  final int rangeMax;
 
   /// Epoch milliseconds the countdown reaches zero; null while paused.
   int? endsAtMs;
 
-  CookTimer({required this.total, int? remaining, this.endsAtMs})
-    : _remaining = remaining ?? total;
+  CookTimer({
+    required int total,
+    int? remaining,
+    this.endsAtMs,
+    int? rangeMin,
+    int? rangeMax,
+  }) : _total = total,
+       _remaining = remaining ?? total,
+       rangeMin = rangeMin ?? total,
+       rangeMax = max(rangeMax ?? total, rangeMin ?? total);
+
+  /// A timer for a step's parsed duration, at the bottom of its range.
+  factory CookTimer.forRange(({int min, int max}) range) =>
+      CookTimer(total: range.min, rangeMin: range.min, rangeMax: range.max);
+
+  int get total => _total;
 
   bool get running => endsAtMs != null;
+
+  /// The step gave a range to choose from.
+  bool get hasRange => rangeMax > rangeMin;
+
+  /// Not started since its last reset: its length may still change.
+  bool get idle => !running && !finished && _remaining == _total;
+
+  /// Picks the length within the step's range; only before it starts.
+  bool choose(int seconds) {
+    if (!idle) return false;
+    final picked = seconds.clamp(rangeMin, rangeMax);
+    if (picked == _total) return false;
+    _total = picked;
+    _remaining = picked;
+    return true;
+  }
 
   int get remaining {
     final ends = endsAtMs;
@@ -77,16 +113,20 @@ class CookTimer {
   }
 
   Map<String, dynamic> toJson() => {
-    'total': total,
+    'total': _total,
     'remaining': _remaining,
     'finished': finished,
     'endsAtMs': endsAtMs,
+    'rangeMin': rangeMin,
+    'rangeMax': rangeMax,
   };
 
   factory CookTimer.fromJson(Map<String, dynamic> json) => CookTimer(
     total: json['total'] as int,
     remaining: json['remaining'] as int?,
     endsAtMs: json['endsAtMs'] as int?,
+    rangeMin: json['rangeMin'] as int?,
+    rangeMax: json['rangeMax'] as int?,
   )..finished = json['finished'] as bool? ?? false;
 }
 
@@ -129,18 +169,20 @@ class CookSession {
     final sameCount = edited.steps.length == recipe.steps.length;
     final kept = <int, CookTimer>{};
     for (var i = 0; i < edited.steps.length; i++) {
-      final seconds = parseStepDuration(edited.steps[i]);
+      final range = parseStepDurationRange(edited.steps[i]);
       final old = i < recipe.steps.length ? timers[i] : null;
       // Unchanged text keeps its timer; so does a translation (same count,
-      // same duration). A new duration rebuilds it.
+      // same range). A new duration rebuilds it.
       final unchanged =
           old != null &&
           (recipe.steps[i] == edited.steps[i] ||
-              (sameCount && seconds == old.total));
+              (sameCount &&
+                  range?.min == old.rangeMin &&
+                  range?.max == old.rangeMax));
       if (unchanged) {
         kept[i] = old;
-      } else if (seconds != null) {
-        kept[i] = CookTimer(total: seconds);
+      } else if (range != null) {
+        kept[i] = CookTimer.forRange(range);
       }
     }
     final dropped = [
@@ -310,8 +352,8 @@ class CookSessionService extends ChangeNotifier with WidgetsBindingObserver {
     );
     final session = CookSession(recipe: recipe, slot: slot);
     for (var i = 0; i < recipe.steps.length; i++) {
-      final seconds = parseStepDuration(recipe.steps[i]);
-      if (seconds != null) session.timers[i] = CookTimer(total: seconds);
+      final range = parseStepDurationRange(recipe.steps[i]);
+      if (range != null) session.timers[i] = CookTimer.forRange(range);
     }
     _sessions[recipe.id] = session;
     // A new session is one cook, for the "recently / most cooked" rows; a
@@ -347,6 +389,16 @@ class CookSessionService extends ChangeNotifier with WidgetsBindingObserver {
     }
     HapticFeedback.selectionClick();
     _ensureTicking();
+    _persist();
+    _notify();
+  }
+
+  /// The cook's pick within a step's range ("10–13 minutes"), before
+  /// the timer starts.
+  void chooseTimerLength(String recipeId, int index, int seconds) {
+    final timer = _sessions[recipeId]?.timers[index];
+    if (timer == null || !timer.choose(seconds)) return;
+    HapticFeedback.selectionClick();
     _persist();
     _notify();
   }

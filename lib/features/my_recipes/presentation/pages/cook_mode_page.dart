@@ -17,6 +17,7 @@ import '../../../../core/widgets/measurement_unit_label.dart';
 import '../../../../core/widgets/press_scale.dart';
 import '../../domain/entities/recipe_entity.dart';
 import '../../domain/entities/recipe_ingredient_entity.dart';
+import '../../domain/step_ingredients.dart';
 import '../widgets/ingredient_section_heading.dart';
 import '../../domain/cook_voice_command.dart';
 import '../cook_voice_listener.dart';
@@ -52,6 +53,7 @@ class _CookModePageState extends State<CookModePage> {
     final cook = _session.start(widget.recipe);
     _session.screenShown(_id);
     _pages = PageController(initialPage: cook.stepIndex);
+    _readIndex = cook.stepIndex;
     _session.addListener(_followSession);
     // No wakelock on the web and in tests; cooking carries on without it.
     unawaited(WakelockPlus.enable().catchError((_) {}));
@@ -68,6 +70,27 @@ class _CookModePageState extends State<CookModePage> {
   /// while the feature is off.
   CookVoiceListener? _voice;
 
+  /// The step last read aloud, or the one the screen opened on: a settle
+  /// on another step reads that one while the microphone is on.
+  int _readIndex = 0;
+
+  /// With the microphone on, the cook is not looking: whatever moved the
+  /// page (a spoken "next", a button, a swipe, Shefi), the new step is read
+  /// aloud once it settles. Called after every scroll end of the pager.
+  void _readIfMoved() {
+    final voice = _voice;
+    if (!mounted || voice == null || _steps.isEmpty || !_pages.hasClients) {
+      return;
+    }
+    final index = _pages.page?.round();
+    if (index == null || index == _readIndex) return;
+    _readIndex = index;
+    if (!voice.enabled.value || !FeaturesFlags.cookVoiceReadStep.isEnabled) {
+      return;
+    }
+    unawaited(voice.speak(_steps[index.clamp(0, _steps.length - 1)]));
+  }
+
   void _onVoiceCommand(CookVoiceCommand command) {
     if (!mounted || _steps.isEmpty) return;
     HapticFeedback.selectionClick();
@@ -79,6 +102,7 @@ class _CookModePageState extends State<CookModePage> {
       case CookVoiceCommand.previous:
         _go(_index - 1);
       case CookVoiceCommand.repeat:
+        _readIndex = _index;
         unawaited(_voice?.speak(_steps[_index]));
       case CookVoiceCommand.timer:
         final timer = _cook?.timers[_index];
@@ -130,8 +154,13 @@ class _CookModePageState extends State<CookModePage> {
     _go(target);
   }
 
-  bool _onScrollEnd(ScrollEndNotification _) {
-    WidgetsBinding.instance.addPostFrameCallback((_) => _followSession());
+  bool _onScrollEnd(ScrollEndNotification notification) {
+    // Depth 0 is the pager itself; a step's own list scrolling ends deeper.
+    final pager = notification.depth == 0;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _followSession();
+      if (pager) _readIfMoved();
+    });
     return false;
   }
 
@@ -166,18 +195,8 @@ class _CookModePageState extends State<CookModePage> {
 
   /// The ingredients whose name appears in the step text, so the amount is
   /// right under the instruction that uses it.
-  List<RecipeIngredientEntity> _ingredientsIn(String step) {
-    final haystack = step.toLowerCase();
-    return widget.recipe.ingredients.where((ingredient) {
-      final name = ingredient.name.trim().toLowerCase();
-      if (name.length < 3) return false;
-      if (haystack.contains(name)) return true;
-      // The step often uses the first word only: "the salmon", not
-      // "salmon fillets". A word needs some length to be meaningful.
-      final head = name.split(RegExp(r'\s+')).first;
-      return head.length >= 4 && haystack.contains(head);
-    }).toList();
-  }
+  List<RecipeIngredientEntity> _ingredientsIn(String step) =>
+      ingredientsInStep(step, widget.recipe.ingredients);
 
   @override
   Widget build(BuildContext context) {
@@ -320,6 +339,8 @@ class _CookModePageState extends State<CookModePage> {
                               timer: cook.timers[i],
                               onToggleTimer: () => _session.toggleTimer(_id, i),
                               onResetTimer: () => _session.resetTimer(_id, i),
+                              onChooseLength: (seconds) =>
+                                  _session.chooseTimerLength(_id, i, seconds),
                             ),
                           ),
                         ),
@@ -597,6 +618,7 @@ class _StepPage extends StatelessWidget {
   final CookTimer? timer;
   final VoidCallback onToggleTimer;
   final VoidCallback onResetTimer;
+  final ValueChanged<int> onChooseLength;
 
   const _StepPage({
     required this.number,
@@ -605,6 +627,7 @@ class _StepPage extends StatelessWidget {
     required this.timer,
     required this.onToggleTimer,
     required this.onResetTimer,
+    required this.onChooseLength,
   });
 
   @override
@@ -627,6 +650,7 @@ class _StepPage extends StatelessWidget {
               timer: timer!,
               onToggle: onToggleTimer,
               onReset: onResetTimer,
+              onChooseLength: onChooseLength,
             ),
           ),
         ClayCard(
@@ -739,11 +763,13 @@ class _TimerCard extends StatelessWidget {
   final CookTimer timer;
   final VoidCallback onToggle;
   final VoidCallback onReset;
+  final ValueChanged<int> onChooseLength;
 
   const _TimerCard({
     required this.timer,
     required this.onToggle,
     required this.onReset,
+    required this.onChooseLength,
   });
 
   @override
@@ -804,6 +830,31 @@ class _TimerCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           ClayProgressBar(value: timer.progress, height: AppSpacing.base),
+          // "10–13 minutes": the length is the cook's to pick, until the
+          // timer starts. Hidden once it runs; a reset brings it back.
+          if (timer.hasRange &&
+              timer.idle &&
+              FeaturesFlags.cookTimerRange.isEnabled) ...[
+            const SizedBox(height: AppSpacing.gutter),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    t.cookMode.chooseLength,
+                    style: AppTextStyles.labelMd.copyWith(
+                      color: AppColors.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                _LengthDropdown(
+                  options: timerLengthOptions(timer.rangeMin, timer.rangeMax),
+                  selected: timer.total,
+                  onChanged: onChooseLength,
+                ),
+              ],
+            ),
+          ],
           const SizedBox(height: AppSpacing.gutter),
           Row(
             children: [
@@ -837,6 +888,98 @@ class _TimerCard extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+String _lengthLabel(int seconds) => seconds % 60 == 0
+    ? t.cookMode.minutesShort(n: seconds ~/ 60)
+    : formatClock(seconds);
+
+/// The timer's length within a step's range: one field showing the pick,
+/// with an arrow; a tap drops down every length the step allows.
+class _LengthDropdown extends StatelessWidget {
+  final List<int> options;
+  final int selected;
+  final ValueChanged<int> onChanged;
+
+  const _LengthDropdown({
+    required this.options,
+    required this.selected,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return PopupMenuButton<int>(
+      initialValue: selected,
+      tooltip: t.cookMode.chooseLength,
+      onSelected: onChanged,
+      position: PopupMenuPosition.under,
+      color: AppColors.surfaceContainerLowest,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.md),
+      ),
+      // A long range ("1–2 hours") scrolls inside the menu.
+      constraints: const BoxConstraints(minWidth: 140, maxHeight: 360),
+      itemBuilder: (context) => [
+        for (final seconds in options)
+          PopupMenuItem<int>(
+            value: seconds,
+            height: 48,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    _lengthLabel(seconds),
+                    style: AppTextStyles.bodyLg.copyWith(
+                      color: seconds == selected
+                          ? AppColors.primary
+                          : AppColors.onSurface,
+                      fontWeight: seconds == selected
+                          ? FontWeight.w700
+                          : FontWeight.w500,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ),
+                if (seconds == selected)
+                  Icon(Icons.check_rounded, size: 20, color: AppColors.primary),
+              ],
+            ),
+          ),
+      ],
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 48),
+        padding: const EdgeInsetsDirectional.only(
+          start: AppSpacing.md,
+          end: AppSpacing.sm,
+        ),
+        decoration: ShapeDecoration(
+          color: AppColors.surfaceContainerLow,
+          shape: StadiumBorder(
+            side: BorderSide(color: AppColors.outlineVariant),
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              _lengthLabel(selected),
+              style: AppTextStyles.bodyLg.copyWith(
+                color: AppColors.primary,
+                fontWeight: FontWeight.w700,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+            const SizedBox(width: AppSpacing.xs),
+            Icon(
+              Icons.keyboard_arrow_down_rounded,
+              color: AppColors.primary,
+            ),
+          ],
+        ),
       ),
     );
   }

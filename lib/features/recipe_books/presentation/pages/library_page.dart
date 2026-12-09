@@ -29,6 +29,8 @@ import '../../../../core/widgets/app_dialog.dart';
 import '../../../../core/walkthrough/walkthrough.dart';
 import '../../../../core/walkthrough/app_walkthroughs.dart';
 import '../../../../core/features/feature_gate.dart';
+import '../../../../core/widgets/drag_order_sheet.dart';
+import '../../../my_recipes/data/datasources/recipes_ui_store.dart';
 
 class LibraryPage extends StatelessWidget {
   const LibraryPage({super.key});
@@ -64,63 +66,86 @@ class LibraryPage extends StatelessWidget {
                             ),
                           ),
                         )
-                      : ClayFloatingHeaderView(
-                          title: t.books.myLibrary,
-                          subtitle: t.books.librarySubtitle,
-                          bottomGap: AppSpacing.lg,
-                          trailing: WalkthroughTarget(
-                            id: WalkthroughIds.libraryAdd,
-                            child: ClayIconButton(
-                              icon: Icons.add_rounded,
-                              filled: true,
-                              size: 48,
-                              tooltip: t.books.newBook,
-                              onTap: () => _showCreateBookDialog(context),
+                      : _OrderedShelf(
+                          books: books,
+                          builder: (books, onReorder) => ClayFloatingHeaderView(
+                            title: t.books.myLibrary,
+                            subtitle: t.books.librarySubtitle,
+                            bottomGap: AppSpacing.lg,
+                            // The drag-to-order button beside the plus, when
+                            // there is something to order.
+                            trailingWidth: onReorder == null
+                                ? 48
+                                : 48 + AppSpacing.sm + 48,
+                            trailing: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (onReorder != null) ...[
+                                  ClayIconButton(
+                                    icon: Icons.swap_vert_rounded,
+                                    size: 48,
+                                    tooltip: t.recipe.viewModes.reorder,
+                                    onTap: onReorder,
+                                  ),
+                                  const SizedBox(width: AppSpacing.sm),
+                                ],
+                                WalkthroughTarget(
+                                  id: WalkthroughIds.libraryAdd,
+                                  child: ClayIconButton(
+                                    icon: Icons.add_rounded,
+                                    filled: true,
+                                    size: 48,
+                                    tooltip: t.books.newBook,
+                                    onTap: () => _showCreateBookDialog(context),
+                                  ),
+                                ),
+                              ],
                             ),
+                            slivers: [
+                              SliverPadding(
+                                padding: EdgeInsets.fromLTRB(
+                                  AppSpacing.marginMobile,
+                                  0,
+                                  AppSpacing.marginMobile,
+                                  ClayNavDock.bottomPadding(context),
+                                ),
+                                sliver: SliverGrid.builder(
+                                  gridDelegate:
+                                      const SliverGridDelegateWithFixedCrossAxisCount(
+                                        crossAxisCount: 2,
+                                        mainAxisSpacing: AppSpacing.lg,
+                                        crossAxisSpacing: AppSpacing.gutter,
+                                        childAspectRatio: 0.72,
+                                      ),
+                                  itemCount: books.length,
+                                  itemBuilder: (context, index) {
+                                    final book = books[index];
+                                    return BookCoverCard(
+                                      book: book,
+                                      // Reload on return: the cover can be changed
+                                      // inside the book, and this page is kept
+                                      // alive by the IndexedStack so it would
+                                      // otherwise keep showing the old shelf.
+                                      onTap: () async {
+                                        final bloc = context
+                                            .read<LibraryBloc>();
+                                        await context.pushNamed(
+                                          Routing.bookDetails,
+                                          extra: book.id,
+                                        );
+                                        // A sign-out redirect may have closed
+                                        // the shelf meanwhile.
+                                        if (bloc.isClosed) return;
+                                        bloc.add(const LibraryEvent.init());
+                                      },
+                                      onLongPress: () =>
+                                          _showBookOptions(context, book),
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
                           ),
-                          slivers: [
-                            SliverPadding(
-                              padding: EdgeInsets.fromLTRB(
-                                AppSpacing.marginMobile,
-                                0,
-                                AppSpacing.marginMobile,
-                                ClayNavDock.bottomPadding(context),
-                              ),
-                              sliver: SliverGrid.builder(
-                                gridDelegate:
-                                    const SliverGridDelegateWithFixedCrossAxisCount(
-                                      crossAxisCount: 2,
-                                      mainAxisSpacing: AppSpacing.lg,
-                                      crossAxisSpacing: AppSpacing.gutter,
-                                      childAspectRatio: 0.72,
-                                    ),
-                                itemCount: books.length,
-                                itemBuilder: (context, index) {
-                                  final book = books[index];
-                                  return BookCoverCard(
-                                    book: book,
-                                    // Reload on return: the cover can be changed
-                                    // inside the book, and this page is kept
-                                    // alive by the IndexedStack so it would
-                                    // otherwise keep showing the old shelf.
-                                    onTap: () async {
-                                      final bloc = context.read<LibraryBloc>();
-                                      await context.pushNamed(
-                                        Routing.bookDetails,
-                                        extra: book.id,
-                                      );
-                                      // A sign-out redirect may have closed
-                                      // the shelf meanwhile.
-                                      if (bloc.isClosed) return;
-                                      bloc.add(const LibraryEvent.init());
-                                    },
-                                    onLongPress: () =>
-                                        _showBookOptions(context, book),
-                                  );
-                                },
-                              ),
-                            ),
-                          ],
                         ),
                 LibraryError(error: final error) => ErrorRetryView(
                   error: error,
@@ -440,5 +465,74 @@ class LibraryPage extends StatelessWidget {
     // Same reload as opening from the shelf: the cover may have changed inside.
     if (bloc.isClosed) return;
     bloc.add(const LibraryEvent.init());
+  }
+}
+
+/// The shelf in the order its books were dragged into (flag `bookReorder`),
+/// kept per account on this device; a book added since comes first.
+/// [builder] gets the books in that order and the drag sheet's opener —
+/// null while the flag is off or there is only one book.
+class _OrderedShelf extends StatefulWidget {
+  final List<RecipeBookEntity> books;
+  final Widget Function(
+    List<RecipeBookEntity> books,
+    VoidCallback? onReorder,
+  )
+  builder;
+
+  const _OrderedShelf({required this.books, required this.builder});
+
+  @override
+  State<_OrderedShelf> createState() => _OrderedShelfState();
+}
+
+class _OrderedShelfState extends State<_OrderedShelf> {
+  List<String> _order = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    RecipesUiStore.instance.bookOrder().then((order) {
+      if (mounted) setState(() => _order = order);
+    });
+  }
+
+  String _id(RecipeBookEntity book) => book.id;
+
+  Future<void> _reorder(List<RecipeBookEntity> shown) {
+    return showDragOrderSheet<RecipeBookEntity>(
+      context,
+      items: shown,
+      idOf: _id,
+      titleOf: (book) => book.title,
+      thumbnailOf: (book) => ClayImage(
+        fileName: book.coverImageFileName,
+        remotePath: book.coverImageStoragePath,
+        fallbackIcon: Icons.auto_stories_rounded,
+        radius: AppRadius.std,
+        fallbackIconSize: 20,
+      ),
+      onChanged: (reordered) {
+        final next = draggedOrderWithMoved(shown, reordered, _id);
+        setState(() => _order = next);
+        RecipesUiStore.instance.setBookOrder(next);
+      },
+      onReset: () {
+        setState(() => _order = const []);
+        RecipesUiStore.instance.setBookOrder(const []);
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = FeaturesFlags.bookReorder.isEnabled;
+    final books = enabled
+        ? inDraggedOrder(widget.books, _order, _id)
+        : widget.books;
+    return widget.builder(
+      books,
+      enabled && books.length > 1 ? () => _reorder(books) : null,
+    );
   }
 }

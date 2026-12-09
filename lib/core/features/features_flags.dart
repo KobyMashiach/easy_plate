@@ -295,7 +295,43 @@ enum FeaturesFlags {
   /// paywall, one of the app's screens, or a link — on the push, in the
   /// popup while the app is open, and as a button on the inbox item.
   /// Hidden, such a message opens the inbox like any other.
-  notificationActions('ff_notification_actions')
+  notificationActions('ff_notification_actions'),
+
+  /// A "start cooking" button on each recipe page of a book, so cook mode
+  /// opens without leaving the book for the recipe screen. Still behind
+  /// [cookMode] (Premium) — hidden there, hidden here.
+  bookCookMode('ff_book_cook_mode'),
+
+  /// In cook mode, a step written with a range ("10–13 minutes") lets the
+  /// cook pick the timer's length within it before starting. Hidden, the
+  /// timer runs the range's lower end as before.
+  cookTimerRange('ff_cook_timer_range'),
+
+  /// Cook mode with the microphone on: every move to another step (by
+  /// voice, button or swipe) reads the new step aloud. Hidden, steps are
+  /// read only when the cook says "השמע".
+  cookVoiceReadStep('ff_cook_voice_read_step'),
+
+  /// The arrow beside "בישלתם הכי הרבה" in My Recipes: every recipe this
+  /// device cooked, as a ranked list (gold, silver, bronze for the top
+  /// three) with its photo, prep time and how many times it was cooked.
+  /// Still under [recentCooked]: hidden there, hidden here.
+  mostCookedList('ff_most_cooked_list'),
+
+  /// My Recipes' layout picker beside the search: large, 2 or 4 per row,
+  /// list, compact list or magazine. Hidden, the page keeps two cards to a
+  /// row and the button is gone.
+  recipeViewModes('ff_recipe_view_modes'),
+
+  /// My Recipes in the cook's own order: a sheet (from the layout picker)
+  /// where recipes are held and dragged into place. Hidden, the order is
+  /// the stored one and any dragged order is ignored.
+  recipeReorder('ff_recipe_reorder'),
+
+  /// The shelf in the reader's own order: a button beside the plus opens
+  /// a sheet where books are held and dragged into place, kept on this
+  /// device. Hidden, the shelf keeps its stored order.
+  bookReorder('ff_book_reorder')
   ;
 
   /// The Remote Config parameter name.

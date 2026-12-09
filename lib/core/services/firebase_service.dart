@@ -66,6 +66,9 @@ class FirebaseService {
     quotaSharedFreeKey: 3,
     quotaSharedRewardedKey: 3,
     quotaAiRewardedKey: 2,
+    // A free account's AI extractions per week (Sunday to Saturday), on
+    // top of the daily count; 0 means no weekly ceiling.
+    quotaAiRewardedWeeklyKey: 3,
     // Premium's own ceiling on AI extractions: no video, but every call is
     // paid for, so it is a bigger number rather than none.
     quotaAiPremiumKey: 10,
@@ -106,6 +109,7 @@ class FirebaseService {
   static const quotaSharedFreeKey = 'quota_shared_free';
   static const quotaSharedRewardedKey = 'quota_shared_rewarded';
   static const quotaAiRewardedKey = 'quota_ai_rewarded';
+  static const quotaAiRewardedWeeklyKey = 'quota_ai_rewarded_weekly';
   static const quotaAiPremiumKey = 'quota_ai_premium';
   static const shareFreeRecipesWeeklyKey = 'share_free_recipes_weekly';
   static const shareFreeBooksKey = 'share_free_books_total';
