@@ -15,7 +15,8 @@ import '../widgets/session_takeover_sheet.dart';
 
 /// Where a device that may not hold the account is kept: another device
 /// has the session (with a way to try again once it signed out), or the
-/// month ran out (with the way back to sign in). Nothing else is reachable
+/// month ran out — that one signs out by itself and lands on the login screen,
+/// with the way back to sign in shown only if that failed. Nothing else is reachable
 /// while the session's stage is [AuthStage.otherDevice] or
 /// [AuthStage.sessionExpired].
 class SessionGatePage extends StatelessWidget {
@@ -67,6 +68,26 @@ class SessionGatePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final session = AuthSessionService();
     final other = session.stage == AuthStage.otherDevice;
+    if (!other) {
+      // An expired session signs itself out and the gate moves to the login
+      // screen; the card below is only for a sign-out that failed.
+      return ValueListenableBuilder<bool>(
+        valueListenable: session.expiredSignOutFailed,
+        builder: (context, failed, _) => failed
+            ? _card(context, session, other: false)
+            : const ClayScaffold(
+                body: Center(child: CircularProgressIndicator()),
+              ),
+      );
+    }
+    return _card(context, session, other: true);
+  }
+
+  Widget _card(
+    BuildContext context,
+    AuthSessionService session, {
+    required bool other,
+  }) {
     final refusal = session.sessionRefusal;
     final String body;
     if (other) {
