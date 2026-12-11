@@ -84,6 +84,7 @@ class AuthSessionService extends ChangeNotifier {
   factory AuthSessionService() => _instance;
   AuthSessionService._internal();
 
+  AuthRepository? _auth;
   UserProfileRepository? _profiles;
   UserPreferencesRepository? _preferences;
   NotificationsRepository? _notifications;
@@ -164,6 +165,7 @@ class AuthSessionService extends ChangeNotifier {
     _bound = true;
     _boundAt = DateTime.now();
 
+    _auth = auth;
     _profiles = profiles;
     _preferences = preferences;
     _notifications = notifications;
@@ -200,6 +202,7 @@ class AuthSessionService extends ChangeNotifier {
       AdminInboxService().unbind();
       _blockMessage = null;
       _sessionRefusal = null;
+      expiredSignOutFailed.value = false;
       DeviceSessionService().unwatch();
       DeviceSessionService().stopWaiting();
       // Sent with the release already (the sign-out path runs it first);
@@ -611,6 +614,28 @@ class AuthSessionService extends ChangeNotifier {
           ? AuthStage.otherDevice
           : AuthStage.sessionExpired,
     );
+    if (end == SessionEnd.expired) unawaited(_signOutExpired());
+  }
+
+  /// Whether the sign-out that follows an expired session failed. Only then
+  /// does the session screen show its "sign in again" card; otherwise the
+  /// user never sees it and lands on the login screen.
+  final expiredSignOutFailed = ValueNotifier<bool>(false);
+
+  /// An expired session has nothing to offer but signing in again, so the
+  /// account is signed out right away and the gate moves to the login
+  /// screen by itself. The stage stays [AuthStage.sessionExpired] until the
+  /// sign-out lands, so the account is not reachable in between.
+  Future<void> _signOutExpired() async {
+    expiredSignOutFailed.value = false;
+    try {
+      // Offline, the release of the session can take its time: the card
+      // with the manual way out shows up instead of an endless spinner.
+      await _auth!.signOut().timeout(const Duration(seconds: 15));
+    } catch (e) {
+      debugPrint('Sign-out after an expired session failed: $e');
+      if (_stage == AuthStage.sessionExpired) expiredSignOutFailed.value = true;
+    }
   }
 
   /// From the session screen: asks the device holding the account to sign
@@ -833,6 +858,8 @@ class AuthSessionService extends ChangeNotifier {
     minimumSplash = Duration.zero;
     wipeDelay = Duration.zero;
     _bound = false;
+    _auth = null;
+    expiredSignOutFailed.value = false;
     _stage = AuthStage.unknown;
     _user = null;
     _profile = null;
